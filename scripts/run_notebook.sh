@@ -22,6 +22,19 @@ root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 stem="$(basename "${src%.*}")"
 stamp="$(date -u +%Y%m%dT%H%M%SZ)"
 
+# Ensure alger3d environment bin is on PATH if installed
+if [[ -d "$HOME/.micromamba/envs/alger3d/bin" ]]; then
+    export PATH="$HOME/.micromamba/envs/alger3d/bin:$PATH"
+fi
+
+# Load credentials and configuration from .env if present
+if [[ -f "$root/.env" ]]; then
+    set -a
+    # shellcheck disable=SC1090
+    source "$root/.env"
+    set +a
+fi
+
 if [[ "$src" == *.py ]]; then
     ipynb="${src%.py}.ipynb"
     echo "-> jupytext --to notebook $src"

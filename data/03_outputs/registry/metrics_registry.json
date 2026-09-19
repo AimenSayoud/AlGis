@@ -3,24 +3,30 @@
     "note": "frozen in ADR-0002",
     "phase": "p0",
     "value": 1.893,
-    "written_utc": "2026-09-19T15:36:52Z"
+    "written_utc": "2026-09-19T16:50:33+00:00"
   },
   "p0.districts.bab_el_oued.area_km2": {
-    "note": "coastal colonial grid",
+    "note": "",
     "phase": "p0",
     "value": 0.592,
-    "written_utc": "2026-09-19T15:36:52Z"
+    "written_utc": "2026-09-19T16:50:33+00:00"
   },
   "p0.districts.casbah.area_km2": {
-    "note": "historic Ottoman medina",
+    "note": "",
     "phase": "p0",
     "value": 0.451,
-    "written_utc": "2026-09-19T15:36:52Z"
+    "written_utc": "2026-09-19T16:50:33+00:00"
   },
   "p0.districts.telemly.area_km2": {
-    "note": "hillside residential boulevard",
+    "note": "",
     "phase": "p0",
     "value": 0.851,
-    "written_utc": "2026-09-19T15:36:52Z"
+    "written_utc": "2026-09-19T16:50:33+00:00"
+  },
+  "p0.gate_g0.google_25d_pixels": {
+    "note": "",
+    "phase": "p0",
+    "value": 73370,
+    "written_utc": "2026-09-19T16:50:34+00:00"
   }
 }

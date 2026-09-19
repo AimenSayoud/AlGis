@@ -8,7 +8,8 @@
 # are deliberately excluded from `make all`.
 
 SHELL     := /bin/bash
-PY        ?= python3
+MAMBA_PY  := $(wildcard $(HOME)/.micromamba/envs/alger3d/bin/python)
+PY        ?= $(if $(MAMBA_PY),$(MAMBA_PY),python3)
 NB        := notebooks
 RUN       := scripts/run_notebook.sh
 LEDGER    := $(PY) scripts/ledger.py
