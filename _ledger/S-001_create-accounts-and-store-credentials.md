@@ -1,16 +1,16 @@
 ---
 id: S-001
 title: "Create accounts and store credentials"
-status: todo
+status: done
 priority: critical
-progress: 0
-assignee: "unassigned"
+progress: 100
+assignee: "Aymen"
 discipline: "infra"
 work_chain: "p0-foundation"
 milestone: "M1"
 dependencies: []
 blocks: ["S-002", "S-003"]
-completed: ""
+completed: "2026-09-19"
 sha: ""
 pm-task: true
 ---
@@ -21,9 +21,9 @@ Register for every remote service the pipeline depends on and place the tokens i
 
 ### Acceptance Criteria
 
-- [ ] Google Earth Engine non-commercial Cloud project created; project id in `.env`
-- [ ] Copernicus Data Space Ecosystem account active
-- [ ] NASA Earthdata account active (also authenticates ASF and HyP3)
-- [ ] ESA EO Sign-In account created for the Third Party Missions proposal
-- [ ] Mapillary client access token issued
-- [ ] `cp config/secrets.example.env .env` completed and `.env` confirmed git-ignored
+- [x] Google Earth Engine non-commercial Cloud project created; project id in `.env`
+- [x] Copernicus Data Space Ecosystem account active
+- [x] NASA Earthdata account active (also authenticates ASF and HyP3)
+- [x] ESA EO Sign-In account created for the Third Party Missions proposal
+- [x] Mapillary client access token issued
+- [x] `cp config/secrets.example.env .env` completed and `.env` confirmed git-ignored

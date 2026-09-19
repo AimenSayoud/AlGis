@@ -18,10 +18,10 @@
 
 - **Chain:** `p0-foundation` — bundle `context_bundles/p0-foundation.json`
 - **Queue:**
-  - [ ] `S-001` Create accounts and store credentials — **READY**, critical
-  - [ ] `S-002` Draw and freeze the AOI — blocked on `S-001`
-  - [ ] `S-003` Smoke-test the environment and service logins — blocked on `S-001`
-  - [ ] `S-004` Gate G0 — confirm source coverage — blocked on `S-002`, `S-003`
+  - [x] `S-001` Create accounts and store credentials — **DONE** (2026-09-19)
+  - [x] `S-002` Draw and freeze the AOI — **DONE** (2026-09-19)
+  - [ ] `S-003` Smoke-test the environment and service logins — **READY**, high
+  - [ ] `S-004` Gate G0 — confirm source coverage — blocked on `S-003`
 - Next chain once M1 opens: `p1-acquisition` (6 tickets, parallel-safe with `p9-insar`).
 
 ---

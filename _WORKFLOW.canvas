@@ -3,7 +3,7 @@
     {
       "id": "S-001",
       "type": "text",
-      "text": "**S-001** \u00b7 todo\nCreate accounts and store credentials\n@unassigned",
+      "text": "**S-001** \u00b7 done\nCreate accounts and store credentials\n@Aymen",
       "x": 0,
       "y": 0,
       "width": 320,
@@ -13,7 +13,7 @@
     {
       "id": "S-002",
       "type": "text",
-      "text": "**S-002** \u00b7 todo\nDraw and freeze the area of interest\n@unassigned",
+      "text": "**S-002** \u00b7 done\nDraw and freeze the area of interest\n@Aymen",
       "x": 420,
       "y": 0,
       "width": 320,

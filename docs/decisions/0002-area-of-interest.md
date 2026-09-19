@@ -28,6 +28,16 @@ stating what changed, why, and which published numbers are invalidated.
 
 Both files are committed — they are the only vector data in `data/` that is.
 
+### Frozen Coordinates (2026-09-19)
+
+- **Total AOI Area:** 1.893 km² (`EPSG:32631`)
+- **Bounding Box (WGS84):** West 3.0488° E, South 36.7725° N, East 3.0628° E, North 36.7958° N
+- **District Strata Breakdown:**
+  - `bab_el_oued`: 0.592 km² (59.2 ha) — coastal colonial grid (~0–30 m EGM2008)
+  - `casbah`: 0.451 km² (45.1 ha) — historic Ottoman medina on steep slope (~20–115 m EGM2008)
+  - `telemly`: 0.851 km² (85.1 ha) — hillside residential boulevard (~60–160 m EGM2008)
+- **Topological Invariant:** Symmetric difference between AOI and union of districts is 0.000% (watertight tiling).
+
 ## Consequences
 
 - `alger3d.aoi.validate_aoi` fails the phase if the area falls outside the planned range,
