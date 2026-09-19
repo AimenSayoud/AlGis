@@ -1,0 +1,18 @@
+{
+  "bundle_id": "p6a-reference",
+  "description": "Online street-level imagery sweep and the human storey review",
+  "milestone": "M3",
+  "source_files": [
+    "src/alger3d/streetlevel.py",
+    "src/alger3d/validation.py"
+  ],
+  "test_files": [],
+  "reference_docs": [
+    "docs/decisions/0003-remote-only-principle.md"
+  ],
+  "estimated_tokens": 4400,
+  "parallel_safe_with": [
+    "p9-insar",
+    "p10-vhr"
+  ]
+}

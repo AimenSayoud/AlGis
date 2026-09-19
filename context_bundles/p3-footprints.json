@@ -1,0 +1,22 @@
+{
+  "bundle_id": "p3-footprints",
+  "description": "Conflated footprints and the RQ1 morphometric predictors",
+  "milestone": "M2",
+  "source_files": [
+    "src/alger3d/morphometrics.py",
+    "src/alger3d/aoi.py",
+    "src/alger3d/qa.py"
+  ],
+  "test_files": [
+    "tests/test_morphometrics.py",
+    "tests/test_aoi.py"
+  ],
+  "reference_docs": [
+    "docs/data_dictionary.md"
+  ],
+  "estimated_tokens": 5200,
+  "parallel_safe_with": [
+    "p9-insar",
+    "p10-vhr"
+  ]
+}

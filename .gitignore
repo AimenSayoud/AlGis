@@ -1,1 +1,50 @@
+# ---- Data ------------------------------------------------------------------
+# Raw and derived data are never committed; provenance is.
+data/**
+!data/**/
+!data/**/.gitkeep
+!data/manifest.csv
+!data/00_raw/aoi/**
+!data/00_raw/reference/**
+!data/03_outputs/registry/**
+
+# Licence-restricted inputs never leave 00_raw/vhr (belt and braces)
+data/00_raw/vhr/**
+
+# ---- Reports ---------------------------------------------------------------
+reports/runs/**
+reports/figures/**
+!reports/**/
+!reports/**/.gitkeep
+
+# ---- Secrets ---------------------------------------------------------------
+.env
+*.env
+!config/secrets.example.env
+*.netrc
+
+# ---- Notebooks -------------------------------------------------------------
+# jupytext .py sources are the source of truth; .ipynb are build artefacts.
+notebooks/**/*.ipynb
+.ipynb_checkpoints/
+
+# ---- Python ----------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# ---- OS / editor -----------------------------------------------------------
 .DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,20 @@
+{
+  "bundle_id": "p5-heights",
+  "description": "Per-source heights over eroded cores, ensemble and gate G1",
+  "milestone": "M2",
+  "source_files": [
+    "src/alger3d/heights.py",
+    "src/alger3d/terrain.py",
+    "src/alger3d/validation.py"
+  ],
+  "test_files": [
+    "tests/test_heights.py"
+  ],
+  "reference_docs": [
+    "docs/decisions/0005-maplibre-rendering-model.md"
+  ],
+  "estimated_tokens": 6000,
+  "parallel_safe_with": [
+    "p9-insar"
+  ]
+}

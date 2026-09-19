@@ -1,0 +1,19 @@
+{
+  "bundle_id": "p8-enrichment",
+  "description": "Roof tint, hillshade styling and the 2016-2023 change layer",
+  "milestone": "M4",
+  "source_files": [
+    "src/alger3d/export.py",
+    "src/alger3d/viz.py",
+    "src/alger3d/heights.py"
+  ],
+  "test_files": [
+    "tests/test_export.py"
+  ],
+  "reference_docs": [],
+  "estimated_tokens": 3600,
+  "parallel_safe_with": [
+    "p9-insar",
+    "p10-vhr"
+  ]
+}

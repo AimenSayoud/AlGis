@@ -1,0 +1,71 @@
+# ALGER-3D analysis environment (Tier T1 — local).
+#
+#   conda env create -f environment.yml    # or: mamba env create -f environment.yml
+#   conda activate alger3d
+#   make test
+#
+# Two further environments live outside this file because their solvers conflict
+# with the analysis stack (see docs/decisions/0004-compute-tiers.md):
+#   MintPy  (P9):  conda create -n mintpy -c conda-forge mintpy
+#   CARS / Bulldozer (P10): Docker images on a Linux worker (Tier T2)
+name: alger3d
+channels: [conda-forge]
+dependencies:
+  # --- core -----------------------------------------------------------------
+  - python=3.11
+  - pip
+  # --- geospatial -----------------------------------------------------------
+  - gdal>=3.8
+  - rasterio
+  - rioxarray
+  - xarray
+  - geopandas>=1.0
+  - shapely>=2.0
+  - pyproj>=3.6
+  - pyogrio
+  - pyarrow
+  - duckdb
+  - exactextract
+  # PROJ transformation grids, including the EGM2008 geoid model.
+  # Without this, ell_to_egm08() raises rather than returning wrong numbers.
+  - proj-data
+  # --- numerics and statistics ---------------------------------------------
+  - numpy
+  - scipy
+  - pandas
+  - statsmodels
+  - scikit-learn
+  # --- data access ----------------------------------------------------------
+  - pystac-client
+  - odc-stac
+  - earthengine-api
+  - geemap
+  - geedim
+  - earthaccess
+  - asf_search
+  - hyp3_sdk
+  - h5py
+  - requests
+  # --- 3D and tiling --------------------------------------------------------
+  - trimesh
+  - mapbox_earcut
+  - tippecanoe
+  # --- orchestration and reporting -----------------------------------------
+  - jinja2
+  - papermill
+  - jupyterlab
+  - jupytext
+  - nbstripout
+  - matplotlib
+  - folium
+  # --- quality --------------------------------------------------------------
+  - pytest
+  - pytest-cov
+  - ruff
+  - pre-commit
+  - pip:
+      - overturemaps
+      - cjio
+      - rio-rgbify
+      - pmtiles
+      - -e .

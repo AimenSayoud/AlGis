@@ -1,0 +1,603 @@
+{
+  "nodes": [
+    {
+      "id": "S-001",
+      "type": "text",
+      "text": "**S-001** \u00b7 todo\nCreate accounts and store credentials\n@unassigned",
+      "x": 0,
+      "y": 0,
+      "width": 320,
+      "height": 90,
+      "color": "6"
+    },
+    {
+      "id": "S-002",
+      "type": "text",
+      "text": "**S-002** \u00b7 todo\nDraw and freeze the area of interest\n@unassigned",
+      "x": 420,
+      "y": 0,
+      "width": 320,
+      "height": 90,
+      "color": "4"
+    },
+    {
+      "id": "S-003",
+      "type": "text",
+      "text": "**S-003** \u00b7 todo\nSmoke-test the environment and every service login\n@unassigned",
+      "x": 420,
+      "y": 130,
+      "width": 320,
+      "height": 90,
+      "color": "6"
+    },
+    {
+      "id": "C-001",
+      "type": "text",
+      "text": "**C-001** \u00b7 todo\nSubmit the ESA Third Party Missions proposal\n@unassigned",
+      "x": 840,
+      "y": 0,
+      "width": 320,
+      "height": 90,
+      "color": "1"
+    },
+    {
+      "id": "I-001",
+      "type": "text",
+      "text": "**I-001** \u00b7 todo\nSubmit HyP3 burst interferogram jobs for both geometries\n@unassigned",
+      "x": 840,
+      "y": 130,
+      "width": 320,
+      "height": 90,
+      "color": "3"
+    },
+    {
+      "id": "S-004",
+      "type": "text",
+      "text": "**S-004** \u00b7 todo\nGate G0 \u2014 confirm the key height sources cover the AOI\n@unassigned",
+      "x": 840,
+      "y": 260,
+      "width": 320,
+      "height": 90,
+      "color": "4"
+    },
+    {
+      "id": "G-001",
+      "type": "text",
+      "text": "**G-001** \u00b7 todo\nDownload Overture footprints\n@unassigned",
+      "x": 1260,
+      "y": 0,
+      "width": 320,
+      "height": 90,
+      "color": "4"
+    },
+    {
+      "id": "G-002",
+      "type": "text",
+      "text": "**G-002** \u00b7 todo\nDownload Google Open Buildings 2.5D for 2016, 2019 and 2023\n@unassigned",
+      "x": 1260,
+      "y": 130,
+      "width": 320,
+      "height": 90,
+      "color": "4"
+    },
+    {
+      "id": "G-003",
+      "type": "text",
+      "text": "**G-003** \u00b7 todo\nDownload the terrain models: GLO-30 and FABDEM\n@unassigned",
+      "x": 1260,
+      "y": 260,
+      "width": 320,
+      "height": 90,
+      "color": "4"
+    },
+    {
+      "id": "G-004",
+      "type": "text",
+      "text": "**G-004** \u00b7 todo\nDownload OSM buildings, levels and streets\n@unassigned",
+      "x": 1260,
+      "y": 390,
+      "width": 320,
+      "height": 90,
+      "color": "4"
+    },
+    {
+      "id": "G-005",
+      "type": "text",
+      "text": "**G-005** \u00b7 todo\nBuild a Sentinel-2 summer composite\n@unassigned",
+      "x": 1260,
+      "y": 520,
+      "width": 320,
+      "height": 90,
+      "color": "4"
+    },
+    {
+      "id": "G-006",
+      "type": "text",
+      "text": "**G-006** \u00b7 todo\nDownload ICESat-2 ATL03 and ATL08 granules\n@unassigned",
+      "x": 1260,
+      "y": 650,
+      "width": 320,
+      "height": 90,
+      "color": "4"
+    },
+    {
+      "id": "I-002",
+      "type": "text",
+      "text": "**I-002** \u00b7 todo\nRun MintPy and decompose into vertical and east-west velocity \u2014 gate G5\n@unassigned",
+      "x": 1260,
+      "y": 780,
+      "width": 320,
+      "height": 90,
+      "color": "3"
+    },
+    {
+      "id": "H-001",
+      "type": "text",
+      "text": "**H-001** \u00b7 todo\nHarmonise rasters and vectors to UTM 31N and EGM2008\n@unassigned",
+      "x": 1680,
+      "y": 0,
+      "width": 320,
+      "height": 90,
+      "color": "5"
+    },
+    {
+      "id": "I-003",
+      "type": "text",
+      "text": "**I-003** \u00b7 todo\nReport C-band scatterer positions as exploratory only\n@unassigned",
+      "x": 1680,
+      "y": 130,
+      "width": 320,
+      "height": 90,
+      "color": "3"
+    },
+    {
+      "id": "V-001",
+      "type": "text",
+      "text": "**V-001** \u00b7 todo\nBuild the conflated footprint layer\n@unassigned",
+      "x": 2100,
+      "y": 0,
+      "width": 320,
+      "height": 90,
+      "color": "4"
+    },
+    {
+      "id": "T-001",
+      "type": "text",
+      "text": "**T-001** \u00b7 todo\nCompute terrain base and ground range per building\n@unassigned",
+      "x": 2520,
+      "y": 0,
+      "width": 320,
+      "height": 90,
+      "color": "5"
+    },
+    {
+      "id": "V-002",
+      "type": "text",
+      "text": "**V-002** \u00b7 todo\nCompute morphometric predictors\n@unassigned",
+      "x": 2520,
+      "y": 130,
+      "width": 320,
+      "height": 90,
+      "color": "4"
+    },
+    {
+      "id": "Q-001",
+      "type": "text",
+      "text": "**Q-001** \u00b7 todo\nExtract per-source heights with tuned footprint erosion\n@unassigned",
+      "x": 2940,
+      "y": 0,
+      "width": 320,
+      "height": 90,
+      "color": "2"
+    },
+    {
+      "id": "T-002",
+      "type": "text",
+      "text": "**T-002** \u00b7 todo\nFlag buildings whose terrain drop exceeds the MapLibre basement\n@unassigned",
+      "x": 2940,
+      "y": 130,
+      "width": 320,
+      "height": 90,
+      "color": "6"
+    },
+    {
+      "id": "V-003",
+      "type": "text",
+      "text": "**V-003** \u00b7 todo\nFlag merged Casbah blocks\n@unassigned",
+      "x": 2940,
+      "y": 260,
+      "width": 320,
+      "height": 90,
+      "color": "4"
+    },
+    {
+      "id": "Q-002",
+      "type": "text",
+      "text": "**Q-002** \u00b7 todo\nBuild the height ensemble and gate G1\n@unassigned",
+      "x": 3360,
+      "y": 0,
+      "width": 320,
+      "height": 90,
+      "color": "2"
+    },
+    {
+      "id": "M-001",
+      "type": "text",
+      "text": "**M-001** \u00b7 todo\nExport the LoD1 model and the viewer\n@unassigned",
+      "x": 3780,
+      "y": 0,
+      "width": 320,
+      "height": 90,
+      "color": "6"
+    },
+    {
+      "id": "R-001",
+      "type": "text",
+      "text": "**R-001** \u00b7 todo\nDraw the reference sample and gather candidate imagery\n@unassigned",
+      "x": 3780,
+      "y": 130,
+      "width": 320,
+      "height": 90,
+      "color": "1"
+    },
+    {
+      "id": "R-005",
+      "type": "text",
+      "text": "**R-005** \u00b7 todo\nValidate against ICESat-2\n@unassigned",
+      "x": 3780,
+      "y": 260,
+      "width": 320,
+      "height": 90,
+      "color": "1"
+    },
+    {
+      "id": "M-002",
+      "type": "text",
+      "text": "**M-002** \u00b7 todo\nAdd roof tint, hillshade and the 2016-2023 change layer\n@unassigned",
+      "x": 4200,
+      "y": 0,
+      "width": 320,
+      "height": 90,
+      "color": "6"
+    },
+    {
+      "id": "R-002",
+      "type": "text",
+      "text": "**R-002** \u00b7 todo\nCount storeys and build the reference heights \u2014 gate G6\n@unassigned",
+      "x": 4200,
+      "y": 130,
+      "width": 320,
+      "height": 90,
+      "color": "1"
+    },
+    {
+      "id": "R-003",
+      "type": "text",
+      "text": "**R-003** \u00b7 todo\nValidate every source against the reference \u2014 gates G2 and G3\n@unassigned",
+      "x": 4620,
+      "y": 0,
+      "width": 320,
+      "height": 90,
+      "color": "1"
+    },
+    {
+      "id": "R-004",
+      "type": "text",
+      "text": "**R-004** \u00b7 todo\nFit the RQ1 diagnostic error models\n@unassigned",
+      "x": 5040,
+      "y": 0,
+      "width": 320,
+      "height": 90,
+      "color": "1"
+    },
+    {
+      "id": "C-002",
+      "type": "text",
+      "text": "**C-002** \u00b7 todo\nProduce VHR stereo heights and re-run the diagnostics \u2014 gate G4\n@unassigned",
+      "x": 5460,
+      "y": 0,
+      "width": 320,
+      "height": 90,
+      "color": "2"
+    },
+    {
+      "id": "P-001",
+      "type": "text",
+      "text": "**P-001** \u00b7 todo\nGenerate the report from the registry and release v1.0\n@unassigned",
+      "x": 5460,
+      "y": 130,
+      "width": 320,
+      "height": 90,
+      "color": "1"
+    }
+  ],
+  "edges": [
+    {
+      "id": "S-001->S-002",
+      "fromNode": "S-001",
+      "fromSide": "right",
+      "toNode": "S-002",
+      "toSide": "left"
+    },
+    {
+      "id": "S-001->S-003",
+      "fromNode": "S-001",
+      "fromSide": "right",
+      "toNode": "S-003",
+      "toSide": "left"
+    },
+    {
+      "id": "S-002->C-001",
+      "fromNode": "S-002",
+      "fromSide": "right",
+      "toNode": "C-001",
+      "toSide": "left"
+    },
+    {
+      "id": "S-002->I-001",
+      "fromNode": "S-002",
+      "fromSide": "right",
+      "toNode": "I-001",
+      "toSide": "left"
+    },
+    {
+      "id": "S-002->S-004",
+      "fromNode": "S-002",
+      "fromSide": "right",
+      "toNode": "S-004",
+      "toSide": "left"
+    },
+    {
+      "id": "S-003->S-004",
+      "fromNode": "S-003",
+      "fromSide": "right",
+      "toNode": "S-004",
+      "toSide": "left"
+    },
+    {
+      "id": "S-004->G-001",
+      "fromNode": "S-004",
+      "fromSide": "right",
+      "toNode": "G-001",
+      "toSide": "left"
+    },
+    {
+      "id": "S-004->G-002",
+      "fromNode": "S-004",
+      "fromSide": "right",
+      "toNode": "G-002",
+      "toSide": "left"
+    },
+    {
+      "id": "S-004->G-003",
+      "fromNode": "S-004",
+      "fromSide": "right",
+      "toNode": "G-003",
+      "toSide": "left"
+    },
+    {
+      "id": "S-004->G-004",
+      "fromNode": "S-004",
+      "fromSide": "right",
+      "toNode": "G-004",
+      "toSide": "left"
+    },
+    {
+      "id": "S-004->G-005",
+      "fromNode": "S-004",
+      "fromSide": "right",
+      "toNode": "G-005",
+      "toSide": "left"
+    },
+    {
+      "id": "S-004->G-006",
+      "fromNode": "S-004",
+      "fromSide": "right",
+      "toNode": "G-006",
+      "toSide": "left"
+    },
+    {
+      "id": "I-001->I-002",
+      "fromNode": "I-001",
+      "fromSide": "right",
+      "toNode": "I-002",
+      "toSide": "left"
+    },
+    {
+      "id": "G-001->H-001",
+      "fromNode": "G-001",
+      "fromSide": "right",
+      "toNode": "H-001",
+      "toSide": "left"
+    },
+    {
+      "id": "G-002->H-001",
+      "fromNode": "G-002",
+      "fromSide": "right",
+      "toNode": "H-001",
+      "toSide": "left"
+    },
+    {
+      "id": "G-003->H-001",
+      "fromNode": "G-003",
+      "fromSide": "right",
+      "toNode": "H-001",
+      "toSide": "left"
+    },
+    {
+      "id": "G-004->H-001",
+      "fromNode": "G-004",
+      "fromSide": "right",
+      "toNode": "H-001",
+      "toSide": "left"
+    },
+    {
+      "id": "I-002->I-003",
+      "fromNode": "I-002",
+      "fromSide": "right",
+      "toNode": "I-003",
+      "toSide": "left"
+    },
+    {
+      "id": "H-001->V-001",
+      "fromNode": "H-001",
+      "fromSide": "right",
+      "toNode": "V-001",
+      "toSide": "left"
+    },
+    {
+      "id": "H-001->T-001",
+      "fromNode": "H-001",
+      "fromSide": "right",
+      "toNode": "T-001",
+      "toSide": "left"
+    },
+    {
+      "id": "V-001->T-001",
+      "fromNode": "V-001",
+      "fromSide": "right",
+      "toNode": "T-001",
+      "toSide": "left"
+    },
+    {
+      "id": "V-001->V-002",
+      "fromNode": "V-001",
+      "fromSide": "right",
+      "toNode": "V-002",
+      "toSide": "left"
+    },
+    {
+      "id": "T-001->Q-001",
+      "fromNode": "T-001",
+      "fromSide": "right",
+      "toNode": "Q-001",
+      "toSide": "left"
+    },
+    {
+      "id": "V-002->Q-001",
+      "fromNode": "V-002",
+      "fromSide": "right",
+      "toNode": "Q-001",
+      "toSide": "left"
+    },
+    {
+      "id": "T-001->T-002",
+      "fromNode": "T-001",
+      "fromSide": "right",
+      "toNode": "T-002",
+      "toSide": "left"
+    },
+    {
+      "id": "V-002->V-003",
+      "fromNode": "V-002",
+      "fromSide": "right",
+      "toNode": "V-003",
+      "toSide": "left"
+    },
+    {
+      "id": "Q-001->Q-002",
+      "fromNode": "Q-001",
+      "fromSide": "right",
+      "toNode": "Q-002",
+      "toSide": "left"
+    },
+    {
+      "id": "Q-002->M-001",
+      "fromNode": "Q-002",
+      "fromSide": "right",
+      "toNode": "M-001",
+      "toSide": "left"
+    },
+    {
+      "id": "T-002->M-001",
+      "fromNode": "T-002",
+      "fromSide": "right",
+      "toNode": "M-001",
+      "toSide": "left"
+    },
+    {
+      "id": "V-002->R-001",
+      "fromNode": "V-002",
+      "fromSide": "right",
+      "toNode": "R-001",
+      "toSide": "left"
+    },
+    {
+      "id": "Q-002->R-001",
+      "fromNode": "Q-002",
+      "fromSide": "right",
+      "toNode": "R-001",
+      "toSide": "left"
+    },
+    {
+      "id": "G-006->R-005",
+      "fromNode": "G-006",
+      "fromSide": "right",
+      "toNode": "R-005",
+      "toSide": "left"
+    },
+    {
+      "id": "Q-002->R-005",
+      "fromNode": "Q-002",
+      "fromSide": "right",
+      "toNode": "R-005",
+      "toSide": "left"
+    },
+    {
+      "id": "M-001->M-002",
+      "fromNode": "M-001",
+      "fromSide": "right",
+      "toNode": "M-002",
+      "toSide": "left"
+    },
+    {
+      "id": "R-001->R-002",
+      "fromNode": "R-001",
+      "fromSide": "right",
+      "toNode": "R-002",
+      "toSide": "left"
+    },
+    {
+      "id": "R-002->R-003",
+      "fromNode": "R-002",
+      "fromSide": "right",
+      "toNode": "R-003",
+      "toSide": "left"
+    },
+    {
+      "id": "R-003->R-004",
+      "fromNode": "R-003",
+      "fromSide": "right",
+      "toNode": "R-004",
+      "toSide": "left"
+    },
+    {
+      "id": "C-001->C-002",
+      "fromNode": "C-001",
+      "fromSide": "right",
+      "toNode": "C-002",
+      "toSide": "left"
+    },
+    {
+      "id": "R-004->C-002",
+      "fromNode": "R-004",
+      "fromSide": "right",
+      "toNode": "C-002",
+      "toSide": "left"
+    },
+    {
+      "id": "R-004->P-001",
+      "fromNode": "R-004",
+      "fromSide": "right",
+      "toNode": "P-001",
+      "toSide": "left"
+    },
+    {
+      "id": "M-001->P-001",
+      "fromNode": "M-001",
+      "fromSide": "right",
+      "toNode": "P-001",
+      "toSide": "left"
+    }
+  ]
+}

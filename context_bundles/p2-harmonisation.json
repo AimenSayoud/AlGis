@@ -1,0 +1,21 @@
+{
+  "bundle_id": "p2-harmonisation",
+  "description": "Reproject, clip and datum-check every layer",
+  "milestone": "M2",
+  "source_files": [
+    "src/alger3d/raster.py",
+    "src/alger3d/crs.py",
+    "src/alger3d/qa.py"
+  ],
+  "test_files": [
+    "tests/test_raster.py",
+    "tests/test_crs.py"
+  ],
+  "reference_docs": [
+    "docs/decisions/0001-crs-and-datum.md"
+  ],
+  "estimated_tokens": 4500,
+  "parallel_safe_with": [
+    "p9-insar"
+  ]
+}

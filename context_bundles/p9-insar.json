@@ -1,0 +1,22 @@
+{
+  "bundle_id": "p9-insar",
+  "description": "HyP3 bursts, MintPy SBAS and the ascending/descending decomposition",
+  "milestone": "M4",
+  "source_files": [
+    "src/alger3d/insar.py",
+    "src/alger3d/raster.py"
+  ],
+  "test_files": [
+    "tests/test_insar.py"
+  ],
+  "reference_docs": [
+    "docs/decisions/0006-track-b-scope.md",
+    "config/mintpy/README.md"
+  ],
+  "estimated_tokens": 5800,
+  "parallel_safe_with": [
+    "p3-footprints",
+    "p5-heights",
+    "p6b-validation"
+  ]
+}

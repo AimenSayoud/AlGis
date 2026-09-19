@@ -1,0 +1,23 @@
+{
+  "bundle_id": "p0-foundation",
+  "description": "Accounts, frozen AOI, environment smoke test and gate G0",
+  "milestone": "M1",
+  "source_files": [
+    "src/alger3d/config.py",
+    "src/alger3d/aoi.py",
+    "src/alger3d/crs.py"
+  ],
+  "test_files": [
+    "tests/test_config.py",
+    "tests/test_aoi.py",
+    "tests/test_crs.py"
+  ],
+  "reference_docs": [
+    "docs/decisions/0002-area-of-interest.md",
+    "docs/decisions/0003-remote-only-principle.md"
+  ],
+  "estimated_tokens": 4200,
+  "parallel_safe_with": [
+    "p10-vhr"
+  ]
+}

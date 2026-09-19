@@ -1,0 +1,22 @@
+{
+  "bundle_id": "p10-vhr",
+  "description": "VHR stereo via CARS and Bulldozer, then the dense-reference re-run",
+  "milestone": "M4",
+  "source_files": [
+    "src/alger3d/heights.py",
+    "src/alger3d/terrain.py",
+    "src/alger3d/diagnostics.py"
+  ],
+  "test_files": [
+    "tests/test_heights.py",
+    "tests/test_diagnostics.py"
+  ],
+  "reference_docs": [
+    "config/cars/README.md",
+    "docs/ATTRIBUTION.md"
+  ],
+  "estimated_tokens": 6400,
+  "parallel_safe_with": [
+    "p9-insar"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "bundle_id": "p4-terrain",
+  "description": "Slope-aware base elevation, ground range and the basement flag",
+  "milestone": "M2",
+  "source_files": [
+    "src/alger3d/terrain.py",
+    "src/alger3d/raster.py"
+  ],
+  "test_files": [
+    "tests/test_terrain.py"
+  ],
+  "reference_docs": [
+    "docs/decisions/0005-maplibre-rendering-model.md"
+  ],
+  "estimated_tokens": 4000,
+  "parallel_safe_with": [
+    "p3-footprints",
+    "p9-insar"
+  ]
+}

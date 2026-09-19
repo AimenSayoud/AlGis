@@ -1,0 +1,22 @@
+{
+  "bundle_id": "p1-acquisition",
+  "description": "Remote downloads of every input layer, each with a manifest row",
+  "milestone": "M1",
+  "source_files": [
+    "src/alger3d/manifest.py",
+    "src/alger3d/aoi.py",
+    "src/alger3d/raster.py"
+  ],
+  "test_files": [
+    "tests/test_manifest.py"
+  ],
+  "reference_docs": [
+    "docs/ATTRIBUTION.md",
+    "docs/data_dictionary.md"
+  ],
+  "estimated_tokens": 3800,
+  "parallel_safe_with": [
+    "p10-vhr",
+    "p9-insar"
+  ]
+}

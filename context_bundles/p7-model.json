@@ -1,0 +1,20 @@
+{
+  "bundle_id": "p7-model",
+  "description": "CityJSON, PMTiles, terrain tiles and the MapLibre viewer",
+  "milestone": "M3",
+  "source_files": [
+    "src/alger3d/export.py",
+    "src/alger3d/heights.py",
+    "src/alger3d/viz.py"
+  ],
+  "test_files": [
+    "tests/test_export.py"
+  ],
+  "reference_docs": [
+    "docs/decisions/0005-maplibre-rendering-model.md"
+  ],
+  "estimated_tokens": 5500,
+  "parallel_safe_with": [
+    "p9-insar"
+  ]
+}

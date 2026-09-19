@@ -1,0 +1,22 @@
+{
+  "bundle_id": "p6b-validation",
+  "description": "Accuracy metrics, calibration and the RQ1 diagnostic models",
+  "milestone": "M3",
+  "source_files": [
+    "src/alger3d/validation.py",
+    "src/alger3d/diagnostics.py",
+    "src/alger3d/registry.py"
+  ],
+  "test_files": [
+    "tests/test_validation.py",
+    "tests/test_diagnostics.py",
+    "tests/test_registry.py"
+  ],
+  "reference_docs": [
+    "docs/plan/01_PROJECT_PLAN.md"
+  ],
+  "estimated_tokens": 7000,
+  "parallel_safe_with": [
+    "p9-insar"
+  ]
+}

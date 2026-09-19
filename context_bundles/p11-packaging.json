@@ -1,0 +1,19 @@
+{
+  "bundle_id": "p11-packaging",
+  "description": "Clean-clone reproduction, report rendering and the v1.0 release",
+  "milestone": "M5",
+  "source_files": [
+    "src/alger3d/registry.py",
+    "scripts/check_registry_sync.py",
+    "templates/report.md.j2"
+  ],
+  "test_files": [
+    "tests/test_registry.py"
+  ],
+  "reference_docs": [
+    "CHANGELOG.md",
+    "README.md"
+  ],
+  "estimated_tokens": 3200,
+  "parallel_safe_with": []
+}

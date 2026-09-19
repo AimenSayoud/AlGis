@@ -1,0 +1,152 @@
+# ALGER-3D — single source of truth for every tunable parameter.
+# Code never hard-codes a number that appears here. Changing a value that
+# affects a published result requires an ADR in docs/decisions/.
+
+project: alger3d
+
+crs:
+  work: "EPSG:32631"      # UTM 31N — all metric computation
+  geo: "EPSG:4326"        # storage / interchange
+  web: "EPSG:3857"        # tiles
+  vertical: "EPSG:3855"   # EGM2008 orthometric — internal Z datum
+  geographic3d: "EPSG:4979"  # WGS84 ellipsoidal 3D — source of *_ell columns
+
+aoi:
+  file: data/00_raw/aoi/aoi.geojson
+  districts: data/00_raw/aoi/districts.geojson   # column: district
+  district_column: district
+  buffer_m: 300
+  # Sanity bounds asserted in P0. AOI is frozen after P0 (ADR-0002).
+  min_area_km2: 1.0
+  max_area_km2: 2.5
+
+paths:
+  raw: data/00_raw
+  interim: data/01_interim
+  processed: data/02_processed
+  outputs: data/03_outputs
+  figures: reports/figures
+  runs: reports/runs
+  manifest: data/manifest.csv
+  registry: data/03_outputs/registry/metrics_registry.json
+
+# Licence variants. `open` may only consume sources whose licence_class is
+# "open"; `research` may consume everything. Enforced in alger3d.export.
+variants:
+  default: research
+  open:
+    allowed_licence_classes: [open]
+  research:
+    allowed_licence_classes: [open, noncommercial, restricted]
+
+sources:
+  overture:
+    licence: "ODbL"
+    licence_class: open
+  gba:
+    licence: "see distribution terms"
+    licence_class: open
+    repo: "https://github.com/zhu-xlab/GlobalBuildingAtlas"
+  google_25d:
+    collection: "GOOGLE/Research/open-buildings-temporal/v1"
+    years: [2016, 2019, 2023]
+    download_scale_m: 1.0          # native ~0.5 m, effective ~4 m; 1 m keeps edges
+    presence_thresholds: [0.3, 0.5, 0.7]
+    licence: "CC-BY-4.0 + ODbL"
+    licence_class: open
+  glo30:
+    licence: "Copernicus DEM licence"
+    licence_class: open
+    s3: "s3://copernicus-dem-30m"
+    tile: "Copernicus_DSM_COG_10_N36_00_E003_00_DEM"
+  fabdem:
+    licence: "CC-BY-NC-SA-4.0"
+    licence_class: noncommercial
+    tile: "N36E003_FABDEM_V1-0.tif"
+  osm:
+    licence: "ODbL"
+    licence_class: open
+  s2:
+    stac: "https://earth-search.aws.element84.com/v1"
+    collection: "sentinel-2-l2a"
+    datetime: "2025-06-01/2025-09-30"
+    max_cloud: 10
+    licence: "Copernicus free and open"
+    licence_class: open
+  icesat2:
+    products: [ATL03, ATL08]
+    start: "2018-10-01"
+    licence: "NASA open"
+    licence_class: open
+    # ATL03 confidence flag: 4 = high. Roof returns use high confidence only.
+    min_confidence: 4
+  streetlevel:
+    search_radius_m: 40
+    platforms: [mapillary, panoramax, kartaview, commons]
+    max_images_per_building: 50
+    licence_class: open
+  sentinel1:
+    start: "2017-01-01"
+    end: "2026-06-30"
+    max_temporal_baseline_days: 48
+    looks: "10x2"                  # verify allowed values against current HyP3 docs
+    licence: "Copernicus free and open"
+    licence_class: open
+  vhr:
+    licence: "provider terms; derived products only"
+    licence_class: restricted
+
+footprints:
+  min_area_m2: 15
+  merged_block_area_m2: 600
+  shared_wall_tol_m: 0.5
+  gap_max_m: 40
+  boundary_step_m: 2.0
+  iou_match_threshold: 0.5         # Overture <-> GBA polygon matching
+
+heights:
+  erosion_candidates_m: [0.0, 1.0, 2.0]
+  min_core_area_m2: 12
+  quantile_roof: 0.75
+  quantile_base: 0.05
+  boundary_step_m: 2.0
+  floor_height_m: 3.0
+  ground_floor_extra_m: 0.75       # midpoint of the 0.5-1.0 m tall-ground-floor allowance
+  parapet_m: 1.0
+  min_height_m: 2.5
+  max_height_m: 120
+  low_support_area_m2: 900         # below this, GLO-30 nDSM is unreliable (30 m pixels)
+
+render:
+  # From the MapLibre fill-extrusion shader: with base <= 0 and terrain enabled,
+  # the extrusion floor sits 10 m below terrain at the polygon centroid.
+  # See docs/decisions/0005-maplibre-rendering-model.md.
+  maplibre_basement_m: 10.0
+  min_render_height_m: 2.5
+
+terrain:
+  dtm_research: fabdem
+  dtm_open: glo30
+  slope_source: fabdem
+
+insar:
+  coherence_threshold: 0.4
+  min_points_per_building: 3
+  building_buffer_m: 5.0
+  significance_sigma: 2.0
+  min_geometry_coverage: 0.30      # gate G5
+
+validation:
+  n_draw: 120
+  strata: {bab_el_oued: 40, casbah: 45, telemly: 35}
+  tune_fraction: 0.4
+  seed: 42
+  n_bootstrap: 2000
+  min_assessed: 60                 # gate G6
+  calibration_target: [0.60, 0.75] # share of refs within +/- 1 sigma
+
+gates:
+  g1_min_multi_source_share: 0.95
+  g3_casbah_mae_ratio: 2.0
+  g5_min_geometry_coverage: 0.30
+  g6_min_assessed: 60
