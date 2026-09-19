@@ -1,13 +1,13 @@
 <!DOCTYPE qgis PUBLIC 'http://mrcc.com/qgis.dtd' 'SYSTEM'>
-<qgis projectname="AlGis - Area of Interest Review" version="3.28.0-Firenze">
+<qgis projectname="AlGis - Official Administrative Boundaries &amp; AOI Review" version="3.28.0-Firenze">
   <homePath path=""/>
-  <title>AlGis - Area of Interest Review</title>
+  <title>AlGis - Official Administrative Boundaries &amp; AOI Review</title>
   <autotransaction active="0"/>
   <evaluateDefaultValues active="0"/>
   <trust active="0"/>
   <projectCrs>
     <spatialrefsys nativeFormat="Wkt">
-      <wkt>GEOGCRS["WGS 84",DATUM["World Geodetic System 1984",ELLIPSOID["WGS 84",6378137,298.257223563,LENGTHUNIT["metre",1]]],PRIMEM["Greenwich",0,ANGLEUNIT["degree",0.0174532925199433]],CS[ellipsoidal,2],AXIS["geodetic latitude (Lat)",north,ORDER[1],ANGLEUNIT["degree",0.0174532925199433]],AXIS["geodetic longitude (Lon)",east,ORDER[2],ANGLEUNIT["degree",0.0174532925199433]],USAGE[SCOPE["Horizontal, vertical and 3D coordinate system."],AREA["World."],BBOX[-90,-180,90,180]],ID["EPSG",4326]]</wkt>
+      <wkt>GEOGCRS["WGS 84",DATUM["World Geodetic System 1984",ELLIPSOID["WGS 84",6378137,298.257223563,LENGTHUNIT["metre",1]]],PRIMEM["Greenwich",0,ANGLEUNIT["degree",0.0174532925199433]],CS[ellipsoidal,2],AXIS["geodetic latitude (Lat)",north,ORDER[1],ANGLEUNIT["degree",0.0174532925199433]],AXIS["geodetic longitude (Lon)",east,ORDER[2],ANGLEUNIT["degree",0.0174532925199433]],ID["EPSG",4326]]</wkt>
       <proj4>+proj=longlat +datum=WGS84 +no_defs</proj4>
       <srsid>3452</srsid>
       <srid>4326</srid>
@@ -19,32 +19,22 @@
     </spatialrefsys>
   </projectCrs>
   <layer-tree-group>
-    <customproperties>
-      <Option/>
-    </customproperties>
-    <layer-tree-layer checked="Qt::Checked" expanded="1" id="aoi_boundary" name="AOI Outer Boundary" providerKey="ogr" source="./aoi.geojson">
-      <customproperties>
-        <Option/>
-      </customproperties>
+    <customproperties><Option/></customproperties>
+    <layer-tree-layer checked="Qt::Checked" expanded="1" id="official_communes" name="Official Communes (Casbah, Bab El Oued, Alger Centre)" providerKey="ogr" source="./official_communes.geojson">
+      <customproperties><Option/></customproperties>
     </layer-tree-layer>
-    <layer-tree-layer checked="Qt::Checked" expanded="1" id="districts_strata" name="District Strata" providerKey="ogr" source="./districts.geojson">
-      <customproperties>
-        <Option/>
-      </customproperties>
+    <layer-tree-layer checked="Qt::Checked" expanded="1" id="wilaya_16" name="Wilaya 16 - Alger (Province 768 km2 - fr33dz)" providerKey="ogr" source="./16-alger_wilaya.geojson">
+      <customproperties><Option/></customproperties>
     </layer-tree-layer>
     <layer-tree-layer checked="Qt::Checked" expanded="1" id="google_satellite" name="Google Satellite Basemap" providerKey="wms" source="type=xyz&amp;url=https://mt1.google.com/vt/lyrs%3Ds%26x%3D{x}%26y%3D{y}%26z%3D{z}&amp;zmax=20&amp;zmin=0">
-      <customproperties>
-        <Option/>
-      </customproperties>
+      <customproperties><Option/></customproperties>
     </layer-tree-layer>
     <layer-tree-layer checked="Qt::Unchecked" expanded="1" id="osm_standard" name="OpenStreetMap Standard" providerKey="wms" source="type=xyz&amp;url=https://tile.openstreetmap.org/{z}/{x}/{y}.png&amp;zmax=19&amp;zmin=0">
-      <customproperties>
-        <Option/>
-      </customproperties>
+      <customproperties><Option/></customproperties>
     </layer-tree-layer>
     <custom-order enabled="0">
-      <item>aoi_boundary</item>
-      <item>districts_strata</item>
+      <item>official_communes</item>
+      <item>wilaya_16</item>
       <item>google_satellite</item>
       <item>osm_standard</item>
     </custom-order>
@@ -52,10 +42,10 @@
   <mapcanvas annotationsVisible="1" name="theMapCanvas">
     <units>degrees</units>
     <extent>
-      <xMinimum>3.0440</xMinimum>
-      <yMinimum>36.7680</yMinimum>
-      <xMaximum>3.0680</xMaximum>
-      <yMaximum>36.8000</yMaximum>
+      <xMinimum>3.0200</xMinimum>
+      <yMinimum>36.7500</yMinimum>
+      <xMaximum>3.0900</xMaximum>
+      <yMaximum>36.8100</yMaximum>
     </extent>
     <rotation>0</rotation>
     <destressor id="EPSG:4326"/>
@@ -64,9 +54,6 @@
     <maplayer autoRefreshTime="0" hasScaleBasedVisibilityFlag="0" id="google_satellite" maxScale="0" minScale="1e+08" refreshOnNotifyEnabled="0" refreshOnNotifyMessage="" styleCategories="AllStyleCategories" type="raster">
       <id>google_satellite</id>
       <datasource>type=xyz&amp;url=https://mt1.google.com/vt/lyrs%3Ds%26x%3D{x}%26y%3D{y}%26z%3D{z}&amp;zmax=20&amp;zmin=0</datasource>
-      <keywordList>
-        <value></value>
-      </keywordList>
       <layername>Google Satellite Basemap</layername>
       <provider>wms</provider>
       <pipe>
@@ -75,27 +62,13 @@
         </provider>
         <rasterrenderer alphaBand="-1" band="1" opacity="1" type="singlebandcolordata">
           <rasterTransparency/>
-          <minMaxOrigin>
-            <limits>None</limits>
-            <extent>WholeRaster</extent>
-            <statAccuracy>Estimated</statAccuracy>
-            <cumulativeCutLower>0.02</cumulativeCutLower>
-            <cumulativeCutUpper>0.98</cumulativeCutUpper>
-            <stdDevFactor>2</stdDevFactor>
-          </minMaxOrigin>
         </rasterrenderer>
-        <brightnesscontrast brightness="0" contrast="0" gamma="1"/>
-        <huesaturation colorizeBlue="128" colorizeGreen="128" colorizeOn="0" colorizeRed="255" colorizeStrength="100" grayscaleMode="0" saturation="0" invertColors="0"/>
-        <rasterresampler maxOversampling="2"/>
       </pipe>
       <blendMode>0</blendMode>
     </maplayer>
     <maplayer autoRefreshTime="0" hasScaleBasedVisibilityFlag="0" id="osm_standard" maxScale="0" minScale="1e+08" refreshOnNotifyEnabled="0" refreshOnNotifyMessage="" styleCategories="AllStyleCategories" type="raster">
       <id>osm_standard</id>
       <datasource>type=xyz&amp;url=https://tile.openstreetmap.org/{z}/{x}/{y}.png&amp;zmax=19&amp;zmin=0</datasource>
-      <keywordList>
-        <value></value>
-      </keywordList>
       <layername>OpenStreetMap Standard</layername>
       <provider>wms</provider>
       <pipe>
@@ -108,76 +81,10 @@
       </pipe>
       <blendMode>0</blendMode>
     </maplayer>
-    <maplayer autoRefreshTime="0" geometry="Polygon" hasScaleBasedVisibilityFlag="0" id="districts_strata" maxScale="0" minScale="1e+08" refreshOnNotifyEnabled="0" refreshOnNotifyMessage="" simplifyAlgorithm="0" simplifyDrawingHints="1" simplifyDrawingTol="1" simplifyMaxScale="1" simplifyLocal="1" styleCategories="AllStyleCategories" type="vector" wkbType="MultiPolygon">
-      <id>districts_strata</id>
-      <datasource>./districts.geojson</datasource>
-      <keywordList>
-        <value></value>
-      </keywordList>
-      <layername>District Strata</layername>
-      <provider encoding="UTF-8">ogr</provider>
-      <renderer-v2 attr="district" forceraster="0" symbollevels="0" type="categorizedSymbol">
-        <categories>
-          <category label="Bab El Oued (Coastal)" render="true" symbol="0" value="bab_el_oued"/>
-          <category label="Casbah (Historic Medina)" render="true" symbol="1" value="casbah"/>
-          <category label="Telemly (Hillside)" render="true" symbol="2" value="telemly"/>
-        </categories>
-        <symbols>
-          <symbol alpha="0.45" clip_to_extent="1" force_rhr="0" name="0" type="fill">
-            <layer class="SimpleFill" locked="0" pass="0">
-              <prop k="border_width_map_unit_scale" v="3x:0,0,0,0,0,0"/>
-              <prop k="color" v="32,178,170,255"/>
-              <prop k="joinstyle" v="bevel"/>
-              <prop k="offset" v="0,0"/>
-              <prop k="offset_map_unit_scale" v="3x:0,0,0,0,0,0"/>
-              <prop k="offset_unit" v="MM"/>
-              <prop k="outline_color" v="0,105,100,255"/>
-              <prop k="outline_style" v="solid"/>
-              <prop k="outline_width" v="0.8"/>
-              <prop k="outline_width_unit" v="MM"/>
-              <prop k="style" v="solid"/>
-            </layer>
-          </symbol>
-          <symbol alpha="0.45" clip_to_extent="1" force_rhr="0" name="1" type="fill">
-            <layer class="SimpleFill" locked="0" pass="0">
-              <prop k="border_width_map_unit_scale" v="3x:0,0,0,0,0,0"/>
-              <prop k="color" v="231,111,81,255"/>
-              <prop k="joinstyle" v="bevel"/>
-              <prop k="offset" v="0,0"/>
-              <prop k="offset_map_unit_scale" v="3x:0,0,0,0,0,0"/>
-              <prop k="offset_unit" v="MM"/>
-              <prop k="outline_color" v="180,50,20,255"/>
-              <prop k="outline_style" v="solid"/>
-              <prop k="outline_width" v="0.8"/>
-              <prop k="outline_width_unit" v="MM"/>
-              <prop k="style" v="solid"/>
-            </layer>
-          </symbol>
-          <symbol alpha="0.45" clip_to_extent="1" force_rhr="0" name="2" type="fill">
-            <layer class="SimpleFill" locked="0" pass="0">
-              <prop k="border_width_map_unit_scale" v="3x:0,0,0,0,0,0"/>
-              <prop k="color" v="88,129,87,255"/>
-              <prop k="joinstyle" v="bevel"/>
-              <prop k="offset" v="0,0"/>
-              <prop k="offset_map_unit_scale" v="3x:0,0,0,0,0,0"/>
-              <prop k="offset_unit" v="MM"/>
-              <prop k="outline_color" v="40,80,40,255"/>
-              <prop k="outline_style" v="solid"/>
-              <prop k="outline_width" v="0.8"/>
-              <prop k="outline_width_unit" v="MM"/>
-              <prop k="style" v="solid"/>
-            </layer>
-          </symbol>
-        </symbols>
-      </renderer-v2>
-    </maplayer>
-    <maplayer autoRefreshTime="0" geometry="Polygon" hasScaleBasedVisibilityFlag="0" id="aoi_boundary" maxScale="0" minScale="1e+08" refreshOnNotifyEnabled="0" refreshOnNotifyMessage="" simplifyAlgorithm="0" simplifyDrawingHints="1" simplifyDrawingTol="1" simplifyMaxScale="1" simplifyLocal="1" styleCategories="AllStyleCategories" type="vector" wkbType="MultiPolygon">
-      <id>aoi_boundary</id>
-      <datasource>./aoi.geojson</datasource>
-      <keywordList>
-        <value></value>
-      </keywordList>
-      <layername>AOI Outer Boundary</layername>
+    <maplayer autoRefreshTime="0" geometry="Polygon" hasScaleBasedVisibilityFlag="0" id="wilaya_16" maxScale="0" minScale="1e+08" refreshOnNotifyEnabled="0" refreshOnNotifyMessage="" styleCategories="AllStyleCategories" type="vector" wkbType="MultiPolygon">
+      <id>wilaya_16</id>
+      <datasource>./16-alger_wilaya.geojson</datasource>
+      <layername>Wilaya 16 - Alger (Province 768 km2 - fr33dz)</layername>
       <provider encoding="UTF-8">ogr</provider>
       <renderer-v2 forceraster="0" symbollevels="0" type="singleSymbol">
         <symbols>
@@ -186,14 +93,56 @@
               <prop k="border_width_map_unit_scale" v="3x:0,0,0,0,0,0"/>
               <prop k="color" v="0,0,0,0"/>
               <prop k="joinstyle" v="miter"/>
-              <prop k="offset" v="0,0"/>
-              <prop k="offset_map_unit_scale" v="3x:0,0,0,0,0,0"/>
-              <prop k="offset_unit" v="MM"/>
-              <prop k="outline_color" v="220,20,60,255"/>
-              <prop k="outline_style" v="solid"/>
+              <prop k="outline_color" v="30,144,255,255"/>
+              <prop k="outline_style" v="dash"/>
               <prop k="outline_width" v="1.2"/>
               <prop k="outline_width_unit" v="MM"/>
               <prop k="style" v="no"/>
+            </layer>
+          </symbol>
+        </symbols>
+      </renderer-v2>
+    </maplayer>
+    <maplayer autoRefreshTime="0" geometry="Polygon" hasScaleBasedVisibilityFlag="0" id="official_communes" maxScale="0" minScale="1e+08" refreshOnNotifyEnabled="0" refreshOnNotifyMessage="" styleCategories="AllStyleCategories" type="vector" wkbType="MultiPolygon">
+      <id>official_communes</id>
+      <datasource>./official_communes.geojson</datasource>
+      <layername>Official Communes (Casbah, Bab El Oued, Alger Centre)</layername>
+      <provider encoding="UTF-8">ogr</provider>
+      <renderer-v2 attr="district" forceraster="0" symbollevels="0" type="categorizedSymbol">
+        <categories>
+          <category label="Bab El Oued (1.23 km2)" render="true" symbol="0" value="bab_el_oued"/>
+          <category label="Casbah (1.11 km2)" render="true" symbol="1" value="casbah"/>
+          <category label="Alger Centre (3.85 km2)" render="true" symbol="2" value="alger_centre"/>
+        </categories>
+        <symbols>
+          <symbol alpha="0.40" clip_to_extent="1" force_rhr="0" name="0" type="fill">
+            <layer class="SimpleFill" locked="0" pass="0">
+              <prop k="color" v="32,178,170,255"/>
+              <prop k="outline_color" v="0,105,100,255"/>
+              <prop k="outline_style" v="solid"/>
+              <prop k="outline_width" v="1.0"/>
+              <prop k="outline_width_unit" v="MM"/>
+              <prop k="style" v="solid"/>
+            </layer>
+          </symbol>
+          <symbol alpha="0.40" clip_to_extent="1" force_rhr="0" name="1" type="fill">
+            <layer class="SimpleFill" locked="0" pass="0">
+              <prop k="color" v="231,111,81,255"/>
+              <prop k="outline_color" v="180,50,20,255"/>
+              <prop k="outline_style" v="solid"/>
+              <prop k="outline_width" v="1.0"/>
+              <prop k="outline_width_unit" v="MM"/>
+              <prop k="style" v="solid"/>
+            </layer>
+          </symbol>
+          <symbol alpha="0.40" clip_to_extent="1" force_rhr="0" name="2" type="fill">
+            <layer class="SimpleFill" locked="0" pass="0">
+              <prop k="color" v="88,129,87,255"/>
+              <prop k="outline_color" v="40,80,40,255"/>
+              <prop k="outline_style" v="solid"/>
+              <prop k="outline_width" v="1.0"/>
+              <prop k="outline_width_unit" v="MM"/>
+              <prop k="style" v="solid"/>
             </layer>
           </symbol>
         </symbols>

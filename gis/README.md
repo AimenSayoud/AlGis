@@ -19,31 +19,34 @@ The project is pre-styled and arranged in the following order:
 
 | Layer Name | Type | Source | Purpose & Styling |
 |---|---|---|---|
-| **AOI Outer Boundary** | Vector (Polygon) | `aoi.geojson` | **Bold Crimson Outline** (transparent fill) representing the overall study area perimeter (1.89 km²). |
-| **District Strata** | Vector (Polygon) | `districts.geojson` | Categorized with 45% transparency and distinct boundary colors: <br>• **Bab El Oued**: Coastal teal (`#20B2AA`) <br>• **Casbah**: Ottoman terracotta (`#E76F51`) <br>• **Telemly**: Hillside olive green (`#588157`) |
+| **Wilaya 16 - Alger** | Vector (Polygon) | `16-alger_wilaya.geojson` | **Blue Dashed Boundary** representing the entire official Wilaya 16 (768.8 km²) from [`fr33dz/Algeria-geojson`](https://github.com/fr33dz/Algeria-geojson). |
+| **Official Communes** | Vector (Polygon) | `official_communes.geojson` | Official ADM3 municipal boundaries from geoBoundaries with 40% fill: <br>• **Bab El Oued** (`1.23 km²`): Coastal teal (`#20B2AA`) <br>• **Casbah** (`1.11 km²`): Ottoman terracotta (`#E76F51`) <br>• **Alger Centre** (`3.85 km²`): Hillside olive green (`#588157`) |
 | **Google Satellite Basemap** | Raster (XYZ Tiles) | Google Satellite | High-resolution satellite orthophotography streamed live in the background. |
 | **OpenStreetMap Standard** | Raster (XYZ Tiles) | OSM Standard | Street names, landmarks, and administrative boundaries (unchecked by default). |
 
 ---
 
-## Strata Geometry Details
+## Administrative Boundary Analysis & AOI Scope
 
-All geometries are defined in **WGS84 (`EPSG:4326`)** and projected locally into **UTM 31N (`EPSG:32631`)**:
+1. **Wilaya-Level (`16-alger_wilaya.geojson`)**:
+   - Directly ingested from `https://github.com/fr33dz/Algeria-geojson` (file `wilayas/16-alger.geojson`).
+   - Area: **768.8 km²** across the entire province of Algiers (spanning from Zeralda to Reghaia).
+   - *Consideration*: Covering all 768 km² with dense 3D LOD1 building extraction involves ~400,000+ structures and exceeds the local laptop benchmark design (`config.yaml: max_area_km2: 2.5`).
 
-- **Total AOI Area**: **1.893 km²** (strictly within the planned `[1.0, 2.5] km²` window).
-- **Strata Breakdown**:
-  - **Bab El Oued**: ~0.592 km² (59.2 ha) — coastal colonial flat grid.
-  - **Casbah**: ~0.451 km² (45.1 ha) — historic Ottoman medina on steep slope.
-  - **Telemly**: ~0.851 km² (85.1 ha) — hillside residential boulevard and stepped terraces.
-- **Topological Integrity**: The 3 district polygons share identical vertex coordinates along their shared borders; there are **0 gaps** and **0 overlaps** (0.000% symmetric difference).
+2. **Official Historic Core Communes (`official_communes.geojson`)**:
+   - Exact official administrative polygons (geoBoundaries ADM3):
+     - **Casbah**: **1.105 km²** (110.5 ha)
+     - **Bab El Oued**: **1.232 km²** (123.2 ha)
+     - **Alger Centre** (including Telemly): **3.847 km²** (384.7 ha)
+   - **Combined Casbah + Bab El Oued**: **2.337 km²** (matches the planned `1.0–2.5 km²` transect design perfectly).
+   - **Combined Casbah + Bab El Oued + Alger Centre**: **6.184 km²**.
 
 ---
 
-## How to Adjust or Edit the Boundaries (Optional)
+## How to Inspect and Select Your AOI in QGIS
 
-If you wish to tweak or modify any corner in QGIS:
-1. Select the `District Strata` layer in the QGIS Layers panel.
-2. Click **Toggle Editing** (`Ctrl+E` or pencil icon).
-3. Use the **Vertex Tool** to adjust nodes or snap to streets/ridges.
-4. Export or overwrite `gis/districts.geojson` and `data/00_raw/aoi/districts.geojson`.
-5. Update `aoi.geojson` with the unified outer boundary.
+1. Open `gis/AlGis_AOI_Review.qgs` in QGIS.
+2. Zoom in to observe the official commune borders superimposed on Google Satellite imagery.
+3. Confirm whether you prefer:
+   - **Option A (Recommended for Local Compute & Research Scope)**: The official core communes **Casbah + Bab El Oued** (`2.34 km²`), which fits within local compute resources and the project plan bounds.
+   - **Option B (Full Wilaya Macro-Scale)**: The entire **Wilaya 16** (`768.8 km²`), which will require cloud batch execution.
