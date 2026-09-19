@@ -1,16 +1,16 @@
 ---
 id: G-003
 title: "Download the terrain models: GLO-30 and FABDEM"
-status: todo
+status: done
 priority: high
-progress: 0
+progress: 100
 assignee: "unassigned"
 discipline: "data"
 work_chain: "p1-acquisition"
 milestone: "M1"
 dependencies: ["S-004"]
 blocks: ["H-001"]
-completed: ""
+completed: "2026-09-19"
 sha: ""
 pm-task: true
 ---
@@ -21,6 +21,6 @@ Fetch Copernicus GLO-30 (a DSM, the open variant) and FABDEM (a DTM, the researc
 
 ### Acceptance Criteria
 
-- [ ] GLO-30 tile N36 E003 downloaded and registered as licence_class `open`
-- [ ] FABDEM tile N36E003 extracted and registered as licence_class `noncommercial`
-- [ ] Both datums confirmed EGM2008 and recorded in `docs/data_dictionary.md`
+- [x] GLO-30 tile N36 E003 downloaded and registered as licence_class `open`
+- [x] FABDEM tile N36E003 extracted and registered as licence_class `noncommercial`
+- [x] Both datums confirmed EGM2008 and recorded in `docs/data_dictionary.md`

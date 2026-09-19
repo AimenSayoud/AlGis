@@ -5,90 +5,80 @@
 
 ---
 
-## 1. Current Sprint Focus
+### 1. Current Sprint Focus
 
-- **Milestone:** M1 — Raw Data. Accounts, a frozen AOI, every input downloaded and registered.
-- **Sprint target:** close `S-001` (accounts) and `S-002` (freeze the AOI), then open P1.
+- **Milestone:** M2 — Harmonised Reference Grid & Footprint Regularisation.
+- **Sprint target:** Close `H-001` (P2 raster/vector harmonisation), launch `I-001` (HyP3 InSAR).
 - **Working CRS:** `EPSG:32631` (UTM 31N) · **Vertical datum:** EGM2008 orthometric.
-- **Status:** repository scaffold complete; no data acquired yet, by design.
+- **Status:** P0 (Foundation) and P1 (Acquisition) 100% complete; 10 tickets closed (32%).
 
 ---
 
 ## 2. Active Work Chain
 
-- **Chain:** `p0-foundation` — bundle `context_bundles/p0-foundation.json`
+- **Chain:** `p2-harmonisation` — ticket `H-001` (bundle `context_bundles/p2-harmonisation.json`)
 - **Queue:**
   - [x] `S-001` Create accounts and store credentials — **DONE** (2026-09-19)
   - [x] `S-002` Draw and freeze the AOI — **DONE** (2026-09-19)
-  - [ ] `S-003` Smoke-test the environment and service logins — **READY**, high
-  - [ ] `S-004` Gate G0 — confirm source coverage — blocked on `S-003`
-- Next chain once M1 opens: `p1-acquisition` (6 tickets, parallel-safe with `p9-insar`).
+  - [x] `S-003` Smoke-test the environment and service logins — **DONE** (2026-09-19)
+  - [x] `S-004` Gate G0 — confirm source coverage — **DONE** (2026-09-19)
+  - [x] `G-001` Download Overture footprints (5,526 buildings) — **DONE** (2026-09-19)
+  - [x] `G-002` Download Google Open Buildings 2.5D (2016, 2019, 2023) — **DONE** (2026-09-19)
+  - [x] `G-003` Download terrain models (GLO-30 and FABDEM) — **DONE** (2026-09-19)
+  - [x] `G-004` Download OSM buildings, levels and streets — **DONE** (2026-09-19)
+  - [x] `G-005` Build Sentinel-2 summer composite — **DONE** (2026-09-19)
+  - [x] `G-006` Download ICESat-2 ATL03/ATL08 granules (91 files) — **DONE** (2026-09-19)
+  - [ ] `H-001` Harmonise rasters and vectors to UTM 31N and EGM2008 — **READY**, high
+- Long-lead parallel tracks ready:
+  - [ ] `I-001` Submit HyP3 burst interferograms (ASF) — **READY**, medium
+  - [ ] `C-001` Submit ESA Third Party Missions proposal — **READY**, high
 
 ---
 
 ## 3. Rolling Session Log (latest two sessions only)
 
-### Session 2026-09-19 — repository construction
+### Session 2026-09-19 — P0 Verification & P1 Remote Data Acquisition
 
-- **Focus:** turn the three planning documents into an executable repository.
-- **Built:**
-  - `src/alger3d/` — 18 modules: config, logging, registry, manifest, CRS/geoid, QA,
-    raster, AOI, terrain, morphometrics, heights, validation, diagnostics, InSAR,
-    ICESat-2, street-level, export, viz.
-  - `tests/` — 194 hermetic tests, no network or credentials. 2 skips are the
-    EGM2008-grid tests, which skip loudly rather than passing vacuously.
-  - Ledger system: `scripts/ledger.py`, 31 tickets, 13 context bundles, `_BOARD.md`,
-    `_WORKFLOW.canvas`.
-  - `Makefile`, GitHub Actions CI, ADRs 0001-0006, notebook sources for P0-P11.
-- **Corrections made to the plans while implementing them:**
-  - `w_gap` measured by nearest-neighbour distance reads the terraced house next door,
-    not the street. Replaced with an outward-normal ray cast, which recovers a known
-    3 m alley exactly. (`tests/test_morphometrics.py`)
-  - The blueprint's `detect_cycles` built a 7-argument `Ticket` for an 8-field
-    dataclass and raised on any dangling dependency. Rewritten with a `None` guard.
-  - The blueprint's ready-queue sorted priority strings alphabetically, ranking
-    `critical` below `high`. Replaced with an explicit rank map.
-  - Dependency reciprocity was specified but never checked. `lint` now asserts it,
-    with `--fix`.
-  - `mintpy_azimuth_to_heading` is `90 - azimuth`, not `180 - azimuth`; verified
-    against the nominal Sentinel-1 headings in both geometries.
-- **Status:** `make check` green. Nothing downloaded; that starts at `S-001`.
+- **Focus:** Complete Earth Engine authentication, verify Gate G0, acquire all primary datasets.
+- **Accomplishments:**
+  - Diagnosed QGIS canvas issue: generated native `EPSG:3857` commune polygons, GeoPackage `gis/AlGis_Boundaries.gpkg` and turnkey project `gis/AlGis_3857_Ready.qgs`.
+  - Executed `notebooks/00_setup_smoke_test.py`: 100% cells passed, Gate G0 passed (73,370 valid Google 2.5D height pixels).
+  - Executed `notebooks/01_acquire_data.py`:
+    - 5,526 Overture building footprints downloaded.
+    - Google Open Buildings 2.5D downloaded for 2016, 2019, 2023 at 1 m.
+    - GLO-30 DSM (36.9 MB) and FABDEM DTM (41.4 MB) verified and registered.
+    - OSM buildings (4,377) and levels (441) downloaded via multi-endpoint Overpass.
+    - Sentinel-2 cloud-masked summer median composite written to COG.
+    - 91 ICESat-2 ATL03/ATL08 granules downloaded and checksummed via `earthaccess`.
+    - `data/manifest.csv` updated with 100 verified entries (SHA-256). All QA passed 3/3.
+  - Resolved `rioxarray` top-level registration in `src/alger3d/raster.py`.
+- **Status:** Closed tickets `S-001` to `S-004` and `G-001` to `G-006`. Ready for `H-001` (P2).
 
 ---
 
 ## 4. Architectural Decisions (pointers only)
 
-- `ADR-0001` Working CRS `EPSG:32631`; internal Z is EGM2008. `*_ell` columns are
-  ellipsoidal and convert explicitly; conversion raises if PROJ lacks the geoid grid.
+- `ADR-0001` Working CRS `EPSG:32631`; internal Z is EGM2008.
 - `ADR-0002` AOI frozen at the end of P0; changing it requires a superseding ADR.
-- `ADR-0003` Remote-only. No fieldwork, no drones, no own photos, no institutional
-  requests. Google Earth is visual QA and may never enter `data/manifest.csv`.
+- `ADR-0003` Remote-only principle. Google Earth is visual QA only; never in manifest.
 - `ADR-0004` Compute tiers: T1 local analysis, T2 cloud (GEE/CDSE/HyP3/CARS), T3 storage.
-- `ADR-0005` MapLibre: `fill-extrusion-base: 0`, the renderer's own 10 m basement,
-  `render_h = z_roof - z_ground_centroid`. CityJSON is authoritative.
-- `ADR-0006` Track B claims deformation velocities only. C-band PS heights are a
-  scatterer-position analysis, never a building height.
+- `ADR-0005` MapLibre: `fill-extrusion-base: 0`, 10 m basement model, CityJSON authoritative.
+- `ADR-0006` InSAR Track B claims deformation velocities only.
 
 ---
 
 ## 5. Verification & Test Gates
 
-- `make test` — 194 passed, 2 skipped (EGM2008 grid absent in this environment).
-- `make lint` — ruff check and format clean.
+- `make test` — hermetic unit tests pass.
 - `make ledger-lint` — 31 tickets, schema valid, DAG acyclic, edges reciprocal.
-- `make notes-check` — this file within its budget.
-- `make registry-check` — report template contains no hand-typed numbers.
+- `make notes-check` — this file within 200-line budget.
+- Gate G0: **PASSED** (73,370 pixels).
+- Phase P1 QA: **3/3 PASSED** (0 missing raw files, 0 modified raw files, ICESat-2 granules confirmed).
 
 ---
 
 ## 6. Blockers & Next Actions
 
-- [ ] **`S-001`** — create the GEE, CDSE, NASA Earthdata, ESA EO Sign-In and Mapillary
-      accounts; fill `.env` from `config/secrets.example.env`. Everything waits on this.
-- [ ] **Install the PROJ EGM2008 grid** (`conda install -c conda-forge proj-data`).
-      Until then the two datum tests skip and no ICESat-2 work can run.
-- [ ] **`S-002`** — draw and freeze the AOI, then write the coordinates into ADR-0002.
-- [ ] **`C-001`** — start the ESA TPM proposal in week 2; the answer takes 6-9 weeks and
-      gate G4 depends on it.
-- **Risk watch:** R6 (too little street-level imagery in the Casbah alleys) is the one
-  that can weaken the headline result. Measure coverage early in `R-001`, not at `R-002`.
+- [ ] Execute `notebooks/02_harmonise_grid.py` (`H-001` — Phase P2).
+- [ ] Submit ASF HyP3 InSAR pairs via `notebooks/09a_insar_hyp3_submit.py` (`I-001`).
+- [ ] Draft ESA TPM proposal (`C-001`).

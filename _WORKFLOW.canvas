@@ -23,7 +23,7 @@
     {
       "id": "S-003",
       "type": "text",
-      "text": "**S-003** \u00b7 todo\nSmoke-test the environment and every service login\n@unassigned",
+      "text": "**S-003** \u00b7 done\nSmoke-test the environment and every service login\n@Aymen",
       "x": 420,
       "y": 130,
       "width": 320,
@@ -53,7 +53,7 @@
     {
       "id": "S-004",
       "type": "text",
-      "text": "**S-004** \u00b7 todo\nGate G0 \u2014 confirm the key height sources cover the AOI\n@unassigned",
+      "text": "**S-004** \u00b7 done\nGate G0 \u2014 confirm the key height sources cover the AOI\n@Aymen",
       "x": 840,
       "y": 260,
       "width": 320,
@@ -63,7 +63,7 @@
     {
       "id": "G-001",
       "type": "text",
-      "text": "**G-001** \u00b7 todo\nDownload Overture footprints\n@unassigned",
+      "text": "**G-001** \u00b7 done\nDownload Overture footprints\n@unassigned",
       "x": 1260,
       "y": 0,
       "width": 320,
@@ -73,7 +73,7 @@
     {
       "id": "G-002",
       "type": "text",
-      "text": "**G-002** \u00b7 todo\nDownload Google Open Buildings 2.5D for 2016, 2019 and 2023\n@unassigned",
+      "text": "**G-002** \u00b7 done\nDownload Google Open Buildings 2.5D for 2016, 2019 and 2023\n@unassigned",
       "x": 1260,
       "y": 130,
       "width": 320,
@@ -83,7 +83,7 @@
     {
       "id": "G-003",
       "type": "text",
-      "text": "**G-003** \u00b7 todo\nDownload the terrain models: GLO-30 and FABDEM\n@unassigned",
+      "text": "**G-003** \u00b7 done\nDownload the terrain models: GLO-30 and FABDEM\n@unassigned",
       "x": 1260,
       "y": 260,
       "width": 320,
@@ -93,7 +93,7 @@
     {
       "id": "G-004",
       "type": "text",
-      "text": "**G-004** \u00b7 todo\nDownload OSM buildings, levels and streets\n@unassigned",
+      "text": "**G-004** \u00b7 done\nDownload OSM buildings, levels and streets\n@unassigned",
       "x": 1260,
       "y": 390,
       "width": 320,
@@ -103,7 +103,7 @@
     {
       "id": "G-005",
       "type": "text",
-      "text": "**G-005** \u00b7 todo\nBuild a Sentinel-2 summer composite\n@unassigned",
+      "text": "**G-005** \u00b7 done\nBuild a Sentinel-2 summer composite\n@unassigned",
       "x": 1260,
       "y": 520,
       "width": 320,
@@ -113,7 +113,7 @@
     {
       "id": "G-006",
       "type": "text",
-      "text": "**G-006** \u00b7 todo\nDownload ICESat-2 ATL03 and ATL08 granules\n@unassigned",
+      "text": "**G-006** \u00b7 done\nDownload ICESat-2 ATL03 and ATL08 granules\n@unassigned",
       "x": 1260,
       "y": 650,
       "width": 320,

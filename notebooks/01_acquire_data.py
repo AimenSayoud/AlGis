@@ -183,9 +183,23 @@ out geom;
 """
 out = cfg.path("raw", "osm", "overpass_buildings_streets.json")
 if not (SKIP_EXISTING and out.exists()):
-    response = requests.post(
-        "https://overpass-api.de/api/interpreter", data={"data": query}, timeout=300
-    )
+    headers = {"User-Agent": "Alger3D-Research-Project/0.1.0 (aimen.sayoud.polska@gmail.com)"}
+    endpoints = [
+        "https://overpass.kumi.systems/api/interpreter",
+        "https://overpass-api.de/api/interpreter",
+        "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+    ]
+    response = None
+    for endpoint in endpoints:
+        try:
+            r = requests.post(endpoint, data={"data": query}, headers=headers, timeout=180)
+            if r.status_code == 200:
+                response = r
+                break
+        except Exception as e:
+            log.warning("Overpass endpoint %s failed: %s", endpoint, e)
+    if response is None:
+        raise RuntimeError("All Overpass endpoints timed out or failed")
     response.raise_for_status()
     out.write_text(json.dumps(response.json()), encoding="utf-8")
 register(

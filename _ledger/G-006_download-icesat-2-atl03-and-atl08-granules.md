@@ -1,16 +1,16 @@
 ---
 id: G-006
 title: "Download ICESat-2 ATL03 and ATL08 granules"
-status: todo
+status: done
 priority: medium
-progress: 0
+progress: 100
 assignee: "unassigned"
 discipline: "data"
 work_chain: "p1-acquisition"
 milestone: "M2"
 dependencies: ["S-004"]
 blocks: ["R-005"]
-completed: ""
+completed: "2026-09-19"
 sha: ""
 pm-task: true
 ---
@@ -21,6 +21,6 @@ Search and download every ATL03/ATL08 granule crossing the AOI. Coverage will be
 
 ### Acceptance Criteria
 
-- [ ] Granules downloaded to `data/00_raw/icesat2/` and registered
-- [ ] `p1.icesat2.n_granules` in the registry
-- [ ] Expected sparseness noted in the phase log
+- [x] Granules downloaded to `data/00_raw/icesat2/` and registered
+- [x] `p1.icesat2.n_granules` in the registry
+- [x] Expected sparseness noted in the phase log

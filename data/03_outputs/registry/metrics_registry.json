@@ -28,5 +28,35 @@
     "phase": "p0",
     "value": 73370,
     "written_utc": "2026-09-19T16:50:34+00:00"
+  },
+  "p1.google_25d.n_files": {
+    "note": "",
+    "phase": "p1",
+    "value": 3,
+    "written_utc": "2026-09-19T20:24:15+00:00"
+  },
+  "p1.icesat2.n_granules": {
+    "note": "",
+    "phase": "p1",
+    "value": 91,
+    "written_utc": "2026-09-19T19:28:26+00:00"
+  },
+  "p1.osm.n_buildings": {
+    "note": "",
+    "phase": "p1",
+    "value": 4377,
+    "written_utc": "2026-09-19T17:22:19+00:00"
+  },
+  "p1.osm.n_with_levels": {
+    "note": "OSM levels are a weak but independent height source",
+    "phase": "p1",
+    "value": 441,
+    "written_utc": "2026-09-19T17:22:19+00:00"
+  },
+  "p1.overture.n_features": {
+    "note": "",
+    "phase": "p1",
+    "value": 5526,
+    "written_utc": "2026-09-19T20:24:15+00:00"
   }
 }

@@ -1,16 +1,16 @@
 ---
 id: G-004
 title: "Download OSM buildings, levels and streets"
-status: todo
+status: done
 priority: medium
-progress: 0
+progress: 100
 assignee: "unassigned"
 discipline: "data"
 work_chain: "p1-acquisition"
 milestone: "M1"
 dependencies: ["S-004"]
 blocks: ["H-001"]
-completed: ""
+completed: "2026-09-19"
 sha: ""
 pm-task: true
 ---
@@ -21,5 +21,5 @@ Fetch OSM buildings with `building:levels` and the street network via Overpass. 
 
 ### Acceptance Criteria
 
-- [ ] Raw Overpass JSON saved and registered under ODbL
-- [ ] `p1.osm.n_buildings` and `p1.osm.n_with_levels` in the registry
+- [x] Raw Overpass JSON saved and registered under ODbL
+- [x] `p1.osm.n_buildings` and `p1.osm.n_with_levels` in the registry

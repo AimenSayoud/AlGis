@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 import numpy as np
+import rioxarray  # noqa: F401 - registers the .rio accessor on xarray objects
 
 if TYPE_CHECKING:  # pragma: no cover
     import geopandas as gpd

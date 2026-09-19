@@ -1,16 +1,16 @@
 ---
 id: G-001
 title: "Download Overture footprints"
-status: todo
+status: done
 priority: high
-progress: 0
+progress: 100
 assignee: "unassigned"
 discipline: "data"
 work_chain: "p1-acquisition"
 milestone: "M1"
 dependencies: ["S-004"]
 blocks: ["H-001"]
-completed: ""
+completed: "2026-09-19"
 sha: ""
 pm-task: true
 ---
@@ -21,6 +21,6 @@ Fetch Overture `building` features for the buffered AOI bounding box and registe
 
 ### Acceptance Criteria
 
-- [ ] `data/00_raw/overture/buildings.parquet` exists and intersects the AOI
-- [ ] Manifest row written by `alger3d.manifest.register` with release version and ODbL licence
-- [ ] `p1.overture.n_features` in the registry
+- [x] `data/00_raw/overture/buildings.parquet` exists and intersects the AOI
+- [x] Manifest row written by `alger3d.manifest.register` with release version and ODbL licence
+- [x] `p1.overture.n_features` in the registry
