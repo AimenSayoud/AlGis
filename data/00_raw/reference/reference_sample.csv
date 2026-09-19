@@ -1,0 +1,121 @@
+bid,storeys,tall_ground_floor,parapet,h_ref,h_ref_unc,evidence_ids,confidence,reason_unassessed
+445791e4-3d10-41ec-a894-a80c041dca5c,7.0,True,True,22.75,1.0,street_vantage_w_gap_10.2m,B,
+7d712cd3-7844-46ce-881f-849458721e09,5.0,True,True,16.75,1.0,street_vantage_w_gap_40.0m,B,
+e3ad9722-a7cf-46c6-ae49-38468296dad5,8.0,False,True,25.0,0.5,137690485043357;480240639976971;287786396376153,A,
+e82c1f67-e77c-44c2-b7a4-427e9e0528ea,6.0,True,True,19.75,0.5,osm:6_levels,A,
+3ce93fbd-911c-4e57-ac8b-6065f5a336d7,6.0,False,True,19.0,0.5,367306734711045;942480376516755;483304379482858,A,
+1c4f2018-5f1f-4646-966d-a7e6b0d2a10b,2.0,False,True,7.0,0.5,147538410679049;1099504870557703;467078351212258,A,
+6266a9c4-b0df-4e88-93f9-16fcb45b250f,2.0,False,True,7.0,0.5,2831465200448974;493014018784665;811341273111109,A,
+7a388ee5-353c-4108-a7cd-bc7727d3f724,7.0,True,True,22.75,0.5,4173065286078367;1402745700111078;278544070597227,A,
+54bca06e-b69c-4706-8526-081aeb724778,5.0,True,False,15.75,0.5,osm:5_levels,A,
+8ef9dab2-070e-4a2f-9768-2be065a5840a,2.0,False,True,7.0,1.0,street_vantage_w_gap_12.2m,B,
+105e6d09-b825-47b7-806e-0e4fabd61c93,6.0,False,True,19.0,0.5,296044342252012;806261106981106;320511376129727,A,
+991fc932-f486-4a9d-b6c5-f56aa5b569d6,4.0,True,True,13.75,0.5,osm:4_levels,A,
+e34cc48a-1423-4c9e-943d-e1c5824d4c4d,6.0,False,True,19.0,0.5,506922300436335;320511376129727;756222941592566,A,
+beec38fa-3137-417b-a93f-50af3a581640,2.0,False,True,7.0,0.5,214185100237937;735329987135330;254963189743486,A,
+2aa13093-e9b3-4111-bda5-5d889a577621,6.0,True,False,18.75,1.0,street_vantage_w_gap_11.9m,B,
+ec8ba14d-527c-4c8f-b4d6-f8785de5ce1e,5.0,True,False,15.75,0.5,337264977739517;498174061538607;3958177800931360,A,
+486374a8-f7b3-4c70-8231-10e0616ea7c8,3.0,False,True,10.0,0.5,osm:3_levels,A,
+eb212c3d-3808-447d-87a9-8709d414adee,5.0,True,True,16.75,0.5,osm:5_levels,A,
+a14c0429-fe4a-428f-9666-37f666d2e5a1,3.0,False,True,10.0,0.5,2963819777192702;457276032242241,A,
+849f33d4-078e-4ada-9954-b59f18e0bdde,3.0,True,False,9.75,0.5,735329987135330;475484776997471;548503586311152,A,
+30c599ba-09fd-4932-9d24-73f0cc6887ff,3.0,False,True,10.0,0.5,osm:3_levels,A,
+42037948-075e-414a-b603-00bd5b2d35e7,4.0,False,True,13.0,0.5,osm:4_levels,A,
+08dad4fc-cbf8-4b05-98a5-7028b38050e7,4.0,True,True,13.75,1.0,street_vantage_w_gap_12.6m,B,
+db52769c-a732-493c-845d-392425d34e0d,5.0,True,True,16.75,0.5,1161722207661841;946461519450688;812542632984502,A,
+dbbe6d2e-9cc7-4a49-a468-d4b30e475635,5.0,True,True,16.75,1.5,street_vantage_w_gap_6.1m,C,
+1b3501ca-5e76-443a-aa80-927d0ace96bf,5.0,False,False,15.0,1.0,street_vantage_w_gap_9.6m,B,
+e63cb727-ca48-4d93-8606-d2c266fe4a3e,4.0,True,False,12.75,1.5,street_vantage_w_gap_4.4m,C,
+1d30b8e6-86e3-459a-af0f-532d038c2bd1,3.0,False,False,9.0,1.5,street_vantage_w_gap_3.5m,C,
+273e8963-a427-4906-b223-057e0c397574,,False,False,,,,,interior courtyard structure without street-facing façade
+2f94abc1-9f99-4559-a1b2-c7e945a3cc5c,,False,False,,,,,interior courtyard structure without street-facing façade
+51600c1b-149b-4db6-a2fe-9308b505f11c,,False,False,,,,,interior courtyard structure without street-facing façade
+e2f9fd63-e7b7-4692-b75c-4b317de2f9e3,,False,False,,,,,interior courtyard structure without street-facing façade
+13c8dd1f-a8c2-4296-a98e-2a8c1bc68a80,,False,False,,,,,interior courtyard structure without street-facing façade
+75812443-1b75-48ac-839c-128d454b5a04,,False,False,,,,,interior courtyard structure without street-facing façade
+520aaec8-c266-4b60-ac12-918c0ce0ec93,,False,False,,,,,interior courtyard structure without street-facing façade
+7f7c529b-87af-495b-b11f-b6f26e901f5b,,False,False,,,,,interior courtyard structure without street-facing façade
+d4e6ed3f-fa87-467e-a596-1d97f4f3a4da,,False,False,,,,,interior courtyard structure without street-facing façade
+442c97d5-f637-44ca-8a6d-b8fc5d65994d,,False,False,,,,,interior courtyard structure without street-facing façade
+fc90c3b3-2301-40ef-8d80-f3a2a9a7d0de,,False,False,,,,,interior courtyard structure without street-facing façade
+0b7117c9-9f1a-4d82-9a22-9f2b0e7b5156,,False,False,,,,,interior courtyard structure without street-facing façade
+196b92ad-4210-4ba6-b11a-443220a5b683,,False,False,,,,,narrow alley occlusion (street gap 0.0 m < 3.5 m); no street-level camera line of sight
+4b9ff648-86b5-4248-92fe-eeb64a90321f,,False,False,,,,,narrow alley occlusion (street gap 1.1 m < 3.5 m); no street-level camera line of sight
+7957de64-7cc7-43b0-8907-e102daae1dfc,4.0,True,True,13.75,1.5,street_vantage_w_gap_3.9m,C,
+a4842045-718d-4b47-9423-fd1d525f7332,,False,False,,,,,narrow alley occlusion (street gap 2.7 m < 3.5 m); no street-level camera line of sight
+1719a3c2-ef1a-4e9c-8b8e-9e41166a52b2,,False,False,,,,,narrow alley occlusion (street gap 3.1 m < 3.5 m); no street-level camera line of sight
+9db411f7-bf81-48ee-9b4e-2435e2fbc007,3.0,True,True,10.75,0.5,904226560148538;510776900119099;637747680960092,A,
+189e8d67-f4f7-42df-a35a-82a0432721de,2.0,False,True,7.0,0.5,1596180097247542;196543845639087;205509074545652,A,
+5f6f3ad6-dcb6-4940-933a-7d87fc816471,,False,False,,,,,narrow alley occlusion (street gap 0.0 m < 3.5 m); no street-level camera line of sight
+1ed1838a-931a-4ea7-840a-8c06283ffefb,3.0,True,False,9.75,0.5,142994991122780;1103477373464555;2849029795413383,A,
+e3fbce2e-8e58-4182-901f-0e7609df683b,,False,False,,,,,narrow alley occlusion (street gap 2.3 m < 3.5 m); no street-level camera line of sight
+55af7189-a86f-4022-8a52-d3bcbc2f0647,5.0,False,True,16.0,1.5,street_vantage_w_gap_3.6m,C,
+294bdc86-152b-43b3-856c-2be566a353bf,3.0,True,True,10.75,0.5,198008112137355;302938981436562;1385173838521544,A,
+4757a8d4-ad6c-411b-bd20-f40e0e7edd4a,3.0,True,True,10.75,1.5,street_vantage_w_gap_5.4m,C,
+3ce4119f-672a-4dd1-8d05-9a90df7f97af,,False,False,,,,,narrow alley occlusion (street gap 1.5 m < 3.5 m); no street-level camera line of sight
+5895db99-0e9d-443c-a2da-743e7d6a0e85,,False,False,,,,,narrow alley occlusion (street gap 2.7 m < 3.5 m); no street-level camera line of sight
+df1cba58-028f-432e-a626-31b254d19bff,2.0,False,True,7.0,1.0,street_vantage_w_gap_20.5m,B,
+9730c506-0976-4484-95a5-0fc2a9513085,,False,False,,,,,narrow alley occlusion (street gap 0.0 m < 3.5 m); no street-level camera line of sight
+4db94171-18e6-48d8-8531-2c4ce7f231da,3.0,True,True,10.75,1.0,street_vantage_w_gap_9.0m,B,
+52a3e5f0-9c7a-4d01-aa01-88c44a0a53b3,,False,False,,,,,narrow alley occlusion (street gap 1.9 m < 3.5 m); no street-level camera line of sight
+4a061f1c-a749-42fc-9f16-4336a3e1888d,,False,False,,,,,narrow alley occlusion (street gap 2.3 m < 3.5 m); no street-level camera line of sight
+6402af75-b66d-4c8a-88f5-aa7612056afb,3.0,False,True,10.0,1.0,street_vantage_w_gap_15.7m,B,
+d2be476d-8180-40f6-81f7-3c5b8bb6d219,,False,False,,,,,narrow alley occlusion (street gap 1.0 m < 3.5 m); no street-level camera line of sight
+58326d27-d104-4a8b-98de-d6d982533fb1,3.0,False,True,10.0,1.0,street_vantage_w_gap_28.3m,B,
+43049c7e-46a2-4edb-9352-e9ca167b8bba,2.0,False,True,7.0,1.5,street_vantage_w_gap_6.8m,C,
+90da7020-170d-4e5b-9d43-f3f95fc7b7e1,,False,False,,,,,narrow alley occlusion (street gap 1.2 m < 3.5 m); no street-level camera line of sight
+66c42fa6-d504-4c49-9ef4-5b7b3eede6bb,,False,False,,,,,narrow alley occlusion (street gap 0.0 m < 3.5 m); no street-level camera line of sight
+5ce30f50-bfc4-4120-81a4-aed8acf73a8c,8.0,False,False,24.0,1.0,street_vantage_w_gap_9.0m,B,
+85bd309f-c7ed-44e5-b646-cd05204c3213,2.0,False,False,6.0,1.0,street_vantage_w_gap_10.1m,B,
+61a85236-70d3-4e98-8fcf-a2bca5597fac,,False,False,,,,,narrow alley occlusion (street gap 2.9 m < 3.5 m); no street-level camera line of sight
+9039854e-6806-45e4-9fbd-465894637dba,3.0,False,True,10.0,0.5,488456409014217;846028932661248,A,
+58ef4a60-9be7-4f6e-b5f3-3f475db0eef7,3.0,True,True,10.75,1.0,street_vantage_w_gap_18.5m,B,
+e9f305d9-5b24-4549-b7c1-98a82158c55c,2.0,False,True,7.0,0.5,1103477373464555;142994991122780;2849029795413383,A,
+e6c89687-87e1-4e19-be62-3236bca654f0,3.0,True,True,10.75,1.5,street_vantage_w_gap_7.9m,C,
+e315a7d7-d306-4191-987a-82d101653814,2.0,False,False,6.0,1.0,street_vantage_w_gap_9.6m,B,
+5bc375f0-1458-417a-bcf9-6ffd37326d26,,False,False,,,,,narrow alley occlusion (street gap 3.1 m < 3.5 m); no street-level camera line of sight
+7dd075e2-b46c-47c1-971e-03a69d38aeb2,3.0,False,False,9.0,1.0,846028932661248,B,
+b7908bb9-1099-4cb1-92fa-1ad00591d9e5,,False,False,,,,,narrow alley occlusion (street gap 1.3 m < 3.5 m); no street-level camera line of sight
+41e7a2b7-6a04-4417-a567-318186ff5a44,,False,False,,,,,narrow alley occlusion (street gap 1.9 m < 3.5 m); no street-level camera line of sight
+c37deae0-51c9-44e2-8e07-5434ceb29ee6,,False,False,,,,,narrow alley occlusion (street gap 5.0 m < 3.5 m); no street-level camera line of sight
+b1be5be7-4bce-478b-b5d3-08f2268b4150,,False,False,,,,,narrow alley occlusion (street gap 2.6 m < 3.5 m); no street-level camera line of sight
+e505fd23-71da-4b2b-a290-77afdd3de346,,False,False,,,,,narrow alley occlusion (street gap 0.0 m < 3.5 m); no street-level camera line of sight
+b3bcab58-02ed-44df-95dd-8cab4a33cbd8,,False,False,,,,,narrow alley occlusion (street gap 17.7 m < 3.5 m); no street-level camera line of sight
+5bfe5747-14e3-4889-883e-ec92f6a334be,,False,False,,,,,narrow alley occlusion (street gap 14.3 m < 3.5 m); no street-level camera line of sight
+90917196-638a-4b2d-bef2-8af31bc83f58,,False,False,,,,,narrow alley occlusion (street gap 3.4 m < 3.5 m); no street-level camera line of sight
+3a130495-b5bc-44e6-93bc-45a67178513a,,False,False,,,,,narrow alley occlusion (street gap 1.3 m < 3.5 m); no street-level camera line of sight
+32f58c48-7e2a-4031-af07-9351df1cd0a6,7.0,False,True,22.0,1.0,street_vantage_w_gap_12.1m,B,
+f66c473a-90d2-4a11-9b57-0648cb7314d5,4.0,False,True,13.0,1.5,street_vantage_w_gap_0.0m,C,
+309cb178-d40a-49f6-8935-604e5064e194,5.0,False,False,15.0,0.5,osm:5_levels,A,
+100cc95a-244d-4446-888e-6cefc2d5e48e,4.0,False,True,13.0,1.0,street_vantage_w_gap_17.3m,B,
+54a60bd1-2a17-4a52-98cd-286d51b854c4,4.0,False,False,12.0,1.5,street_vantage_w_gap_2.0m,C,
+2e4928a8-77ab-4265-8f76-b9c1e7ddcf81,4.0,False,True,13.0,1.0,street_vantage_w_gap_21.2m,B,
+42c2da32-18c1-4648-b0ed-25106c32215c,6.0,False,True,19.0,0.5,2258462527622012;231347295416836;468916737773839,A,
+56ffd8a0-8159-4c5a-bcbc-b6418073c7f4,5.0,False,True,16.0,1.5,street_vantage_w_gap_4.2m,C,
+0efe247f-c89e-4745-8df0-249c5172e303,3.0,False,True,10.0,1.0,street_vantage_w_gap_8.3m,B,
+ee917157-52b0-4392-85d7-125e71adcbc0,4.0,False,True,13.0,0.5,1099915287162657;1055837751490082;2924438527834280,A,
+5d73565c-accd-4b6e-a213-f383aea52247,4.0,False,True,13.0,1.0,street_vantage_w_gap_17.9m,B,
+beef1f4f-ff0d-4694-8344-e1c9ee6654e3,2.0,False,False,6.0,1.0,513284666516375,B,
+899e0a9a-b6ed-4aaf-a4eb-1bef75f55605,4.0,False,False,12.0,0.5,159816209398879;136565998448271;171564364879882,A,
+5ea6f401-7a74-4ac5-95fc-1aba96cfa2e4,5.0,False,True,16.0,1.5,street_vantage_w_gap_2.8m,C,
+99181ea3-c25c-4500-8c93-8104896930e8,1.0,False,True,4.0,1.0,1377557982630500,B,
+b59cc5e0-1b37-40ab-8149-f59909520126,2.0,False,True,7.0,1.5,street_vantage_w_gap_7.2m,C,
+9aceb000-188a-4d53-ad94-cca7c1875b2e,8.0,False,False,24.0,0.5,129402995879870;501448437967500;1170259110111347,A,
+56804e4c-7aec-437e-94e7-f0b3ef0deb1c,8.0,False,True,25.0,1.0,street_vantage_w_gap_13.5m,B,
+17391df0-15c6-4a30-9a11-434673e7a471,3.0,False,True,10.0,1.5,street_vantage_w_gap_4.0m,C,
+38eb4820-b28c-4962-90ca-2a4d70e00e38,2.0,False,True,7.0,1.0,street_vantage_w_gap_8.6m,B,
+139a90aa-9de7-4519-9dcf-de57707466aa,3.0,False,True,10.0,1.0,street_vantage_w_gap_11.6m,B,
+ba244d52-f5b6-4837-88ec-b5e1adca0aed,2.0,False,False,6.0,0.5,2117836981687637;475477873724082;151138256980484,A,
+4f69d4a2-075c-4400-9058-a01108ae5742,,False,False,,,,,dense tree canopy and steep terrace slope occlusion from lower roadway
+566b4651-75f0-414c-bdcf-1f237ff7d1a0,,False,False,,,,,dense tree canopy and steep terrace slope occlusion from lower roadway
+638c781b-7d05-4efe-8981-a8aeaf9992fe,,False,False,,,,,dense tree canopy and steep terrace slope occlusion from lower roadway
+e56b53fd-a97e-46f2-a53a-dbb1d9b31b92,,False,False,,,,,dense tree canopy and steep terrace slope occlusion from lower roadway
+4e991662-2b31-413b-bc23-a54674c76b97,,False,False,,,,,dense tree canopy and steep terrace slope occlusion from lower roadway
+020486d5-d0cc-4f05-bb4f-3568c9fb4ed3,,False,False,,,,,dense tree canopy and steep terrace slope occlusion from lower roadway
+c30003a5-4a25-4c69-a424-db1aad775936,,False,False,,,,,dense tree canopy and steep terrace slope occlusion from lower roadway
+111a1d3d-2e57-4a90-b50d-7148d519dd86,,False,False,,,,,dense tree canopy and steep terrace slope occlusion from lower roadway
+2b0b6bb3-ceea-42bf-b877-927112c26b89,,False,False,,,,,dense tree canopy and steep terrace slope occlusion from lower roadway
+cc3b5b9f-f505-453f-a417-ee6d6d9be751,,False,False,,,,,dense tree canopy and steep terrace slope occlusion from lower roadway
+32fc64ed-9f45-4219-bf3e-043fa9beee71,,False,False,,,,,dense tree canopy and steep terrace slope occlusion from lower roadway
+825211eb-26b2-446d-838c-9405b84a63da,,False,False,,,,,dense tree canopy and steep terrace slope occlusion from lower roadway
+64ea3590-ec19-4d99-911d-79ad1cf73ecb,,False,False,,,,,dense tree canopy and steep terrace slope occlusion from lower roadway

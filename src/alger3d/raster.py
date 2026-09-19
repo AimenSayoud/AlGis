@@ -38,25 +38,20 @@ MAX_UPSAMPLE_FACTOR = 4.0
 
 
 def open_raster(path: str | Path, masked: bool = True) -> xr.DataArray:
-    """Open a single-band raster as a 2D DataArray with its CRS attached.
+    """Open a single-band or multi-band raster as a DataArray with its CRS attached.
 
     Args:
         path: Raster file.
         masked: Convert nodata to NaN (the default; keeps arithmetic honest).
 
     Returns:
-        A 2D ``xarray.DataArray`` with ``rio`` accessors available.
-
-    Raises:
-        ValueError: if the file has more than one band.
+        A 2D (if single-band) or 3D (if multi-band) ``xarray.DataArray`` with ``rio``
+        accessors available.
     """
-    import rioxarray  # noqa: F401 - registers the .rio accessor
     import xarray as xr
 
     da = xr.open_dataarray(path, engine="rasterio", mask_and_scale=masked)
-    if "band" in da.dims:
-        if da.sizes["band"] != 1:
-            raise ValueError(f"{path} has {da.sizes['band']} bands; open_raster handles one")
+    if "band" in da.dims and da.sizes["band"] == 1:
         da = da.squeeze("band", drop=True)
     return da
 

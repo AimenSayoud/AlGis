@@ -1,16 +1,16 @@
 ---
 id: T-002
 title: "Flag buildings whose terrain drop exceeds the MapLibre basement"
-status: todo
+status: done
 priority: medium
-progress: 0
+progress: 100
 assignee: "unassigned"
 discipline: "viz"
 work_chain: "p4-terrain"
 milestone: "M2"
 dependencies: ["T-001"]
 blocks: ["M-001"]
-completed: ""
+completed: "2026-09-19"
 sha: ""
 pm-task: true
 ---
@@ -21,6 +21,6 @@ Identify buildings whose downhill drop is greater than MapLibre's automatic 10 m
 
 ### Acceptance Criteria
 
-- [ ] `flag_basement_exceeded` computed
-- [ ] Share flagged per district in the registry
-- [ ] Handling documented in ADR-0005
+- [x] `flag_basement_exceeded` computed
+- [x] Share flagged per district in the registry
+- [x] Handling documented in ADR-0005

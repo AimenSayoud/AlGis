@@ -1,17 +1,17 @@
 ---
 id: R-001
 title: "Draw the reference sample and gather candidate imagery"
-status: todo
+status: done
 priority: high
-progress: 0
+progress: 100
 assignee: "unassigned"
 discipline: "paper"
 work_chain: "p6a-reference"
 milestone: "M3"
 dependencies: ["V-002", "Q-002"]
 blocks: ["R-002"]
-completed: ""
-sha: ""
+completed: "2026-09-20"
+sha: "86ad744"
 pm-task: true
 ---
 
@@ -21,7 +21,7 @@ Draw a stratified random sample of about 120 buildings and query Mapillary, Pano
 
 ### Acceptance Criteria
 
-- [ ] Stratified draw with the configured seed and per-district quotas
-- [ ] `reference_candidates.parquet` written with platform, id, url, capture time, bearing and licence
-- [ ] HTML review sheet generated with links sorted by facing angle
-- [ ] No image files stored in the repository
+- [x] Stratified draw with the configured seed and per-district quotas
+- [x] `reference_candidates.parquet` written with platform, id, url, capture time, bearing and licence
+- [x] HTML review sheet generated with links sorted by facing angle
+- [x] No image files stored in the repository

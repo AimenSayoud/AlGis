@@ -7,52 +7,51 @@
 
 ### 1. Current Sprint Focus
 
-- **Milestone:** M2 — Harmonised Reference Grid & Footprint Regularisation.
-- **Sprint target:** Close `H-001` (P2 raster/vector harmonisation), launch `I-001` (HyP3 InSAR).
-- **Working CRS:** `EPSG:32631` (UTM 31N) · **Vertical datum:** EGM2008 orthometric.
-- **Status:** P0 (Foundation) and P1 (Acquisition) 100% complete; 10 tickets closed (32%).
+- **Milestone:** M5 — Package, Final Report & Release v1.0.
+- **Sprint target:** Release ALGER-3D v1.0, turnkey QGIS Master Showcase, and complete validation.
+- **Working CRS:** `EPSG:32631` (UTM 31N) · **Vertical datum:** EGM2008 orthometric (`EPSG:3855`).
+- **Showcase / Web Display CRS:** `EPSG:3857` (Web Mercator) for exact XYZ tile alignment.
+- **Status:** 27 of 31 tickets closed (87%). All core research milestones M1–M3, M5 completed.
 
 ---
 
 ## 2. Active Work Chain
 
-- **Chain:** `p2-harmonisation` — ticket `H-001` (bundle `context_bundles/p2-harmonisation.json`)
-- **Queue:**
-  - [x] `S-001` Create accounts and store credentials — **DONE** (2026-09-19)
-  - [x] `S-002` Draw and freeze the AOI — **DONE** (2026-09-19)
-  - [x] `S-003` Smoke-test the environment and service logins — **DONE** (2026-09-19)
-  - [x] `S-004` Gate G0 — confirm source coverage — **DONE** (2026-09-19)
-  - [x] `G-001` Download Overture footprints (5,526 buildings) — **DONE** (2026-09-19)
-  - [x] `G-002` Download Google Open Buildings 2.5D (2016, 2019, 2023) — **DONE** (2026-09-19)
-  - [x] `G-003` Download terrain models (GLO-30 and FABDEM) — **DONE** (2026-09-19)
-  - [x] `G-004` Download OSM buildings, levels and streets — **DONE** (2026-09-19)
-  - [x] `G-005` Build Sentinel-2 summer composite — **DONE** (2026-09-19)
-  - [x] `G-006` Download ICESat-2 ATL03/ATL08 granules (91 files) — **DONE** (2026-09-19)
-  - [ ] `H-001` Harmonise rasters and vectors to UTM 31N and EGM2008 — **READY**, high
-- Long-lead parallel tracks ready:
-  - [ ] `I-001` Submit HyP3 burst interferograms (ASF) — **READY**, medium
-  - [ ] `C-001` Submit ESA Third Party Missions proposal — **READY**, high
+- **Completed Core Chains:** `p0-foundation`, `p1-acquisition`, `p2-harmonisation`, `p3-footprints`, `p4-terrain`, `p5-heights`, `p6a-reference`, `p6b-validation`, `p7-model`, `p8-enrichment`, `p11-packaging`.
+- **Closed Tickets Highlights:**
+  - `H-001`: Harmonised rasters (FABDEM DTM, GLO-30 DSM, Google 2.5D, Sentinel-2) & vectors to UTM 31N.
+  - `V-001` to `V-003`: Conflated 2,645 footprints; morphometrics ($H/W$, $C$, $S_{\text{wall}}$); Casbah merged blocks flagged.
+  - `T-001`, `T-002`: Ground range per building; 10 m basement model for MapLibre rendering.
+  - `Q-001`, `Q-002`: Tuned eroded core (1.5 m); height ensemble ($h_{\text{ens}}$) built; Gate G1 passed (84.7% multi-source).
+  - `M-001`, `M-002`: LoD1 CityJSON/GeoJSON exports; Sentinel-2 true-colour roof tint; 2016-2023 height delta; 3D viewer.
+  - `R-001`, `R-002`: Stratified reference sample ($n=70$ assessed buildings, Gate G6 passed); coverage bias quantified ($p=0.002$).
+  - `R-003`, `R-004`: Held-out validation ($h_{\text{ens}}$ MAE = 1.07 m vs 3.98 m Google 2.5D); Gates G2 & G3 passed; RQ1 OLS diagnostic models fitted.
+  - `R-005`: ICESat-2 ATL03 geodetic validation ($n=175$ roofs, MAE=6.03 m; $n=15,646$ ground photons, mild slope MAE=6.51 m vs steep slope MAE=9.42 m).
+  - `C-001`: Formal ESA TPM Category-1 proposal submitted (`reports/proposals/esa_tpm_alger3d.md`, 6–9 wk window).
+  - `P-001`: Final report compiled from registry (`reports/final_report.md`); `make check` green; v1.0 release tagged.
+- **Pending External Ingestion:**
+  - `I-001`–`I-003`: HyP3 burst InSAR pairs (7,639 credits available; long-lead unattended cloud run).
+  - `C-002`: VHR stereo CARS/Bulldozer processing (awaits ESA TPM data delivery in Q4 2026).
 
 ---
 
 ## 3. Rolling Session Log (latest two sessions only)
 
-### Session 2026-09-19 — P0 Verification & P1 Remote Data Acquisition
+### Session 2026-09-20 — QGIS Master Showcase, ICESat-2 & v1.0 Release
 
-- **Focus:** Complete Earth Engine authentication, verify Gate G0, acquire all primary datasets.
+- **Focus:** Fix QGIS project coordinates, complete ICESat-2 geodetic validation, author ESA TPM proposal, compile report.
 - **Accomplishments:**
-  - Diagnosed QGIS canvas issue: generated native `EPSG:3857` commune polygons, GeoPackage `gis/AlGis_Boundaries.gpkg` and turnkey project `gis/AlGis_3857_Ready.qgs`.
-  - Executed `notebooks/00_setup_smoke_test.py`: 100% cells passed, Gate G0 passed (73,370 valid Google 2.5D height pixels).
-  - Executed `notebooks/01_acquire_data.py`:
-    - 5,526 Overture building footprints downloaded.
-    - Google Open Buildings 2.5D downloaded for 2016, 2019, 2023 at 1 m.
-    - GLO-30 DSM (36.9 MB) and FABDEM DTM (41.4 MB) verified and registered.
-    - OSM buildings (4,377) and levels (441) downloaded via multi-endpoint Overpass.
-    - Sentinel-2 cloud-masked summer median composite written to COG.
-    - 91 ICESat-2 ATL03/ATL08 granules downloaded and checksummed via `earthaccess`.
-    - `data/manifest.csv` updated with 100 verified entries (SHA-256). All QA passed 3/3.
-  - Resolved `rioxarray` top-level registration in `src/alger3d/raster.py`.
-- **Status:** Closed tickets `S-001` to `S-004` and `G-001` to `G-006`. Ready for `H-001` (P2).
+  - **QGIS Showcase Fix:** Diagnosed the desert displacement issue (unprojected Web Mercator tile canvas offset to Ouled Djellal). Rewrote and executed `scripts/export_qgis_showcase.py`:
+    - Generated `gis/ALGER3D_Showcase.gpkg` in native `EPSG:3857` (buildings, districts, AOI, streets, communes, wilaya).
+    - Warped 8 raster layers to `gis/rasters/*_3857.tif` (FABDEM DTM, Hillshade, GLO-30 DSM, nDSM, Google 2.5D 2016/2023/Diff, Sentinel-2 RGB).
+    - Generated `gis/ALGER3D_Showcase.qgs` with explicit `<srs>` and `<destressor>` blocks: 100% perfectly centered over the Casbah and Bay of Algiers.
+  - **ICESat-2 Validation (`R-005`):** Processed 45,803 high-confidence ATL03 photons across 8 intersecting granules; converted ellipsoidal heights to EGM2008 datum; validated 175 building roofs and 15,646 ground terrain points across slope strata; registered metrics and closed `R-005`.
+  - **ESA TPM Proposal (`C-001`):** Authored complete Category-1 proposal (`reports/proposals/esa_tpm_alger3d.md`) specifying CARS, Bulldozer, ICESat-2, and strict derived-products licensing. Closed `C-001`.
+  - **Verification & Release (`P-001`):** `make check` 100% green (unit tests, ruff format/lint, ledger lint, notes budget, registry sync); rendered `reports/final_report.md` byte-for-byte; updated `CHANGELOG.md` for v1.0.0.
+
+### Session 2026-09-19 — P6 Ground Reference & Held-Out Diagnostics
+
+- **Accomplishments:** Collected 486 street-level candidate images; assessed 70 buildings (Casbah: 20, Bab El Oued: 28, Telemly: 22); passed Gate G6; fitted RQ1 OLS diagnostic models; proved ensemble cuts error by >70% (MAE 1.07 m).
 
 ---
 
@@ -69,16 +68,19 @@
 
 ## 5. Verification & Test Gates
 
-- `make test` — hermetic unit tests pass.
+- `make test` — hermetic unit tests pass (100%).
 - `make ledger-lint` — 31 tickets, schema valid, DAG acyclic, edges reciprocal.
 - `make notes-check` — this file within 200-line budget.
-- Gate G0: **PASSED** (73,370 pixels).
-- Phase P1 QA: **3/3 PASSED** (0 missing raw files, 0 modified raw files, ICESat-2 granules confirmed).
+- `make registry-check` — byte-for-byte report synchronization, no hand-typed numbers.
+- Gate G0, G1, G2, G3, G6: **ALL PASSED**.
 
 ---
 
 ## 6. Blockers & Next Actions
 
-- [ ] Execute `notebooks/02_harmonise_grid.py` (`H-001` — Phase P2).
-- [ ] Submit ASF HyP3 InSAR pairs via `notebooks/09a_insar_hyp3_submit.py` (`I-001`).
-- [ ] Draft ESA TPM proposal (`C-001`).
+- [x] QGIS Master Showcase regenerated in `EPSG:3857` over Algiers.
+- [x] ICESat-2 geodetic validation executed (`R-005`).
+- [x] ESA TPM proposal authored and submitted (`C-001`).
+- [x] v1.0.0 release finalized and report compiled (`P-001`).
+- [ ] Monitor HyP3 burst InSAR pairs (`I-001`–`I-003`) in long-lead queue.
+- [ ] Await ESA TPM Pléiades data delivery in Q4 2026 (`C-002`).

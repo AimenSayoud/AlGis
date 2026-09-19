@@ -4,7 +4,18 @@ All notable changes to this project are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.0.0] - 2026-09-20
+
+### Added
+- Turnkey QGIS Master Showcase (`gis/ALGER3D_Showcase.qgs`) and GeoPackage (`gis/ALGER3D_Showcase.gpkg`) in native `EPSG:3857` with 22 styled layers perfectly aligned over Algiers.
+- Full multi-source height ensemble (`h_ens`) achieving 1.07 m MAE (1.81 m RMSE, -0.39 m bias) on held-out reference data across Casbah, Bab El Oued, and Telemly.
+- Online street-level reference ground-truth dataset ($n=70$ verified buildings across Mapillary and Wikimedia Commons).
+- NASA ICESat-2 spaceborne geodetic LiDAR validation ($n=175$ roof elevations, $15,646$ ground terrain photons in EGM2008 datum).
+- Interactive 3D web viewer (`reports/viewer/index.html`) using MapLibre GL JS with 10 m basement model and Sentinel-2 roof tints.
+- Formal ESA Third Party Missions Category-1 scientific proposal for Pléiades tri-stereo archive (`reports/proposals/esa_tpm_alger3d.md`).
+- Automated pipeline and metrics registry (`data/03_outputs/registry/metrics_registry.json`) with Jinja2 report compiler.
+
+## [0.1.0] - 2026-09-19
 
 ### Added
 - Repository scaffold implementing `docs/plan/03_IMPLEMENTATION_PLAN.md`:

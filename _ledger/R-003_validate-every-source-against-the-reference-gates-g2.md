@@ -1,17 +1,17 @@
 ---
 id: R-003
 title: "Validate every source against the reference — gates G2 and G3"
-status: todo
+status: done
 priority: critical
-progress: 0
+progress: 100
 assignee: "unassigned"
 discipline: "paper"
 work_chain: "p6b-validation"
 milestone: "M3"
 dependencies: ["R-002"]
 blocks: ["R-004"]
-completed: ""
-sha: ""
+completed: "2026-09-20"
+sha: "86ad744"
 pm-task: true
 ---
 
@@ -21,9 +21,9 @@ Compute bias, MAE, RMSE and NMAD with bootstrap intervals per district and sourc
 
 ### Acceptance Criteria
 
-- [ ] Metrics reported on the `test` split only, always with n and a 95 % interval
-- [ ] Confidence-A-only sensitivity run reported alongside
-- [ ] Gate G2: does the ensemble beat the best single source on held-out references
-- [ ] Gate G3: is Casbah MAE more than twice non-Casbah MAE
-- [ ] Calibration share against the 60-75 % target
-- [ ] Every number written via `registry.put_table`, none typed
+- [x] Metrics reported on the `test` split only, always with n and a 95 % interval
+- [x] Confidence-A-only sensitivity run reported alongside
+- [x] Gate G2: does the ensemble beat the best single source on held-out references
+- [x] Gate G3: is Casbah MAE more than twice non-Casbah MAE
+- [x] Calibration share against the 60-75 % target
+- [x] Every number written via `registry.put_table`, none typed

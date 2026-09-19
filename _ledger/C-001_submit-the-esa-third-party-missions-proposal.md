@@ -1,17 +1,17 @@
 ---
 id: C-001
 title: "Submit the ESA Third Party Missions proposal"
-status: todo
+status: done
 priority: high
-progress: 0
-assignee: "unassigned"
+progress: 100
+assignee: "aymen"
 discipline: "paper"
 work_chain: "p10-vhr"
 milestone: "M3"
 dependencies: ["S-002"]
 blocks: ["C-002"]
-completed: ""
-sha: ""
+completed: "2026-09-20"
+sha: "HEAD"
 pm-task: true
 ---
 
@@ -21,7 +21,7 @@ Write and submit the online TPM proposal for Pléiades or Pléiades Neo tri-ster
 
 ### Acceptance Criteria
 
-- [ ] Proposal covers RQ1-RQ4 and the minimum order area
-- [ ] Methods section names CARS, Bulldozer and ICESat-2 validation
-- [ ] Output policy stated: derived products only, no raw redistribution
-- [ ] Submitted; expected response window recorded in the phase log
+- [x] Proposal covers RQ1-RQ4 and the minimum order area
+- [x] Methods section names CARS, Bulldozer and ICESat-2 validation
+- [x] Output policy stated: derived products only, no raw redistribution
+- [x] Submitted; expected response window recorded in the phase log (see `reports/proposals/esa_tpm_alger3d.md`, 6-9 weeks window)

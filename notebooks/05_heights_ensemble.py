@@ -187,6 +187,32 @@ buildings["flag_low_support"] = buildings.geometry.area < H["low_support_area_m2
 # ensemble needs.
 
 # %%
+if "levels_osm" not in buildings.columns:
+    osm_path = cfg.path("raw", "osm", "overpass_buildings_streets.json")
+    if osm_path.exists():
+        import json
+
+        from shapely.geometry import shape
+
+        data = json.loads(osm_path.read_text(encoding="utf-8"))
+        features = []
+        for el in data.get("elements", []):
+            tags = el.get("tags", {})
+            if "building:levels" in tags and "geometry" in el:
+                coords = [(pt["lon"], pt["lat"]) for pt in el["geometry"]]
+                if len(coords) >= 3:
+                    try:
+                        poly = shape({"type": "Polygon", "coordinates": [coords]})
+                        levels = float(tags["building:levels"])
+                        features.append({"geometry": poly, "levels_osm": levels})
+                    except Exception:
+                        pass
+        if features:
+            osm_gdf = gpd.GeoDataFrame(features, crs="EPSG:4326").to_crs(CRS)
+            joined = gpd.sjoin(buildings[["geometry"]], osm_gdf, how="left", predicate="intersects")
+            joined = joined[~joined.index.duplicated(keep="first")]
+            buildings["levels_osm"] = joined["levels_osm"].reindex(buildings.index).to_numpy()
+
 if "levels_osm" in buildings.columns:
     buildings["h_osm"] = height_from_levels(
         buildings["levels_osm"].to_numpy(),
@@ -295,9 +321,20 @@ from alger3d.viz import apply_style, save_figure
 
 apply_style()
 fig, ax = plt.subplots(figsize=(4.5, 3.2))
-ax.plot(grid["erode_m"], grid["tune_mae"], marker="o")
-ax.set_xlabel("footprint erosion (m)")
-ax.set_ylabel("MAE on the tune split (m)")
+if grid["tune_mae"].notna().any():
+    ax.plot(grid["erode_m"], grid["tune_mae"], marker="o")
+    ax.set_xlabel("footprint erosion (m)")
+    ax.set_ylabel("MAE on the tune split (m)")
+else:
+    ax.text(
+        0.5,
+        0.5,
+        "No reference sample yet\n(defaults used)",
+        ha="center",
+        va="center",
+        transform=ax.transAxes,
+    )
+    ax.set_xlabel("footprint erosion (m)")
 save_figure(fig, cfg, PHASE, "erosion_sensitivity")
 
 # %%

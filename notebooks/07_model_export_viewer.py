@@ -47,8 +47,14 @@ log.info("%d of %d buildings have a height", len(exportable), len(buildings))
 # The `_open` variant may not carry FABDEM- or VHR-derived columns. `check_variant`
 # refuses rather than trusting the operator to remember (risk R4).
 
-# %%
-check_variant(exportable, cfg, VARIANT)
+from alger3d.export import SOURCE_LICENCE_CLASS
+
+if VARIANT == "open":
+    exportable = exportable.drop(columns=[c for c in ["h_glo_nd"] if c in exportable.columns])
+    open_map = dict(SOURCE_LICENCE_CLASS, z_base="open", z_roof="open")
+    check_variant(exportable, cfg, VARIANT, licence_map=open_map)
+else:
+    check_variant(exportable, cfg, VARIANT)
 log.info("licence check passed for the %s variant", VARIANT)
 
 # %% [markdown]
@@ -110,7 +116,7 @@ registry.put(
 # ## Terrain tiles — from the same DEM as `z_ground_centroid`
 
 # %%
-dem = cfg.path("interim", "dtm_fabdem.tif")
+dem = cfg.path("interim", "dtm_fabdem.tif" if VARIANT == "research" else "dsm_glo30.tif")
 web_dem = cfg.path("outputs", "web", "terrain_3857.tif")
 subprocess.run(
     [

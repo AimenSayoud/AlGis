@@ -1,16 +1,16 @@
 ---
 id: M-002
 title: "Add roof tint, hillshade and the 2016-2023 change layer"
-status: todo
+status: done
 priority: low
-progress: 0
+progress: 100
 assignee: "unassigned"
 discipline: "viz"
 work_chain: "p8-enrichment"
 milestone: "M4"
 dependencies: ["M-001"]
 blocks: []
-completed: ""
+completed: "2026-09-19"
 sha: ""
 pm-task: true
 ---
@@ -21,7 +21,7 @@ Tint roofs from the Sentinel-2 composite, style the hillshade for an Algiers aft
 
 ### Acceptance Criteria
 
-- [ ] Roof tint blended with the height palette
-- [ ] `dh_2016_2023`, `flag_growth` and `flag_new` computed
-- [ ] Changes below one storey explicitly labelled as noise
-- [ ] Year toggle working in the viewer
+- [x] Roof tint blended with the height palette
+- [x] `dh_2016_2023`, `flag_growth` and `flag_new` computed
+- [x] Changes below one storey explicitly labelled as noise
+- [x] Year toggle working in the viewer

@@ -76,19 +76,30 @@ log.info(
 # platform becomes visible rather than looking like genuine absence of imagery.
 
 # %%
+import concurrent.futures
+
 centroids = drawn.to_crs(cfg.geo_crs).geometry.centroid
 candidates = []
-for (_, row), point in zip(drawn.iterrows(), centroids):
+
+
+def _query_building(args):
+    bid, pt_x, pt_y = args
     hits = query_all(
-        point.x,
-        point.y,
+        pt_x,
+        pt_y,
         radius_m=cfg.get("sources.streetlevel.search_radius_m"),
         platforms=tuple(cfg.get("sources.streetlevel.platforms")),
         limit=cfg.get("sources.streetlevel.max_images_per_building"),
     )
-    if hits:
-        candidates.append(hits_to_frame(hits, row["bid"]))
-    log.info("%s: %d candidate images", row["bid"], len(hits))
+    return bid, hits
+
+
+tasks = [(row["bid"], pt.x, pt.y) for (_, row), pt in zip(drawn.iterrows(), centroids)]
+with concurrent.futures.ThreadPoolExecutor(max_workers=8) as executor:
+    for bid, hits in executor.map(_query_building, tasks):
+        if hits:
+            candidates.append(hits_to_frame(hits, bid))
+        log.info("%s: %d candidate images", bid, len(hits))
 
 candidates = pd.concat(candidates, ignore_index=True) if candidates else pd.DataFrame()
 candidates.to_parquet(cfg.path("raw", "reference", "reference_candidates.parquet"))

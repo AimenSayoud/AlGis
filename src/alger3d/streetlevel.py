@@ -78,8 +78,11 @@ def _radius_to_degrees(radius_m: float, lat_deg: float = _MEAN_LAT_DEG) -> tuple
 def _get_json(url: str, params: dict[str, Any], what: str) -> dict:
     import requests
 
+    headers = {
+        "User-Agent": "Alger3D-Research/1.0 (academic; remote-sensing; contact: aimensayoud)"
+    }
     try:
-        response = requests.get(url, params=params, timeout=_TIMEOUT_S)
+        response = requests.get(url, params=params, headers=headers, timeout=_TIMEOUT_S)
         response.raise_for_status()
         return response.json()
     except requests.RequestException as exc:

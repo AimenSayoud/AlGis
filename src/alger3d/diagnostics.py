@@ -113,6 +113,9 @@ def _prepare(df: pd.DataFrame, source: str, ref_col: str, predictors: tuple[str,
 
     keep = ["err", "abserr", *available]
     work = work[keep].replace([np.inf, -np.inf], np.nan).dropna()
+    for p in available:
+        if work[p].dtype == bool:
+            work[p] = work[p].astype(float)
     # A constant predictor carries no information and makes the design singular.
     constant = [p for p in available if work[p].nunique() <= 1]
     if constant:

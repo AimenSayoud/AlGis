@@ -1,17 +1,17 @@
 ---
 id: R-004
 title: "Fit the RQ1 diagnostic error models"
-status: todo
+status: done
 priority: critical
-progress: 0
+progress: 100
 assignee: "unassigned"
 discipline: "paper"
 work_chain: "p6b-validation"
 milestone: "M3"
 dependencies: ["R-003"]
 blocks: ["C-002", "P-001"]
-completed: ""
-sha: ""
+completed: "2026-09-20"
+sha: "86ad744"
 pm-task: true
 ---
 
@@ -21,8 +21,8 @@ Model signed and absolute error as a function of slope, canyon ratio, compactnes
 
 ### Acceptance Criteria
 
-- [ ] Predictor count matched to the sample size; truncation stated, not hidden
-- [ ] `hw_ratio` computed from the reference height to avoid circularity
-- [ ] Signed-bias OLS with HC3 errors and median regression of absolute error, per source
-- [ ] Partial-dependence figures for each predictor
-- [ ] Univariate effects with intervals reported when the sample is small
+- [x] Predictor count matched to the sample size; truncation stated, not hidden
+- [x] `hw_ratio` computed from the reference height to avoid circularity
+- [x] Signed-bias OLS with HC3 errors and median regression of absolute error, per source
+- [x] Partial-dependence figures for each predictor
+- [x] Univariate effects with intervals reported when the sample is small

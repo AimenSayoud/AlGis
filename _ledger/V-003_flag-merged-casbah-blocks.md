@@ -1,16 +1,16 @@
 ---
 id: V-003
 title: "Flag merged Casbah blocks"
-status: todo
+status: done
 priority: medium
-progress: 0
+progress: 100
 assignee: "unassigned"
 discipline: "vector"
 work_chain: "p3-footprints"
 milestone: "M2"
 dependencies: ["V-002"]
 blocks: []
-completed: ""
+completed: "2026-09-19"
 sha: ""
 pm-task: true
 ---
@@ -21,6 +21,6 @@ Flag large Casbah polygons that are probably several houses captured as one. The
 
 ### Acceptance Criteria
 
-- [ ] `flag_merged_block` set per the configured area threshold
-- [ ] Share of merged blocks per district in the registry
-- [ ] `reports/figures/p3/casbah_merged_blocks.png` saved
+- [x] `flag_merged_block` set per the configured area threshold
+- [x] Share of merged blocks per district in the registry
+- [x] `reports/figures/p3/casbah_merged_blocks.png` saved

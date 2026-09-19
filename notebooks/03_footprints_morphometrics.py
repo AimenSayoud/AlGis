@@ -76,9 +76,10 @@ buildings = buildings.join(morphometrics.drop(columns=["bid"]))
 # %%
 aoi = load_aoi(cfg)
 districts = load_districts(cfg)
-buildings = gpd.sjoin(buildings, aoi[["geometry"]], predicate="intersects").drop(
-    columns=["index_right"]
+aoi_geom = (
+    aoi.geometry.union_all() if hasattr(aoi.geometry, "union_all") else aoi.geometry.unary_union
 )
+buildings = buildings[buildings.geometry.representative_point().within(aoi_geom)].copy()
 buildings = assign_districts(buildings, districts, cfg.get("aoi.district_column"))
 
 # %% [markdown]
