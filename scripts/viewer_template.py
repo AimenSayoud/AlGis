@@ -499,7 +499,20 @@ function drawShadows() {
       const [sx, sy] = project(pts[i][0] + ox, pts[i][1] + oz, b.y);
       if (!started) { sctx.moveTo(sx, sy); started = true; } else sctx.lineTo(sx, sy);
     }
-    sctx.closePath(); sctx.fill();
+    sctx.closePath();
+    if (b.holes && b.holes.length > 0) {
+      for (const hPts of b.holes) {
+        if (hPts.length < 3) continue;
+        const [hx0, hy0] = project(hPts[0][0] + ox, hPts[0][1] + oz, b.y);
+        sctx.moveTo(hx0, hy0);
+        for (let j = 1; j < hPts.length; j++) {
+          const [hxj, hyj] = project(hPts[j][0] + ox, hPts[j][1] + oz, b.y);
+          sctx.lineTo(hxj, hyj);
+        }
+        sctx.closePath();
+      }
+    }
+    sctx.fill("evenodd");
 
     // Skirt joining the footprint to its displaced copy: the shadow of the walls.
     for (let i = 0; i < n - 1; i++) {
@@ -602,12 +615,61 @@ function drawBuildings() {
       else { ctx.strokeStyle = ctx.fillStyle; ctx.lineWidth = .6; ctx.stroke(); }
     }
 
+    if (b.holes && b.holes.length > 0) {
+      for (const hPts of b.holes) {
+        const m = hPts.length;
+        if (m < 3) continue;
+        const hBaseP = [], hRoofP = [];
+        for (let i = 0; i < m; i++) {
+          hBaseP.push(project(hPts[i][0], hPts[i][1], yBase));
+          hRoofP.push(project(hPts[i][0], hPts[i][1], yRoof));
+        }
+        for (let i = 0; i < m - 1; i++) {
+          const dx = hPts[i+1][0] - hPts[i][0], dz = hPts[i+1][1] - hPts[i][1];
+          const nx = -dz, nz = dx;
+          if (nx * cosA + nz * sinA < 0) continue; // back face
+
+          const len = Math.hypot(nx, nz) || 1;
+          const ndotl = (nx / len) * L.e + (nz / len) * L.n;
+          const svfBase = skyViewFactor(b.h, Math.max(2, b.w_gap), 0) * 0.45;
+          const svfTop  = skyViewFactor(b.h, Math.max(2, b.w_gap), 1) * 0.90;
+
+          const g = ctx.createLinearGradient(hBaseP[i][0], hBaseP[i][1], hRoofP[i][0], hRoofP[i][1]);
+          g.addColorStop(0, light(rgb, ndotl, svfBase, 1, atmos));
+          g.addColorStop(1, light(rgb, ndotl, svfTop, 1, atmos));
+          ctx.fillStyle = g;
+
+          ctx.beginPath();
+          ctx.moveTo(hBaseP[i][0], hBaseP[i][1]);
+          ctx.lineTo(hBaseP[i+1][0], hBaseP[i+1][1]);
+          ctx.lineTo(hRoofP[i+1][0], hRoofP[i+1][1]);
+          ctx.lineTo(hRoofP[i][0], hRoofP[i][1]);
+          ctx.closePath();
+          ctx.fill();
+          if (optEdges) { ctx.strokeStyle = 'rgba(0,0,0,.22)'; ctx.lineWidth = .5; ctx.stroke(); }
+          else { ctx.strokeStyle = ctx.fillStyle; ctx.lineWidth = .6; ctx.stroke(); }
+        }
+      }
+    }
+
     ctx.fillStyle = light(rgb, L.u, 0.97, 1, atmos);     // roof normal is straight up
     ctx.beginPath();
     ctx.moveTo(roofP[0][0], roofP[0][1]);
     for (let i = 1; i < n; i++) ctx.lineTo(roofP[i][0], roofP[i][1]);
     ctx.closePath();
-    ctx.fill();
+    if (b.holes && b.holes.length > 0) {
+      for (const hPts of b.holes) {
+        if (hPts.length < 3) continue;
+        const h0 = project(hPts[0][0], hPts[0][1], yRoof);
+        ctx.moveTo(h0[0], h0[1]);
+        for (let j = 1; j < hPts.length; j++) {
+          const hj = project(hPts[j][0], hPts[j][1], yRoof);
+          ctx.lineTo(hj[0], hj[1]);
+        }
+        ctx.closePath();
+      }
+    }
+    ctx.fill('evenodd');
     if (sel) { ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.6; ctx.stroke(); }
     else if (optEdges) { ctx.strokeStyle = 'rgba(0,0,0,.25)'; ctx.lineWidth = .5; ctx.stroke(); }
     else { ctx.strokeStyle = ctx.fillStyle; ctx.lineWidth = .6; ctx.stroke(); }

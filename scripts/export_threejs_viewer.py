@@ -60,11 +60,13 @@ def build_threejs_viewer():
         geom = feat["geometry"]
         coords = geom["coordinates"]
 
-        # Handle Polygon only (skip MultiPolygon or take largest)
+        # Handle Polygon and MultiPolygon
         if geom["type"] == "Polygon":
             exterior = coords[0]
+            interiors = coords[1:]
         elif geom["type"] == "MultiPolygon":
             exterior = coords[0][0]
+            interiors = coords[0][1:]
         else:
             continue
 
@@ -75,6 +77,16 @@ def build_threejs_viewer():
             z = -(lat - c_lat) * m_per_deg_lat  # -Z is North in Three.js
             pts.append([round(x, 2), round(z, 2)])
 
+        holes = []
+        for interior in interiors:
+            h_pts = []
+            for lon, lat in interior:
+                hx = (lon - c_lng) * m_per_deg_lng
+                hz = -(lat - c_lat) * m_per_deg_lat
+                h_pts.append([round(hx, 2), round(hz, 2)])
+            if len(h_pts) >= 3:
+                holes.append(h_pts)
+
         h = float(attrs.get("render_h") or attrs.get("h_ens") or 10.0)
         z_base = float(attrs.get("z_base") or 0.0)
         y_ground = z_base - z_min_base
@@ -84,6 +96,7 @@ def build_threejs_viewer():
                 "bid": bid,
                 "district": attrs.get("district") or "algiers",
                 "pts": pts,
+                "holes": holes,
                 "h": round(h, 2),
                 "h_ens": round(float(attrs.get("h_ens") or h), 2),
                 "h_sd": round(float(attrs["h_sd"]), 2) if attrs.get("h_sd") is not None else None,
@@ -362,6 +375,19 @@ def build_threejs_viewer():
         shape.lineTo(b.pts[i][0], b.pts[i][1]);
       }}
       shape.closePath();
+
+      if (b.holes && b.holes.length > 0) {{
+        b.holes.forEach((hPts) => {{
+          if (hPts.length < 3) return;
+          const holePath = new THREE.Path();
+          holePath.moveTo(hPts[0][0], hPts[0][1]);
+          for (let i = 1; i < hPts.length; i++) {{
+            holePath.lineTo(hPts[i][0], hPts[i][1]);
+          }}
+          holePath.closePath();
+          shape.holes.push(holePath);
+        }});
+      }}
 
       const extrudeSettings = {{
         depth: Math.max(2.5, b.h),

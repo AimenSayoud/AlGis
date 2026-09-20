@@ -127,3 +127,44 @@ def test_cityjson_skips_buildings_without_elevations(buildings, cfg, tmp_path):
 def test_cityjson_needs_its_elevation_columns(buildings, cfg, tmp_path):
     with pytest.raises(ExportError, match="needs a 'z_base' column"):
         to_cityjson(buildings.drop(columns=["z_base"]), tmp_path / "m.city.json", cfg)
+
+
+def test_cityjson_preserves_interior_rings_and_courtyard_walls(cfg, tmp_path):
+    from shapely.geometry import Polygon
+
+    # Box [0, 10] x [0, 10] with courtyard hole [3, 7] x [3, 7]
+    poly_with_hole = Polygon(
+        [(0, 0), (10, 0), (10, 10), (0, 10)], [[(3, 3), (7, 3), (7, 7), (3, 7)]]
+    )
+    gdf = gpd.GeoDataFrame(
+        {
+            "bid": ["courtyard_house"],
+            "district": ["casbah"],
+            "z_base": [50.0],
+            "z_roof": [65.0],
+            "h_ens": [15.0],
+        },
+        geometry=[poly_with_hole],
+        crs="EPSG:32631",
+    )
+    path = to_cityjson(gdf, tmp_path / "courtyard.city.json", cfg)
+    doc = json.loads(path.read_text())
+    obj = doc["CityObjects"]["courtyard_house"]
+    boundaries = obj["geometry"][0]["boundaries"][0]
+    semantics = obj["geometry"][0]["semantics"]
+
+    # Ground face should have 2 rings (exterior + interior ring)
+    ground_face = boundaries[0]
+    assert len(ground_face) == 2, "Ground face must carry exterior and interior hole rings"
+
+    # Roof face should have 2 rings (exterior + interior ring)
+    roof_face = boundaries[-1]
+    assert len(roof_face) == 2, "Roof face must carry exterior and interior hole rings"
+
+    # Walls should include 4 exterior walls + 4 courtyard walls = 8 walls
+    wall_faces = boundaries[1:-1]
+    assert len(wall_faces) == 8, "Must generate 4 exterior walls and 4 courtyard walls"
+
+    # Total 10 faces (1 ground, 8 walls, 1 roof)
+    assert len(boundaries) == 10
+    assert semantics["values"][0] == [0, 2, 2, 2, 2, 2, 2, 2, 2, 1]

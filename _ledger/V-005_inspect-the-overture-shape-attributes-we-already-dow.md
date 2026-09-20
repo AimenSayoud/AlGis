@@ -1,16 +1,16 @@
 ---
 id: V-005
 title: "Inspect the Overture shape attributes we already downloaded"
-status: todo
+status: done
 priority: medium
-progress: 0
-assignee: "unassigned"
+progress: 100
+assignee: "Aymen"
 discipline: "vector"
 work_chain: "p3-footprints"
 milestone: "M2"
 dependencies: ["V-001"]
 blocks: []
-completed: ""
+completed: "2026-09-20"
 sha: ""
 pm-task: true
 ---
@@ -35,8 +35,9 @@ See `docs/plan/05_REALISM_AND_DATA_PLAN.md` for how this fits the whole.
 
 ### Acceptance Criteria
 
-- [ ] Non-null counts reported for every Overture shape attribute over the AOI
-- [ ] Overlap between Overture `num_floors` and OSM `building:levels` measured, to establish whether it is an independent source
-- [ ] `roof_shape` coverage per district written to the registry
-- [ ] If coverage is usable, roof form driven by it — and only by it; never inferred from district
-- [ ] If coverage is empty, recorded as a finding rather than quietly dropped
+- [x] Non-null counts reported for every Overture shape attribute over the AOI
+- [x] Overlap between Overture `num_floors` and OSM `building:levels` measured, to establish whether it is an independent source
+- [x] `roof_shape` coverage per district written to the registry
+- [x] If coverage is usable, roof form driven by it — and only by it; never inferred from district
+- [x] If coverage is empty, recorded as a finding rather than quietly dropped
+

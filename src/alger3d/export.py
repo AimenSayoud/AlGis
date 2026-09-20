@@ -198,15 +198,62 @@ def to_pmtiles(
 def _prism(
     footprint, z_base: float, z_roof: float
 ) -> tuple[list[list[float]], list[list[list[int]]]]:
-    """Build an LoD1 solid: vertices and boundary indices with Ground/Wall/Roof order."""
-    exterior = list(footprint.exterior.coords)[:-1]  # drop the repeated closing vertex
-    n = len(exterior)
-    vertices = [[x, y, z_base] for x, y in exterior] + [[x, y, z_roof] for x, y in exterior]
+    """Build an LoD1 solid: vertices and boundary indices with Ground/Wall/Roof order.
 
-    ground = [list(range(n - 1, -1, -1))]  # clockwise seen from above: outward normal down
-    roof = [list(range(n, 2 * n))]
-    walls = [[[i, (i + 1) % n, n + (i + 1) % n, n + i]] for i in range(n)]
-    return vertices, [ground, *walls, roof]
+    Preserves interior rings (courtyards) by generating inner boundary rings on ground
+    and roof surfaces, as well as interior wall faces facing into the courtyard.
+    """
+    from shapely.geometry import Polygon
+
+    # Ensure exterior ring is CCW in XY plane
+    ext_poly = Polygon(footprint.exterior)
+    if not ext_poly.exterior.is_ccw:
+        ext_coords = list(footprint.exterior.coords)[:-1][::-1]
+    else:
+        ext_coords = list(footprint.exterior.coords)[:-1]
+
+    n_ext = len(ext_coords)
+    vertices = [[x, y, z_base] for x, y in ext_coords] + [[x, y, z_roof] for x, y in ext_coords]
+
+    # Ground exterior: CW when seen from above (+Z down), so outward normal points down (-Z)
+    ground_ext = list(range(n_ext - 1, -1, -1))
+    # Roof exterior: CCW when seen from above (+Z down), so outward normal points up (+Z)
+    roof_ext = list(range(n_ext, 2 * n_ext))
+
+    ext_walls = [[[i, (i + 1) % n_ext, n_ext + (i + 1) % n_ext, n_ext + i]] for i in range(n_ext)]
+
+    ground_holes: list[list[int]] = []
+    roof_holes: list[list[int]] = []
+    courtyard_walls: list[list[list[int]]] = []
+
+    for interior in getattr(footprint, "interiors", []):
+        hole_poly = Polygon(interior)
+        if not hole_poly.exterior.is_ccw:
+            hole_coords = list(interior.coords)[:-1][::-1]
+        else:
+            hole_coords = list(interior.coords)[:-1]
+
+        m = len(hole_coords)
+        if m < 3:
+            continue
+        off = len(vertices)
+        # Base and roof vertices for this interior ring
+        vertices.extend([[x, y, z_base] for x, y in hole_coords])
+        vertices.extend([[x, y, z_roof] for x, y in hole_coords])
+
+        # Ground hole: CCW when seen from above (CW when seen from below)
+        ground_holes.append(list(range(off, off + m)))
+        # Roof hole: CW when seen from above (CW hole for CCW exterior)
+        roof_holes.append(list(range(off + 2 * m - 1, off + m - 1, -1)))
+
+        # Courtyard walls: outward normal from solid points inward into the courtyard
+        for j in range(m):
+            nxt = (j + 1) % m
+            courtyard_walls.append([[off + nxt, off + j, off + m + j, off + m + nxt]])
+
+    ground = [ground_ext, *ground_holes]
+    roof = [roof_ext, *roof_holes]
+    return vertices, [ground, *ext_walls, *courtyard_walls, roof]
 
 
 def to_cityjson(
@@ -260,17 +307,16 @@ def to_cityjson(
         geom = row.geometry
         polygons = [geom] if geom.geom_type == "Polygon" else list(geom.geoms)
         boundaries: list[Any] = []
+        values: list[int] = []
         for poly in polygons:
             local_vertices, faces = _prism(poly, float(row[z_base_col]), float(row[z_roof_col]))
             offset = len(vertices)
             vertices.extend(local_vertices)
             boundaries.extend([[[i + offset for i in ring] for ring in face] for face in faces])
+            n_poly_walls = len(faces) - 2
+            values.extend([0] + [2] * n_poly_walls + [1])
 
-        n_walls = len(boundaries) - 2 * len(polygons)
         surfaces = [{"type": "GroundSurface"}, {"type": "RoofSurface"}, {"type": "WallSurface"}]
-        values = []
-        for _poly in polygons:
-            values.extend([0] + [2] * (n_walls // max(len(polygons), 1)) + [1])
 
         city_objects[str(row[id_col])] = {
             "type": "Building",

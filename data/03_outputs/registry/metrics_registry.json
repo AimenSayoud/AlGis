@@ -125,6 +125,24 @@
     "value": 287,
     "written_utc": "2026-09-19T21:43:16+00:00"
   },
+  "p3.bab_el_oued.n_interior_rings": {
+    "note": "",
+    "phase": "p3",
+    "value": 12,
+    "written_utc": "2026-09-20T10:51:43+00:00"
+  },
+  "p3.bab_el_oued.n_with_interior_rings": {
+    "note": "",
+    "phase": "p3",
+    "value": 7,
+    "written_utc": "2026-09-20T10:51:43+00:00"
+  },
+  "p3.bab_el_oued.pct_with_interior_rings": {
+    "note": "",
+    "phase": "p3",
+    "value": 2.44,
+    "written_utc": "2026-09-20T10:51:43+00:00"
+  },
   "p3.bab_el_oued.shared_wall_ratio_median": {
     "note": "",
     "phase": "p3",
@@ -161,6 +179,24 @@
     "value": 1531,
     "written_utc": "2026-09-19T21:43:16+00:00"
   },
+  "p3.casbah.n_interior_rings": {
+    "note": "",
+    "phase": "p3",
+    "value": 423,
+    "written_utc": "2026-09-20T10:51:42+00:00"
+  },
+  "p3.casbah.n_with_interior_rings": {
+    "note": "",
+    "phase": "p3",
+    "value": 382,
+    "written_utc": "2026-09-20T10:51:42+00:00"
+  },
+  "p3.casbah.pct_with_interior_rings": {
+    "note": "",
+    "phase": "p3",
+    "value": 24.95,
+    "written_utc": "2026-09-20T10:51:42+00:00"
+  },
   "p3.casbah.shared_wall_ratio_median": {
     "note": "",
     "phase": "p3",
@@ -172,6 +208,84 @@
     "phase": "p3",
     "value": 4.071,
     "written_utc": "2026-09-19T21:43:16+00:00"
+  },
+  "p3.footprints.n_interior_rings_total": {
+    "note": "",
+    "phase": "p3",
+    "value": 475,
+    "written_utc": "2026-09-20T10:51:42+00:00"
+  },
+  "p3.footprints.n_multipolygon": {
+    "note": "",
+    "phase": "p3",
+    "value": 0,
+    "written_utc": "2026-09-20T10:51:42+00:00"
+  },
+  "p3.footprints.n_total": {
+    "note": "",
+    "phase": "p3",
+    "value": 2645,
+    "written_utc": "2026-09-20T10:51:42+00:00"
+  },
+  "p3.footprints.n_with_interior_rings": {
+    "note": "",
+    "phase": "p3",
+    "value": 424,
+    "written_utc": "2026-09-20T10:51:42+00:00"
+  },
+  "p3.footprints.pct_with_interior_rings": {
+    "note": "",
+    "phase": "p3",
+    "value": 16.03,
+    "written_utc": "2026-09-20T10:51:42+00:00"
+  },
+  "p3.overture.facade_color_nonnull": {
+    "note": "",
+    "phase": "p3",
+    "value": 1,
+    "written_utc": "2026-09-20T10:51:43+00:00"
+  },
+  "p3.overture.facade_material_nonnull": {
+    "note": "",
+    "phase": "p3",
+    "value": 0,
+    "written_utc": "2026-09-20T10:51:43+00:00"
+  },
+  "p3.overture.height_nonnull": {
+    "note": "",
+    "phase": "p3",
+    "value": 37,
+    "written_utc": "2026-09-20T10:51:43+00:00"
+  },
+  "p3.overture.n_raw_buildings": {
+    "note": "",
+    "phase": "p3",
+    "value": 5526,
+    "written_utc": "2026-09-20T10:51:43+00:00"
+  },
+  "p3.overture.num_floors_from_osm_pct": {
+    "note": "",
+    "phase": "p3",
+    "value": 100.0,
+    "written_utc": "2026-09-20T10:51:43+00:00"
+  },
+  "p3.overture.num_floors_nonnull": {
+    "note": "",
+    "phase": "p3",
+    "value": 441,
+    "written_utc": "2026-09-20T10:51:43+00:00"
+  },
+  "p3.overture.roof_material_nonnull": {
+    "note": "",
+    "phase": "p3",
+    "value": 0,
+    "written_utc": "2026-09-20T10:51:43+00:00"
+  },
+  "p3.overture.roof_shape_nonnull": {
+    "note": "",
+    "phase": "p3",
+    "value": 0,
+    "written_utc": "2026-09-20T10:51:43+00:00"
   },
   "p3.telemly.area_median": {
     "note": "",
@@ -196,6 +310,24 @@
     "phase": "p3",
     "value": 827,
     "written_utc": "2026-09-19T21:43:16+00:00"
+  },
+  "p3.telemly.n_interior_rings": {
+    "note": "",
+    "phase": "p3",
+    "value": 40,
+    "written_utc": "2026-09-20T10:51:43+00:00"
+  },
+  "p3.telemly.n_with_interior_rings": {
+    "note": "",
+    "phase": "p3",
+    "value": 35,
+    "written_utc": "2026-09-20T10:51:43+00:00"
+  },
+  "p3.telemly.pct_with_interior_rings": {
+    "note": "",
+    "phase": "p3",
+    "value": 4.23,
+    "written_utc": "2026-09-20T10:51:43+00:00"
   },
   "p3.telemly.shared_wall_ratio_median": {
     "note": "",

@@ -38,6 +38,20 @@
 
 ## 3. Rolling Session Log (latest two sessions only)
 
+### Session 2026-09-20e — Courtyard recovery (V-004) and Overture attribute audit (V-005)
+
+- **V-004 closed:** Geometry exporters updated (`src/alger3d/export.py`, `scripts/export_canvas_25d.py`,
+  `scripts/export_threejs_viewer.py`). Preserved 424 buildings with 475 courtyards (holes), including
+  382 in the Casbah (24.95% of medina fabric).
+  - CityJSON emits inner rings on ground/roof and vertical inward-facing courtyard wall faces.
+  - Three.js extrudes `shape.holes` creating true courtyard lightwells.
+  - 2.5D Canvas draws courtyard walls and uses `ctx.fill('evenodd')` for open sky courts.
+  - Unit test `test_cityjson_preserves_interior_rings_and_courtyard_walls` added and passing.
+- **V-005 closed:** Audited raw Overture parquet over AOI: 0 / 5,526 (0.0%) `roof_shape` and
+  `roof_material`. 441 `num_floors` records are 100% duplicated from OSM. Confirms empirical
+  absence of roof tags in global schemas for North African medinas; flat LoD1 terraces preserved.
+- All gates green (`make check`): 271 tests passing, registry holds 620 metrics.
+
 ### Session 2026-09-20d — Representation and data plan
 
 - **Question:** how realistic can this get, and does it need more data?

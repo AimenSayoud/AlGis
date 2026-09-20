@@ -73,8 +73,10 @@ def build_canvas_25d():
 
         if geom["type"] == "Polygon":
             exterior = coords[0]
+            interiors = coords[1:]
         elif geom["type"] == "MultiPolygon":
             exterior = coords[0][0]
+            interiors = coords[0][1:]
         else:
             continue
 
@@ -83,6 +85,16 @@ def build_canvas_25d():
             x = (lon - c_lng) * m_per_deg_lng
             z = -(lat - c_lat) * m_per_deg_lat  # North is -Z
             pts.append([round(x, 1), round(z, 1)])
+
+        holes = []
+        for hole_ring in interiors:
+            h_pts = []
+            for lon, lat in hole_ring:
+                hx = (lon - c_lng) * m_per_deg_lng
+                hz = -(lat - c_lat) * m_per_deg_lat
+                h_pts.append([round(hx, 1), round(hz, 1)])
+            if len(h_pts) >= 3:
+                holes.append(h_pts)
 
         # Centroid for depth sorting
         cx = sum(p[0] for p in pts) / len(pts)
@@ -97,6 +109,7 @@ def build_canvas_25d():
                 "bid": bid,
                 "district": attrs.get("district") or "algiers",
                 "pts": pts,
+                "holes": holes,
                 "cx": round(cx, 1),
                 "cz": round(cz, 1),
                 "h": round(h, 1),

@@ -1,16 +1,16 @@
 ---
 id: V-004
 title: "Keep interior rings and every MultiPolygon part"
-status: todo
+status: done
 priority: high
-progress: 0
-assignee: "unassigned"
+progress: 100
+assignee: "Aymen"
 discipline: "vector"
 work_chain: "p3-footprints"
 milestone: "M2"
 dependencies: ["V-001"]
 blocks: []
-completed: ""
+completed: "2026-09-20"
 sha: ""
 pm-task: true
 ---
@@ -34,10 +34,11 @@ See `docs/plan/05_REALISM_AND_DATA_PLAN.md` for how this fits the whole.
 
 ### Acceptance Criteria
 
-- [ ] Interior rings carried from Overture through P3 to the exporters
-- [ ] Roofs rendered with an even-odd fill so courtyards read as open
-- [ ] Wall faces generated for interior rings — a courtyard has walls
-- [ ] CityJSON ground and roof surfaces emit inner rings
-- [ ] Count of footprints with interior rings, and of multi-part footprints, in the registry
-- [ ] A test with a synthetic ring-with-hole footprint asserting the hole survives export
-- [ ] Viewers and CityJSON regenerated so the exported model carries the change
+- [x] Interior rings carried from Overture through P3 to the exporters
+- [x] Roofs rendered with an even-odd fill so courtyards read as open
+- [x] Wall faces generated for interior rings — a courtyard has walls
+- [x] CityJSON ground and roof surfaces emit inner rings
+- [x] Count of footprints with interior rings, and of multi-part footprints, in the registry
+- [x] A test with a synthetic ring-with-hole footprint asserting the hole survives export
+- [x] Viewers and CityJSON regenerated so the exported model carries the change
+
