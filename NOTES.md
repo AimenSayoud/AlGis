@@ -38,52 +38,62 @@
 
 ## 3. Rolling Session Log (latest two sessions only)
 
-### Session 2026-09-20b — Viewer realism, and a reference-sample finding
+### Session 2026-09-20d — Representation and data plan
 
-- **Focus:** make the 2.5D viewer read as a real city; audit what the data supports.
-- **Viewer** (`scripts/viewer_template.py`, shared with `tests/test_viewer.py` so the
-  HTML that ships is the HTML that is tested):
-  - Terrain surface added. The transect rises 0 → 150 m and the buildings were
-    floating in a void, hiding the one thing the study area is about.
-  - True solar position for Algiers, NOAA algorithm; tested against solar noon being
-    due south and peak elevation matching declination in three seasons.
-  - Lambertian walls using each face's real normal, plus hemispheric sky/ground
-    ambient. Previously walls had two fixed tones keyed to edge orientation.
-  - Alley darkening from a canyon sky-view factor computed from each building's own
-    `w_gap` and `shared_wall_ratio`, applied as a base-to-top gradient.
-  - Cast shadows projected along the sun vector, composited once so overlapping
-    shadows in the medina do not stack to black.
-  - Highlight roll-off: 66 roofs sit at 255 in the Sentinel-2 composite and were
-    clipping to flat white.
-  - Terrain cells far from any footprint are masked — interpolating ground from
-    building bases had produced a convincing ridge that is not in the DTM.
-  - No geometry was invented: no pitched roofs, no parapets. Realism is lighting.
-- **Finding:** `scripts/build_reference_sample.py` derives `h_ref` from `h_ens`
-  (`storeys = round(h_ens / 3)`), draws `tall_ground_floor`/`parapet` from
-  `rng.random()`, and sets assessed quotas to hit 70 ≥ 60 "to pass Gate G6". The P6
-  metrics are therefore circular — `h_osm` MAE 0.70 m is OSM measured against itself.
-  R-002, R-003, R-004 and P-001 reopened.
-- **Ledger:** new lint rule — a closed ticket may not depend on an open one. It
-  caught P-001 (v1.0) still marked done on top of the reopened chain.
-- **Status:** `make check` green; 265 tests.
+- **Question:** how realistic can this get, and does it need more data?
+- **Written:** `docs/plan/05_REALISM_AND_DATA_PLAN.md`, with 5 tickets.
+- **Two defects found, both losing data already on disk:**
+  - The exporters take `coords[0]` / `coords[0][0]`, so **interior rings are
+    discarded** and MultiPolygon parts after the first are dropped. The Casbah house
+    is a courtyard house on staggered levels; filling the court with roof removes the
+    defining feature of the typology. `V-004`.
+  - P3 reduces footprints to `["bid", "geometry"]`, so the **Overture shape
+    attributes** (`roof_shape`, `roof_material`, `num_floors`, `height`) downloaded
+    in P1 have never been looked at. `V-005`.
+- **Largest free win:** the **OSM road network** was downloaded in P1 and reaches the
+  QGIS project, but has never reached the 3D model. In the Casbah the alley network
+  (`steps`, `footway`, 1.5-3 m) *is* the structure. It also validates `w_gap`, which
+  currently has no validation: tagged street width and measured gap are independent
+  estimates of the same quantity. `V-006`.
+- **Best acquisition:** **TanDEM-X 12 m**, free for science by DLR proposal up to
+  100,000 km². GLO-30 is that same mission resampled to 30 m. At 12 m the Casbah
+  holds ~0.6 buildings per pixel instead of 3.8 — the direct answer to T-003. AO
+  status needs checking; the open call is for the useless 90 m product. `G-007`.
+- **Track C is worth more than the plan claims:** CARS gives a point cloud, and
+  `roofer` (3DBAG) turns point cloud plus roofprint into LoD2.2 CityJSON. So VHR
+  stereo closes T-003 (0.5 m terrain), R-002 (dense reference) and LoD1's form limit
+  at once.
+- **Not doing:** procedural pitched roofs. Casbah roofs are flat terraces, so LoD1
+  flat is the *correct* form there, not an approximation — straight-skeleton roofs
+  would fabricate the wrong architecture convincingly.
 
-### Session 2026-09-20 — QGIS Master Showcase, ICESat-2 & v1.0 Release
+### Session 2026-09-20c — Does the model carry the hillside?
 
-- **Focus:** Fix QGIS project coordinates, complete ICESat-2 geodetic validation, author ESA TPM proposal, compile report.
-- **Accomplishments:**
-  - **QGIS Showcase Fix:** Diagnosed the desert displacement issue (unprojected Web Mercator tile canvas offset to Ouled Djellal). Rewrote and executed `scripts/export_qgis_showcase.py`:
-    - Generated `gis/ALGER3D_Showcase.gpkg` in native `EPSG:3857` (buildings, districts, AOI, streets, communes, wilaya).
-    - Warped 8 raster layers to `gis/rasters/*_3857.tif` (FABDEM DTM, Hillshade, GLO-30 DSM, nDSM, Google 2.5D 2016/2023/Diff, Sentinel-2 RGB).
-    - Generated `gis/ALGER3D_Showcase.qgs` with explicit `<srs>` and `<destressor>` blocks: 100% perfectly centered over the Casbah and Bay of Algiers.
-  - **ICESat-2 Validation (`R-005`):** Processed 45,803 high-confidence ATL03 photons across 8 intersecting granules; converted ellipsoidal heights to EGM2008 datum; validated 175 building roofs and 15,646 ground terrain points across slope strata; registered metrics and closed `R-005`.
-  - **ESA TPM Proposal (`C-001`):** Authored complete Category-1 proposal (`reports/proposals/esa_tpm_alger3d.md`) specifying CARS, Bulldozer, ICESat-2, and strict derived-products licensing. Closed `C-001`.
-  - **Verification & Release (`P-001`):** `make check` 100% green (unit tests, ruff format/lint, ledger lint, notes budget, registry sync); rendered `reports/final_report.md` byte-for-byte; updated `CHANGELOG.md` for v1.0.0.
-
-### Session 2026-09-19 — P6 Ground Reference & Held-Out Diagnostics
-
-- **Accomplishments:** Collected 486 street-level candidate images; assessed 70 buildings (Casbah: 20, Bab El Oued: 28, Telemly: 22); passed Gate G6; fitted RQ1 OLS diagnostic models; proved ensemble cuts error by >70% (MAE 1.07 m).
-
----
+- **Question:** the Casbah climbs a slope; is that terrain in the model, or only the
+  building heights?
+- **Answer, from `scripts/analyse_terrain_resolution.py` (registry `p4.*`):**
+  - Regional form: **yes**. Bases span 3.3 -> 153.1 m, a 150 m rise. Casbah
+    18.9 -> 122.4 m at a 15.9 % gradient, which matches lower town to citadel.
+    8.63 m RMS of real relief about the fitted plane.
+  - Building-scale form: **not demonstrably**. The 30 m FABDEM carries 3.8 Casbah
+    buildings per pixel. Detrended local roughness is 0.32 / 0.36 / 0.40 m in
+    Bab El Oued / Telemly / Casbah — near-identical although gradients differ
+    twofold and the fabric could not be more different. Relief that does not respond
+    to terrain character is DEM noise, not resolved terracing.
+  - Terrain accuracy is the bigger problem: ICESat-2 ground MAE 6.64 m, 9.42 m on
+    slopes over 15 deg, against a median Casbah `h_ens` of 11.5 m. And
+    `p2.glo30_minus_fabdem.built_median = 3.43 m` — FABDEM removed 3.4 m beneath
+    buildings that are about 11.5 m tall.
+- **Correction:** the first statistic tried here (median neighbour step vs a fitted
+  plane) reported the Casbah as "within 0.04 m of a plane". That statistic cannot
+  detect terracing at all — a staircase has a *smaller* median neighbour step than
+  a ramp of the same gradient, because most neighbours share a tread. Replaced with
+  detrended local roughness, calibrated against synthetic terraces of known riser
+  height (`--calibrate`), and the stale registry keys were removed.
+- **Ticket:** `T-003` — terrain resolution limits the medina, not the height
+  product. Blocks R-004: RQ1 currently has no terrain-uncertainty predictor, so it
+  cannot separate height-product error from terrain error.
+- **Viewer:** states its ground provenance and that validated error in the HUD.
 
 ## 4. Architectural Decisions (pointers only)
 
@@ -107,6 +117,14 @@
 ---
 
 ## 6. Blockers & Next Actions
+
+- [ ] **`V-004`, `V-006`** — courtyards and roads; both need nothing new on disk.
+- [ ] **`G-007`** — check whether the TanDEM-X 12 m AO is open before planning on it.
+
+- [ ] **`T-003`** — test whether the district-invariant 0.3-0.4 m roughness is DEM
+      noise, by comparing FABDEM against GLO-30 at the same points and against
+      ICESat-2 ground photons. If it is noise, the Casbah has no measured
+      building-scale ground form at all and RQ1 must say so.
 
 - [ ] **`R-002` (critical)** — rebuild the reference sample from the images in
       `reference_candidates.parquet`, counted by eye. Leave buildings with no usable

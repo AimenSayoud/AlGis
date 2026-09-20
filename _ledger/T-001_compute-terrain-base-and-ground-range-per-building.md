@@ -9,7 +9,7 @@ discipline: "terrain"
 work_chain: "p4-terrain"
 milestone: "M2"
 dependencies: ["H-001", "V-001"]
-blocks: ["Q-001", "T-002"]
+blocks: ["Q-001", "T-002", "T-003"]
 completed: "2026-09-19"
 sha: ""
 pm-task: true

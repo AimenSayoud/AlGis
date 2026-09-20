@@ -32,6 +32,9 @@ from scipy.interpolate import griddata
 
 __all__ = ["build_terrain", "render_html", "solar_position", "terrain_from_dtm"]
 
+#: Printed in the viewer when the ground was reconstructed rather than sampled.
+TERRAIN_FALLBACK_LABEL = "interpolated from building base elevations (no DTM raster)"
+
 # --- solar position --------------------------------------------------------
 ALGIERS_LAT = 36.7538
 ALGIERS_LON = 3.0588
@@ -126,6 +129,7 @@ def build_terrain(buildings, cell_m=18.0, pad_m=90.0, mask_m=150.0):
         "nx": nx,
         "nz": nz,
         "h": [round(float(v), 1) for v in smooth.ravel()],
+        "source": TERRAIN_FALLBACK_LABEL,
         "mask": [int(v) for v in keep],
         # Fade the last few cells so the surface does not end on a hard cliff edge.
         "fade": [round(float(min(1.0, max(0.0, (mask_m - d) / 55.0))), 2) for d in dist],
@@ -296,6 +300,9 @@ _HTML = r"""<!DOCTYPE html>
   #hud{top:16px;left:16px;padding:14px 18px;max-width:430px}
   #hud h1{font-size:15px;font-weight:650;color:#7dd3fc;margin-bottom:5px}
   #hud p{font-size:11.5px;color:#94a3b8;line-height:1.5}
+  #hud p.prov{margin-top:9px;padding-top:8px;border-top:1px solid rgba(148,163,184,.18);
+              color:#7b8ba3;font-size:11px}
+  #hud p.prov b{color:#a8b7cc;font-weight:600}
   #ctl{top:16px;right:16px;padding:15px;width:288px}
   .lbl{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:#64748b;
        margin:14px 0 7px;font-weight:600}
@@ -325,6 +332,13 @@ _HTML = r"""<!DOCTYPE html>
   position for Algiers (__LAT__&deg;N, __LON__&deg;E). Walls are Lambertian against
   that sun; alley darkening is the canyon sky-view factor computed from each
   building&rsquo;s own measured street gap. __SUBTITLE__</p>
+  <p class="prov">Ground: <b>__TERRAIN_SOURCE__</b>. The transect rises
+  <b id="relief"></b> from the shore and the regional form is real. The
+  building-scale form is not: the 30&nbsp;m DTM carries <b>3.8 Casbah buildings per
+  pixel</b>, and its local roughness is the same 0.3&ndash;0.4&nbsp;m in all three
+  districts despite gradients differing twofold &mdash; the signature of DEM noise
+  rather than resolved terracing. ICESat-2 puts this ground at <b>6.6&nbsp;m
+  MAE</b>, 9.4&nbsp;m on slopes over 15&deg;.</p>
 </div>
 
 <div class="panel" id="ctl">
@@ -740,6 +754,11 @@ function fitView(margin = 0.86) {
 }
 
 document.getElementById('nb').textContent = BUILDINGS.length.toLocaleString();
+{
+  let lo = Infinity, hi = -Infinity;
+  for (const b of BUILDINGS) { if (b.y < lo) lo = b.y; if (b.y > hi) hi = b.y; }
+  document.getElementById('relief').textContent = `${Math.round(hi - lo)} m`;
+}
 resize();
 fitView();
 updateSun();
@@ -765,4 +784,5 @@ def render_html(
         .replace("__LON__", str(ALGIERS_LON))
         .replace("__TITLE__", title)
         .replace("__SUBTITLE__", subtitle)
+        .replace("__TERRAIN_SOURCE__", terrain.get("source", TERRAIN_FALLBACK_LABEL))
     )

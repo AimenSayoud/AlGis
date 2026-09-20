@@ -9,7 +9,7 @@ discipline: "vector"
 work_chain: "p0-foundation"
 milestone: "M1"
 dependencies: ["S-001"]
-blocks: ["C-001", "I-001", "S-004"]
+blocks: ["C-001", "G-007", "I-001", "S-004"]
 completed: "2026-09-19"
 sha: ""
 pm-task: true

@@ -9,7 +9,7 @@ discipline: "vector"
 work_chain: "p3-footprints"
 milestone: "M2"
 dependencies: ["V-001"]
-blocks: ["Q-001", "R-001", "V-003"]
+blocks: ["Q-001", "R-001", "V-003", "V-006"]
 completed: "2026-09-19"
 sha: ""
 pm-task: true
