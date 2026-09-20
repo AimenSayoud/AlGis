@@ -8,7 +8,7 @@ assignee: "unassigned"
 discipline: "terrain"
 work_chain: "p4-terrain"
 milestone: "M3"
-dependencies: ["T-001"]
+dependencies: ["G-007", "T-001"]
 blocks: ["R-004"]
 completed: ""
 sha: ""

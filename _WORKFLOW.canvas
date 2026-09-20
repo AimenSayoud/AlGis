@@ -33,7 +33,7 @@
     {
       "id": "C-001",
       "type": "text",
-      "text": "**C-001** \u00b7 todo\nSubmit the ESA Third Party Missions proposal\n@unassigned",
+      "text": "**C-001** \u00b7 done\nSubmit the ESA Third Party Missions proposal\n@aymen",
       "x": 840,
       "y": 0,
       "width": 320,
@@ -41,11 +41,21 @@
       "color": "1"
     },
     {
+      "id": "G-007",
+      "type": "text",
+      "text": "**G-007** \u00b7 todo\nCheck TanDEM-X 12 m availability and apply if open\n@unassigned",
+      "x": 840,
+      "y": 130,
+      "width": 320,
+      "height": 90,
+      "color": "4"
+    },
+    {
       "id": "I-001",
       "type": "text",
       "text": "**I-001** \u00b7 todo\nSubmit HyP3 burst interferogram jobs for both geometries\n@unassigned",
       "x": 840,
-      "y": 130,
+      "y": 260,
       "width": 320,
       "height": 90,
       "color": "3"
@@ -55,7 +65,7 @@
       "type": "text",
       "text": "**S-004** \u00b7 done\nGate G0 \u2014 confirm the key height sources cover the AOI\n@Aymen",
       "x": 840,
-      "y": 260,
+      "y": 390,
       "width": 320,
       "height": 90,
       "color": "4"
@@ -133,7 +143,7 @@
     {
       "id": "H-001",
       "type": "text",
-      "text": "**H-001** \u00b7 todo\nHarmonise rasters and vectors to UTM 31N and EGM2008\n@unassigned",
+      "text": "**H-001** \u00b7 done\nHarmonise rasters and vectors to UTM 31N and EGM2008\n@unassigned",
       "x": 1680,
       "y": 0,
       "width": 320,
@@ -153,7 +163,7 @@
     {
       "id": "V-001",
       "type": "text",
-      "text": "**V-001** \u00b7 todo\nBuild the conflated footprint layer\n@unassigned",
+      "text": "**V-001** \u00b7 done\nBuild the conflated footprint layer\n@unassigned",
       "x": 2100,
       "y": 0,
       "width": 320,
@@ -163,7 +173,7 @@
     {
       "id": "T-001",
       "type": "text",
-      "text": "**T-001** \u00b7 todo\nCompute terrain base and ground range per building\n@unassigned",
+      "text": "**T-001** \u00b7 done\nCompute terrain base and ground range per building\n@unassigned",
       "x": 2520,
       "y": 0,
       "width": 320,
@@ -173,7 +183,7 @@
     {
       "id": "V-002",
       "type": "text",
-      "text": "**V-002** \u00b7 todo\nCompute morphometric predictors\n@unassigned",
+      "text": "**V-002** \u00b7 done\nCompute morphometric predictors\n@unassigned",
       "x": 2520,
       "y": 130,
       "width": 320,
@@ -181,9 +191,29 @@
       "color": "4"
     },
     {
+      "id": "V-004",
+      "type": "text",
+      "text": "**V-004** \u00b7 todo\nKeep interior rings and every MultiPolygon part\n@unassigned",
+      "x": 2520,
+      "y": 260,
+      "width": 320,
+      "height": 90,
+      "color": "4"
+    },
+    {
+      "id": "V-005",
+      "type": "text",
+      "text": "**V-005** \u00b7 todo\nInspect the Overture shape attributes we already downloaded\n@unassigned",
+      "x": 2520,
+      "y": 390,
+      "width": 320,
+      "height": 90,
+      "color": "4"
+    },
+    {
       "id": "Q-001",
       "type": "text",
-      "text": "**Q-001** \u00b7 todo\nExtract per-source heights with tuned footprint erosion\n@unassigned",
+      "text": "**Q-001** \u00b7 done\nExtract per-source heights with tuned footprint erosion\n@unassigned",
       "x": 2940,
       "y": 0,
       "width": 320,
@@ -193,7 +223,7 @@
     {
       "id": "T-002",
       "type": "text",
-      "text": "**T-002** \u00b7 todo\nFlag buildings whose terrain drop exceeds the MapLibre basement\n@unassigned",
+      "text": "**T-002** \u00b7 done\nFlag buildings whose terrain drop exceeds the MapLibre basement\n@unassigned",
       "x": 2940,
       "y": 130,
       "width": 320,
@@ -201,11 +231,31 @@
       "color": "6"
     },
     {
-      "id": "V-003",
+      "id": "T-003",
       "type": "text",
-      "text": "**V-003** \u00b7 todo\nFlag merged Casbah blocks\n@unassigned",
+      "text": "**T-003** \u00b7 todo\nTerrain resolution limits the medina, not the height product\n@unassigned",
       "x": 2940,
       "y": 260,
+      "width": 320,
+      "height": 90,
+      "color": "5"
+    },
+    {
+      "id": "V-003",
+      "type": "text",
+      "text": "**V-003** \u00b7 done\nFlag merged Casbah blocks\n@unassigned",
+      "x": 2940,
+      "y": 390,
+      "width": 320,
+      "height": 90,
+      "color": "4"
+    },
+    {
+      "id": "V-006",
+      "type": "text",
+      "text": "**V-006** \u00b7 todo\nBring the road network into the 3D model and validate w_gap against it\n@unassigned",
+      "x": 2940,
+      "y": 520,
       "width": 320,
       "height": 90,
       "color": "4"
@@ -213,7 +263,7 @@
     {
       "id": "Q-002",
       "type": "text",
-      "text": "**Q-002** \u00b7 todo\nBuild the height ensemble and gate G1\n@unassigned",
+      "text": "**Q-002** \u00b7 done\nBuild the height ensemble and gate G1\n@unassigned",
       "x": 3360,
       "y": 0,
       "width": 320,
@@ -223,7 +273,7 @@
     {
       "id": "M-001",
       "type": "text",
-      "text": "**M-001** \u00b7 todo\nExport the LoD1 model and the viewer\n@unassigned",
+      "text": "**M-001** \u00b7 done\nExport the LoD1 model and the viewer\n@unassigned",
       "x": 3780,
       "y": 0,
       "width": 320,
@@ -233,7 +283,7 @@
     {
       "id": "R-001",
       "type": "text",
-      "text": "**R-001** \u00b7 todo\nDraw the reference sample and gather candidate imagery\n@unassigned",
+      "text": "**R-001** \u00b7 done\nDraw the reference sample and gather candidate imagery\n@unassigned",
       "x": 3780,
       "y": 130,
       "width": 320,
@@ -243,7 +293,7 @@
     {
       "id": "R-005",
       "type": "text",
-      "text": "**R-005** \u00b7 todo\nValidate against ICESat-2\n@unassigned",
+      "text": "**R-005** \u00b7 done\nValidate against ICESat-2\n@aymen",
       "x": 3780,
       "y": 260,
       "width": 320,
@@ -253,9 +303,19 @@
     {
       "id": "M-002",
       "type": "text",
-      "text": "**M-002** \u00b7 todo\nAdd roof tint, hillshade and the 2016-2023 change layer\n@unassigned",
+      "text": "**M-002** \u00b7 done\nAdd roof tint, hillshade and the 2016-2023 change layer\n@unassigned",
       "x": 4200,
       "y": 0,
+      "width": 320,
+      "height": 90,
+      "color": "6"
+    },
+    {
+      "id": "M-003",
+      "type": "text",
+      "text": "**M-003** \u00b7 todo\nGive the open ground its Sentinel-2 tone\n@unassigned",
+      "x": 4200,
+      "y": 130,
       "width": 320,
       "height": 90,
       "color": "6"
@@ -265,7 +325,7 @@
       "type": "text",
       "text": "**R-002** \u00b7 todo\nCount storeys and build the reference heights \u2014 gate G6\n@unassigned",
       "x": 4200,
-      "y": 130,
+      "y": 260,
       "width": 320,
       "height": 90,
       "color": "1"
@@ -303,7 +363,7 @@
     {
       "id": "P-001",
       "type": "text",
-      "text": "**P-001** \u00b7 todo\nGenerate the report from the registry and release v1.0\n@unassigned",
+      "text": "**P-001** \u00b7 todo\nGenerate the report from the registry and release v1.0\n@aymen",
       "x": 5460,
       "y": 130,
       "width": 320,
@@ -331,6 +391,13 @@
       "fromNode": "S-002",
       "fromSide": "right",
       "toNode": "C-001",
+      "toSide": "left"
+    },
+    {
+      "id": "S-002->G-007",
+      "fromNode": "S-002",
+      "fromSide": "right",
+      "toNode": "G-007",
       "toSide": "left"
     },
     {
@@ -467,6 +534,20 @@
       "toSide": "left"
     },
     {
+      "id": "V-001->V-004",
+      "fromNode": "V-001",
+      "fromSide": "right",
+      "toNode": "V-004",
+      "toSide": "left"
+    },
+    {
+      "id": "V-001->V-005",
+      "fromNode": "V-001",
+      "fromSide": "right",
+      "toNode": "V-005",
+      "toSide": "left"
+    },
+    {
       "id": "T-001->Q-001",
       "fromNode": "T-001",
       "fromSide": "right",
@@ -488,10 +569,31 @@
       "toSide": "left"
     },
     {
+      "id": "G-007->T-003",
+      "fromNode": "G-007",
+      "fromSide": "right",
+      "toNode": "T-003",
+      "toSide": "left"
+    },
+    {
+      "id": "T-001->T-003",
+      "fromNode": "T-001",
+      "fromSide": "right",
+      "toNode": "T-003",
+      "toSide": "left"
+    },
+    {
       "id": "V-002->V-003",
       "fromNode": "V-002",
       "fromSide": "right",
       "toNode": "V-003",
+      "toSide": "left"
+    },
+    {
+      "id": "V-002->V-006",
+      "fromNode": "V-002",
+      "fromSide": "right",
+      "toNode": "V-006",
       "toSide": "left"
     },
     {
@@ -551,6 +653,13 @@
       "toSide": "left"
     },
     {
+      "id": "M-001->M-003",
+      "fromNode": "M-001",
+      "fromSide": "right",
+      "toNode": "M-003",
+      "toSide": "left"
+    },
+    {
       "id": "R-001->R-002",
       "fromNode": "R-001",
       "fromSide": "right",
@@ -567,6 +676,13 @@
     {
       "id": "R-003->R-004",
       "fromNode": "R-003",
+      "fromSide": "right",
+      "toNode": "R-004",
+      "toSide": "left"
+    },
+    {
+      "id": "T-003->R-004",
+      "fromNode": "T-003",
       "fromSide": "right",
       "toNode": "R-004",
       "toSide": "left"

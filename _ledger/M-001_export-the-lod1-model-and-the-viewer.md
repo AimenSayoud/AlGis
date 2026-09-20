@@ -9,7 +9,7 @@ discipline: "viz"
 work_chain: "p7-model"
 milestone: "M3"
 dependencies: ["Q-002", "T-002"]
-blocks: ["M-002", "P-001"]
+blocks: ["M-002", "M-003", "P-001"]
 completed: "2026-09-19"
 sha: ""
 pm-task: true
