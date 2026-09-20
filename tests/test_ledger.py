@@ -305,3 +305,50 @@ def test_every_bundle_points_at_files_that_exist():
 def test_the_projects_notes_file_is_within_budget():
     root = Path(__file__).resolve().parents[1]
     assert len((root / "NOTES.md").read_text().splitlines()) <= ledger.NOTES_MAX_LINES
+
+
+def test_a_done_ticket_cannot_depend_on_an_open_one(ledger_dir):
+    """Reopening a ticket has to visibly reopen everything downstream of it.
+
+    Without this, a result can keep its "done" badge after the evidence it rests on
+    has been withdrawn, which is precisely how a retracted finding stays published.
+    """
+    write_ticket(ledger_dir, "T-001", blocks=["T-002"])  # open
+    write_ticket(
+        ledger_dir,
+        "T-002",
+        dependencies=["T-001"],
+        status="done",
+        progress=100,
+        completed="2026-01-01",
+    )
+    problems = ledger.validate_schema(ledger.load_tickets(ledger_dir))
+    assert any("depends on open T-001" in p for p in problems)
+
+
+def test_a_done_ticket_on_closed_dependencies_passes(ledger_dir):
+    write_ticket(
+        ledger_dir, "T-001", blocks=["T-002"], status="done", progress=100, completed="2026-01-01"
+    )
+    write_ticket(
+        ledger_dir,
+        "T-002",
+        dependencies=["T-001"],
+        status="done",
+        progress=100,
+        completed="2026-01-02",
+    )
+    assert ledger.validate_schema(ledger.load_tickets(ledger_dir)) == []
+
+
+def test_a_cancelled_dependency_still_counts_as_closed(ledger_dir):
+    write_ticket(ledger_dir, "T-001", blocks=["T-002"], status="cancelled")
+    write_ticket(
+        ledger_dir,
+        "T-002",
+        dependencies=["T-001"],
+        status="done",
+        progress=100,
+        completed="2026-01-01",
+    )
+    assert ledger.validate_schema(ledger.load_tickets(ledger_dir)) == []

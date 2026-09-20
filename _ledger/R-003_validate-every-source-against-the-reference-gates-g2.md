@@ -1,17 +1,17 @@
 ---
 id: R-003
 title: "Validate every source against the reference — gates G2 and G3"
-status: done
+status: todo
 priority: critical
-progress: 100
+progress: 0
 assignee: "unassigned"
 discipline: "paper"
 work_chain: "p6b-validation"
 milestone: "M3"
 dependencies: ["R-002"]
 blocks: ["R-004"]
-completed: "2026-09-20"
-sha: "86ad744"
+completed: ""
+sha: ""
 pm-task: true
 ---
 
@@ -27,3 +27,7 @@ Compute bias, MAE, RMSE and NMAD with bootstrap intervals per district and sourc
 - [x] Gate G3: is Casbah MAE more than twice non-Casbah MAE
 - [x] Calibration share against the 60-75 % target
 - [x] Every number written via `registry.put_table`, none typed
+
+### Reopened 2026-09-20
+
+Reopened with R-002: this consumed a reference sample that was derived from `h_ens` rather than observed, so its results are circular. Re-run once R-002 has a real reference.

@@ -33,8 +33,7 @@ def build_interactive_3d():
     con.close()
 
     # 2. Load GeoJSON and merge attributes with guaranteed fallback types
-    with open(geojson_path, "r", encoding="utf-8") as f:
-        data = json.load(f)
+    data = json.loads(geojson_path.read_text(encoding="utf-8"))
 
     # Strip any top-level CRS metadata that might trigger RFC 7946 warnings
     data.pop("crs", None)
@@ -66,7 +65,7 @@ def build_interactive_3d():
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ALGER-3D — Interactive 3D Urban Model & Shading Explorer</title>
-  
+
   <!-- Try local assets first, fallback to unpkg if needed -->
   <link rel="stylesheet" href="./maplibre-gl.css">
   <script src="./maplibre-gl.js"></script>
@@ -529,7 +528,7 @@ def build_interactive_3d():
       document.getElementById('insp-area').textContent = p.area_m2 != null ? p.area_m2 + ' m²' : '-';
       document.getElementById('insp-walls').textContent = p.shared_wall_ratio != null ? Math.round(p.shared_wall_ratio * 100) + '%' : '-';
       document.getElementById('insp-wgap').textContent = p.w_gap != null ? p.w_gap + ' m' : '-';
-      
+
       const dh = p.dh_2016_2023;
       const dhEl = document.getElementById('insp-dh');
       if (dh != null) {{

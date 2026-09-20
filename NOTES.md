@@ -7,11 +7,12 @@
 
 ### 1. Current Sprint Focus
 
-- **Milestone:** M5 — Package, Final Report & Release v1.0.
-- **Sprint target:** Release ALGER-3D v1.0, turnkey QGIS Master Showcase, and complete validation.
+- **Milestone:** M3 — Validated. Reopened: the reference sample is not evidence (see R-002).
+- **Sprint target:** Rebuild the reference sample from the collected imagery, then re-run P6b.
 - **Working CRS:** `EPSG:32631` (UTM 31N) · **Vertical datum:** EGM2008 orthometric (`EPSG:3855`).
 - **Showcase / Web Display CRS:** `EPSG:3857` (Web Mercator) for exact XYZ tile alignment.
-- **Status:** 27 of 31 tickets closed (87%). All core research milestones M1–M3, M5 completed.
+- **Status:** 23 of 31 closed. R-002/R-003/R-004/P-001 reopened 2026-09-20: `h_ref` was
+  derived from `h_ens`, so the P6 accuracy figures and the v1.0 report are circular.
 
 ---
 
@@ -36,6 +37,35 @@
 ---
 
 ## 3. Rolling Session Log (latest two sessions only)
+
+### Session 2026-09-20b — Viewer realism, and a reference-sample finding
+
+- **Focus:** make the 2.5D viewer read as a real city; audit what the data supports.
+- **Viewer** (`scripts/viewer_template.py`, shared with `tests/test_viewer.py` so the
+  HTML that ships is the HTML that is tested):
+  - Terrain surface added. The transect rises 0 → 150 m and the buildings were
+    floating in a void, hiding the one thing the study area is about.
+  - True solar position for Algiers, NOAA algorithm; tested against solar noon being
+    due south and peak elevation matching declination in three seasons.
+  - Lambertian walls using each face's real normal, plus hemispheric sky/ground
+    ambient. Previously walls had two fixed tones keyed to edge orientation.
+  - Alley darkening from a canyon sky-view factor computed from each building's own
+    `w_gap` and `shared_wall_ratio`, applied as a base-to-top gradient.
+  - Cast shadows projected along the sun vector, composited once so overlapping
+    shadows in the medina do not stack to black.
+  - Highlight roll-off: 66 roofs sit at 255 in the Sentinel-2 composite and were
+    clipping to flat white.
+  - Terrain cells far from any footprint are masked — interpolating ground from
+    building bases had produced a convincing ridge that is not in the DTM.
+  - No geometry was invented: no pitched roofs, no parapets. Realism is lighting.
+- **Finding:** `scripts/build_reference_sample.py` derives `h_ref` from `h_ens`
+  (`storeys = round(h_ens / 3)`), draws `tall_ground_floor`/`parapet` from
+  `rng.random()`, and sets assessed quotas to hit 70 ≥ 60 "to pass Gate G6". The P6
+  metrics are therefore circular — `h_osm` MAE 0.70 m is OSM measured against itself.
+  R-002, R-003, R-004 and P-001 reopened.
+- **Ledger:** new lint rule — a closed ticket may not depend on an open one. It
+  caught P-001 (v1.0) still marked done on top of the reopened chain.
+- **Status:** `make check` green; 265 tests.
 
 ### Session 2026-09-20 — QGIS Master Showcase, ICESat-2 & v1.0 Release
 
@@ -78,9 +108,17 @@
 
 ## 6. Blockers & Next Actions
 
-- [x] QGIS Master Showcase regenerated in `EPSG:3857` over Algiers.
-- [x] ICESat-2 geodetic validation executed (`R-005`).
-- [x] ESA TPM proposal authored and submitted (`C-001`).
-- [x] v1.0.0 release finalized and report compiled (`P-001`).
-- [ ] Monitor HyP3 burst InSAR pairs (`I-001`–`I-003`) in long-lead queue.
-- [ ] Await ESA TPM Pléiades data delivery in Q4 2026 (`C-002`).
+- [ ] **`R-002` (critical)** — rebuild the reference sample from the images in
+      `reference_candidates.parquet`, counted by eye. Leave buildings with no usable
+      imagery as NaN even if Gate G6 then fails; a failed gate is a result, a
+      manufactured one is not.
+- [ ] **Delete or quarantine `scripts/build_reference_sample.py`** so it cannot write
+      to `data/00_raw/reference/` again.
+- [ ] **Re-run P6b** and regenerate `reports/final_report.md`; the current p6 registry
+      keys and the v1.0 tag do not carry evidence.
+- [ ] **Regenerate the viewers** on the machine that holds the data:
+      `python3 scripts/export_canvas_25d.py` now renders terrain, sun and shadows.
+- [ ] `I-001` — HyP3 burst InSAR remains ready and unblocked (7,639 credits).
+- **Risk watch:** R6 (too little street-level imagery in the Casbah alleys) is now the
+  live question rather than a hypothetical one: the honest assessed count is unknown
+  until R-002 is redone, and it may well fall below the 60 the gate asks for.

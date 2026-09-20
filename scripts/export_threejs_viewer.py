@@ -33,8 +33,7 @@ def build_threejs_viewer():
     con.close()
 
     # 2. Load GeoJSON
-    with open(geojson_path, "r", encoding="utf-8") as f:
-        gj = json.load(f)
+    gj = json.loads(geojson_path.read_text(encoding="utf-8"))
 
     # Reference center for metric local coordinate system
     c_lng = 3.055666
@@ -43,7 +42,12 @@ def build_threejs_viewer():
     m_per_deg_lng = 111320.0 * math.cos(math.radians(c_lat))
 
     # Min ground elevation in dataset to ground the model
-    all_z_base = [attr_map[feat["properties"]["bid"]]["z_base"] for feat in gj["features"] if feat["properties"].get("bid") in attr_map and attr_map[feat["properties"]["bid"]].get("z_base") is not None]
+    all_z_base = [
+        attr_map[feat["properties"]["bid"]]["z_base"]
+        for feat in gj["features"]
+        if feat["properties"].get("bid") in attr_map
+        and attr_map[feat["properties"]["bid"]].get("z_base") is not None
+    ]
     z_min_base = min(all_z_base) if all_z_base else 0.0
 
     buildings_data = []
@@ -75,24 +79,28 @@ def build_threejs_viewer():
         z_base = float(attrs.get("z_base") or 0.0)
         y_ground = z_base - z_min_base
 
-        buildings_data.append({
-            "bid": bid,
-            "district": attrs.get("district") or "algiers",
-            "pts": pts,
-            "h": round(h, 2),
-            "h_ens": round(float(attrs.get("h_ens") or h), 2),
-            "h_sd": round(float(attrs["h_sd"]), 2) if attrs.get("h_sd") is not None else None,
-            "y": round(y_ground, 2),
-            "z_roof": round(float(attrs.get("z_roof") or (z_base + h)), 2),
-            "z_base": round(z_base, 2),
-            "slope": round(float(attrs.get("slope_deg") or 0), 1),
-            "roof_hex": attrs.get("roof_hex") or "#b79170",
-            "shared": round(float(attrs.get("shared_wall_ratio") or 0), 2),
-            "w_gap": round(float(attrs.get("w_gap") or 0), 1),
-            "area": round(float(attrs.get("area_m2") or 0), 1),
-            "dh": round(float(attrs["dh_2016_2023"]), 2) if attrs.get("dh_2016_2023") is not None else None,
-            "growth": int(attrs.get("flag_growth") or 0)
-        })
+        buildings_data.append(
+            {
+                "bid": bid,
+                "district": attrs.get("district") or "algiers",
+                "pts": pts,
+                "h": round(h, 2),
+                "h_ens": round(float(attrs.get("h_ens") or h), 2),
+                "h_sd": round(float(attrs["h_sd"]), 2) if attrs.get("h_sd") is not None else None,
+                "y": round(y_ground, 2),
+                "z_roof": round(float(attrs.get("z_roof") or (z_base + h)), 2),
+                "z_base": round(z_base, 2),
+                "slope": round(float(attrs.get("slope_deg") or 0), 1),
+                "roof_hex": attrs.get("roof_hex") or "#b79170",
+                "shared": round(float(attrs.get("shared_wall_ratio") or 0), 2),
+                "w_gap": round(float(attrs.get("w_gap") or 0), 1),
+                "area": round(float(attrs.get("area_m2") or 0), 1),
+                "dh": round(float(attrs["dh_2016_2023"]), 2)
+                if attrs.get("dh_2016_2023") is not None
+                else None,
+                "growth": int(attrs.get("flag_growth") or 0),
+            }
+        )
 
     payload_json = json.dumps(buildings_data, separators=(",", ":"))
 
@@ -427,7 +435,7 @@ def build_threejs_viewer():
       document.getElementById('insp-area').textContent = p.area != null ? p.area + ' m²' : '-';
       document.getElementById('insp-walls').textContent = p.shared != null ? Math.round(p.shared * 100) + '%' : '-';
       document.getElementById('insp-wgap').textContent = p.w_gap != null ? p.w_gap + ' m' : '-';
-      
+
       const dh = p.dh;
       const dhEl = document.getElementById('insp-dh');
       if (dh != null) {{

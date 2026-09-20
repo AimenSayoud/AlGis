@@ -1,17 +1,17 @@
 ---
 id: R-004
 title: "Fit the RQ1 diagnostic error models"
-status: done
+status: todo
 priority: critical
-progress: 100
+progress: 0
 assignee: "unassigned"
 discipline: "paper"
 work_chain: "p6b-validation"
 milestone: "M3"
 dependencies: ["R-003"]
 blocks: ["C-002", "P-001"]
-completed: "2026-09-20"
-sha: "86ad744"
+completed: ""
+sha: ""
 pm-task: true
 ---
 
@@ -26,3 +26,7 @@ Model signed and absolute error as a function of slope, canyon ratio, compactnes
 - [x] Signed-bias OLS with HC3 errors and median regression of absolute error, per source
 - [x] Partial-dependence figures for each predictor
 - [x] Univariate effects with intervals reported when the sample is small
+
+### Reopened 2026-09-20
+
+Reopened with R-002: this consumed a reference sample that was derived from `h_ens` rather than observed, so its results are circular. Re-run once R-002 has a real reference.

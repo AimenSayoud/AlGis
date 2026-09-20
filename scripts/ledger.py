@@ -222,6 +222,18 @@ def validate_schema(tickets: dict[str, Ticket]) -> list[str]:
         for blocked in ticket.blocks:
             if blocked not in tickets:
                 problems.append(f"{where}: blocks {blocked}, which does not exist")
+        # A closed ticket resting on an open one is a claim that cannot be true:
+        # either the dependency was not really needed, or the work is not really
+        # done. Reopening a ticket must visibly reopen everything downstream of it.
+        if ticket.is_closed:
+            open_deps = [
+                d for d in ticket.dependencies if d in tickets and not tickets[d].is_closed
+            ]
+            if open_deps:
+                problems.append(
+                    f"{where}: status is {ticket.status} but depends on open "
+                    f"{', '.join(sorted(open_deps))}"
+                )
         meta = parse_frontmatter(ticket.path.read_text(encoding="utf-8"))
         missing = [f for f in REQUIRED_FIELDS if f not in meta]
         if missing:
