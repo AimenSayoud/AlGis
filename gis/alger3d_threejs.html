@@ -329,7 +329,7 @@
       document.getElementById('insp-area').textContent = p.area != null ? p.area + ' m²' : '-';
       document.getElementById('insp-walls').textContent = p.shared != null ? Math.round(p.shared * 100) + '%' : '-';
       document.getElementById('insp-wgap').textContent = p.w_gap != null ? p.w_gap + ' m' : '-';
-      
+
       const dh = p.dh;
       const dhEl = document.getElementById('insp-dh');
       if (dh != null) {
