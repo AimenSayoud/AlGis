@@ -38,6 +38,34 @@
 
 ## 3. Rolling Session Log (latest two sessions only)
 
+### Session 2026-09-20c — Does the model carry the hillside?
+
+- **Question:** the Casbah climbs a slope; is that terrain in the model, or only the
+  building heights?
+- **Answer, from `scripts/analyse_terrain_resolution.py` (registry `p4.*`):**
+  - Regional form: **yes**. Bases span 3.3 -> 153.1 m, a 150 m rise. Casbah
+    18.9 -> 122.4 m at a 15.9 % gradient, which matches lower town to citadel.
+    8.63 m RMS of real relief about the fitted plane.
+  - Building-scale form: **not demonstrably**. The 30 m FABDEM carries 3.8 Casbah
+    buildings per pixel. Detrended local roughness is 0.32 / 0.36 / 0.40 m in
+    Bab El Oued / Telemly / Casbah — near-identical although gradients differ
+    twofold and the fabric could not be more different. Relief that does not respond
+    to terrain character is DEM noise, not resolved terracing.
+  - Terrain accuracy is the bigger problem: ICESat-2 ground MAE 6.64 m, 9.42 m on
+    slopes over 15 deg, against a median Casbah `h_ens` of 11.5 m. And
+    `p2.glo30_minus_fabdem.built_median = 3.43 m` — FABDEM removed 3.4 m beneath
+    buildings that are about 11.5 m tall.
+- **Correction:** the first statistic tried here (median neighbour step vs a fitted
+  plane) reported the Casbah as "within 0.04 m of a plane". That statistic cannot
+  detect terracing at all — a staircase has a *smaller* median neighbour step than
+  a ramp of the same gradient, because most neighbours share a tread. Replaced with
+  detrended local roughness, calibrated against synthetic terraces of known riser
+  height (`--calibrate`), and the stale registry keys were removed.
+- **Ticket:** `T-003` — terrain resolution limits the medina, not the height
+  product. Blocks R-004: RQ1 currently has no terrain-uncertainty predictor, so it
+  cannot separate height-product error from terrain error.
+- **Viewer:** states its ground provenance and that validated error in the HUD.
+
 ### Session 2026-09-20b — Viewer realism, and a reference-sample finding
 
 - **Focus:** make the 2.5D viewer read as a real city; audit what the data supports.
@@ -107,6 +135,11 @@
 ---
 
 ## 6. Blockers & Next Actions
+
+- [ ] **`T-003`** — test whether the district-invariant 0.3-0.4 m roughness is DEM
+      noise, by comparing FABDEM against GLO-30 at the same points and against
+      ICESat-2 ground photons. If it is noise, the Casbah has no measured
+      building-scale ground form at all and RQ1 must say so.
 
 - [ ] **`R-002` (critical)** — rebuild the reference sample from the images in
       `reference_candidates.parquet`, counted by eye. Leave buildings with no usable

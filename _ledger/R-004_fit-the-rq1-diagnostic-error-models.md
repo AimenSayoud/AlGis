@@ -8,7 +8,7 @@ assignee: "unassigned"
 discipline: "paper"
 work_chain: "p6b-validation"
 milestone: "M3"
-dependencies: ["R-003"]
+dependencies: ["R-003", "T-003"]
 blocks: ["C-002", "P-001"]
 completed: ""
 sha: ""
