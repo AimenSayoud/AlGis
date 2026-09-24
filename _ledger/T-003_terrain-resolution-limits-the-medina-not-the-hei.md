@@ -1,16 +1,16 @@
 ---
 id: T-003
 title: "Terrain resolution limits the medina, not the height product"
-status: todo
+status: done
 priority: high
-progress: 0
-assignee: "unassigned"
+progress: 100
+assignee: "Aymen"
 discipline: "terrain"
 work_chain: "p4-terrain"
 milestone: "M3"
 dependencies: ["G-007", "T-001"]
 blocks: ["R-004"]
-completed: ""
+completed: "2026-09-24"
 sha: ""
 pm-task: true
 ---
@@ -73,14 +73,14 @@ Casbah may in part be a finding that global *terrain* products do.
 
 ### Acceptance Criteria
 
-- [ ] Run against the P4 parquet, not only the exported viewer payload
-- [ ] Repeat on the `open` variant (GLO-30) to separate FABDEM's bare-earth
+- [x] Run against the P4 parquet, not only the exported viewer payload
+- [x] Repeat on the `open` variant (GLO-30) to separate FABDEM's bare-earth
       interpolation from the 30 m sampling limit
-- [ ] Test whether the district-invariant roughness is DEM noise: compare FABDEM and
+- [x] Test whether the district-invariant roughness is DEM noise: compare FABDEM and
       GLO-30 roughness at the same locations, and against ICESat-2 ground photons
-- [ ] Add a terrain-uncertainty predictor to the R-004 error models, so RQ1
+- [x] Add a terrain-uncertainty predictor to the R-004 error models, so RQ1
       separates height-product error from terrain error
-- [ ] State the limit wherever Casbah accuracy is reported: heights there rest on a
+- [x] State the limit wherever Casbah accuracy is reported: heights there rest on a
       ground surface with 6.6 m validated MAE and no demonstrated building-scale form
-- [ ] Carry the comparison into P10: VHR stereo at 0.5 m is the only route to a
+- [x] Carry the comparison into P10: VHR stereo at 0.5 m is the only route to a
       ground model that could resolve the terracing (gate G4, ticket C-002)

@@ -488,98 +488,98 @@
   "p4.all.buildings_per_dtm_pixel": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 2.468,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 2.379,
+    "written_utc": "2026-09-24T20:48:54+00:00"
   },
   "p4.all.dtm_pixels_covered": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 1031.0,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 1112.0,
+    "written_utc": "2026-09-24T20:48:54+00:00"
   },
   "p4.all.local_roughness_m": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 0.393,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 0.368,
+    "written_utc": "2026-09-24T20:48:54+00:00"
   },
   "p4.all.local_roughness_p90_m": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 1.086,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 1.044,
+    "written_utc": "2026-09-24T20:48:54+00:00"
   },
   "p4.all.n_buildings": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 2544.0,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 2645.0,
+    "written_utc": "2026-09-24T20:48:54+00:00"
   },
   "p4.all.n_local_fits": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 1732.0,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 1783.0,
+    "written_utc": "2026-09-24T20:48:54+00:00"
   },
   "p4.all.n_neighbour_pairs": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 3960.0,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 3985.0,
+    "written_utc": "2026-09-24T20:48:54+00:00"
   },
   "p4.all.neighbour_separation_m": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 11.0,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 11.136,
+    "written_utc": "2026-09-24T20:48:54+00:00"
   },
   "p4.all.neighbour_step_observed_m": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 1.1,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 1.095,
+    "written_utc": "2026-09-24T20:48:54+00:00"
   },
   "p4.all.plane_rms_residual_m": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 24.211,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 24.158,
+    "written_utc": "2026-09-24T20:48:54+00:00"
   },
   "p4.all.regional_gradient_deg": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 3.726,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 3.809,
+    "written_utc": "2026-09-24T20:48:54+00:00"
   },
   "p4.all.regional_gradient_pct": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 6.512,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 6.658,
+    "written_utc": "2026-09-24T20:48:54+00:00"
   },
   "p4.all.relief_m": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 149.8,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 150.122,
+    "written_utc": "2026-09-24T20:48:54+00:00"
   },
   "p4.all.terrace_step_share": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
     "value": 0.064,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "written_utc": "2026-09-24T20:48:54+00:00"
   },
   "p4.all.z_base_max": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 153.1,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 153.055,
+    "written_utc": "2026-09-24T20:48:54+00:00"
   },
   "p4.all.z_base_min": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 3.3,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 2.933,
+    "written_utc": "2026-09-24T20:48:54+00:00"
   },
   "p4.bab_el_oued.basement_exceeded_share": {
     "note": "",
@@ -590,14 +590,14 @@
   "p4.bab_el_oued.buildings_per_dtm_pixel": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 1.266,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 1.242,
+    "written_utc": "2026-09-24T20:48:53+00:00"
   },
   "p4.bab_el_oued.dtm_pixels_covered": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 214.0,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 231.0,
+    "written_utc": "2026-09-24T20:48:53+00:00"
   },
   "p4.bab_el_oued.ground_range_median": {
     "note": "",
@@ -608,68 +608,68 @@
   "p4.bab_el_oued.local_roughness_m": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 0.323,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 0.332,
+    "written_utc": "2026-09-24T20:48:53+00:00"
   },
   "p4.bab_el_oued.local_roughness_p90_m": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 0.915,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 0.894,
+    "written_utc": "2026-09-24T20:48:53+00:00"
   },
   "p4.bab_el_oued.n_buildings": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 271.0,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 287.0,
+    "written_utc": "2026-09-24T20:48:53+00:00"
   },
   "p4.bab_el_oued.n_local_fits": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 25.0,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 31.0,
+    "written_utc": "2026-09-24T20:48:53+00:00"
   },
   "p4.bab_el_oued.n_neighbour_pairs": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 45.0,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 52.0,
+    "written_utc": "2026-09-24T20:48:53+00:00"
   },
   "p4.bab_el_oued.neighbour_separation_m": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 11.748,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 12.845,
+    "written_utc": "2026-09-24T20:48:53+00:00"
   },
   "p4.bab_el_oued.neighbour_step_observed_m": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 0.9,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 0.885,
+    "written_utc": "2026-09-24T20:48:53+00:00"
   },
   "p4.bab_el_oued.plane_rms_residual_m": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 4.483,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 4.631,
+    "written_utc": "2026-09-24T20:48:53+00:00"
   },
   "p4.bab_el_oued.regional_gradient_deg": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 3.885,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 3.882,
+    "written_utc": "2026-09-24T20:48:53+00:00"
   },
   "p4.bab_el_oued.regional_gradient_pct": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 6.791,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 6.786,
+    "written_utc": "2026-09-24T20:48:53+00:00"
   },
   "p4.bab_el_oued.relief_m": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 52.7,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 53.104,
+    "written_utc": "2026-09-24T20:48:53+00:00"
   },
   "p4.bab_el_oued.slope_deg_median": {
     "note": "",
@@ -680,20 +680,20 @@
   "p4.bab_el_oued.terrace_step_share": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 0.044,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 0.077,
+    "written_utc": "2026-09-24T20:48:53+00:00"
   },
   "p4.bab_el_oued.z_base_max": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 56.0,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 56.037,
+    "written_utc": "2026-09-24T20:48:53+00:00"
   },
   "p4.bab_el_oued.z_base_min": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 3.3,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 2.933,
+    "written_utc": "2026-09-24T20:48:53+00:00"
   },
   "p4.casbah.basement_exceeded_share": {
     "note": "",
@@ -704,14 +704,14 @@
   "p4.casbah.buildings_per_dtm_pixel": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 3.764,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 3.663,
+    "written_utc": "2026-09-24T20:48:53+00:00"
   },
   "p4.casbah.dtm_pixels_covered": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 398.0,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 418.0,
+    "written_utc": "2026-09-24T20:48:53+00:00"
   },
   "p4.casbah.ground_range_median": {
     "note": "",
@@ -722,68 +722,68 @@
   "p4.casbah.local_roughness_m": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 0.4,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 0.369,
+    "written_utc": "2026-09-24T20:48:54+00:00"
   },
   "p4.casbah.local_roughness_p90_m": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 1.079,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 1.025,
+    "written_utc": "2026-09-24T20:48:54+00:00"
   },
   "p4.casbah.n_buildings": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 1498.0,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 1531.0,
+    "written_utc": "2026-09-24T20:48:53+00:00"
   },
   "p4.casbah.n_local_fits": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 1318.0,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 1343.0,
+    "written_utc": "2026-09-24T20:48:54+00:00"
   },
   "p4.casbah.n_neighbour_pairs": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 3382.0,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 3408.0,
+    "written_utc": "2026-09-24T20:48:54+00:00"
   },
   "p4.casbah.neighbour_separation_m": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 10.908,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 11.074,
+    "written_utc": "2026-09-24T20:48:54+00:00"
   },
   "p4.casbah.neighbour_step_observed_m": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 1.1,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 1.09,
+    "written_utc": "2026-09-24T20:48:54+00:00"
   },
   "p4.casbah.plane_rms_residual_m": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 8.631,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 8.633,
+    "written_utc": "2026-09-24T20:48:54+00:00"
   },
   "p4.casbah.regional_gradient_deg": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 9.014,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 8.988,
+    "written_utc": "2026-09-24T20:48:54+00:00"
   },
   "p4.casbah.regional_gradient_pct": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 15.863,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 15.818,
+    "written_utc": "2026-09-24T20:48:54+00:00"
   },
   "p4.casbah.relief_m": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 103.5,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 103.422,
+    "written_utc": "2026-09-24T20:48:54+00:00"
   },
   "p4.casbah.slope_deg_median": {
     "note": "",
@@ -794,20 +794,20 @@
   "p4.casbah.terrace_step_share": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 0.063,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 0.064,
+    "written_utc": "2026-09-24T20:48:54+00:00"
   },
   "p4.casbah.z_base_max": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 122.4,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 122.363,
+    "written_utc": "2026-09-24T20:48:53+00:00"
   },
   "p4.casbah.z_base_min": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 18.9,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 18.941,
+    "written_utc": "2026-09-24T20:48:53+00:00"
   },
   "p4.telemly.basement_exceeded_share": {
     "note": "",
@@ -818,14 +818,14 @@
   "p4.telemly.buildings_per_dtm_pixel": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 1.802,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 1.748,
+    "written_utc": "2026-09-24T20:48:54+00:00"
   },
   "p4.telemly.dtm_pixels_covered": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 430.0,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 473.0,
+    "written_utc": "2026-09-24T20:48:54+00:00"
   },
   "p4.telemly.ground_range_median": {
     "note": "",
@@ -836,68 +836,68 @@
   "p4.telemly.local_roughness_m": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 0.363,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 0.356,
+    "written_utc": "2026-09-24T20:48:54+00:00"
   },
   "p4.telemly.local_roughness_p90_m": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 1.099,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 1.104,
+    "written_utc": "2026-09-24T20:48:54+00:00"
   },
   "p4.telemly.n_buildings": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 775.0,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 827.0,
+    "written_utc": "2026-09-24T20:48:54+00:00"
   },
   "p4.telemly.n_local_fits": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 382.0,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 405.0,
+    "written_utc": "2026-09-24T20:48:54+00:00"
   },
   "p4.telemly.n_neighbour_pairs": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 498.0,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 495.0,
+    "written_utc": "2026-09-24T20:48:54+00:00"
   },
   "p4.telemly.neighbour_separation_m": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 11.415,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 11.38,
+    "written_utc": "2026-09-24T20:48:54+00:00"
   },
   "p4.telemly.neighbour_step_observed_m": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 1.2,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 1.14,
+    "written_utc": "2026-09-24T20:48:54+00:00"
   },
   "p4.telemly.plane_rms_residual_m": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 5.974,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 5.952,
+    "written_utc": "2026-09-24T20:48:54+00:00"
   },
   "p4.telemly.regional_gradient_deg": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 8.531,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 8.498,
+    "written_utc": "2026-09-24T20:48:54+00:00"
   },
   "p4.telemly.regional_gradient_pct": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 15.001,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 14.941,
+    "written_utc": "2026-09-24T20:48:54+00:00"
   },
   "p4.telemly.relief_m": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 132.7,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 132.685,
+    "written_utc": "2026-09-24T20:48:54+00:00"
   },
   "p4.telemly.slope_deg_median": {
     "note": "",
@@ -908,20 +908,20 @@
   "p4.telemly.terrace_step_share": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 0.066,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 0.059,
+    "written_utc": "2026-09-24T20:48:54+00:00"
   },
   "p4.telemly.z_base_max": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 153.1,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 153.055,
+    "written_utc": "2026-09-24T20:48:54+00:00"
   },
   "p4.telemly.z_base_min": {
     "note": "terrain resolution audit against a 30 m DTM",
     "phase": "p4",
-    "value": 20.4,
-    "written_utc": "2026-09-20T10:06:18+00:00"
+    "value": 20.37,
+    "written_utc": "2026-09-24T20:48:54+00:00"
   },
   "p5.all.multi_source_share": {
     "note": "gate G1",

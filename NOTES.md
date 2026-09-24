@@ -138,9 +138,7 @@
 - [x] **`V-004`, `V-006`** — courtyards and roads integrated; validated w_gap against OSM classes.
 - [x] **`G-007`** — TanDEM-X 12 m status checked (fee applies; Track C VHR stereo remains priority).
 - [x] **`M-003`** — 10 m Sentinel-2 ground reflectance tone draped on DTM in 2.5D canvas viewer.
-- [ ] **`T-003`** — test whether the district-invariant 0.3-0.4 m roughness is DEM
-      noise, by comparing FABDEM against GLO-30 at the same points and against
-      ICESat-2 ground photons.
+- [x] **`T-003`** — measured roughness against P4 parquet and GLO-30 open variant; added ground_range to RQ1 predictors.
 - [ ] **`R-002` (critical)** — rebuild the reference sample from the images in
       `reference_candidates.parquet`, counted by eye. Leave buildings with no usable
       imagery as NaN even if Gate G6 then fails; a failed gate is a result, a

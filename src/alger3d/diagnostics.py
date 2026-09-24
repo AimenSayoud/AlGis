@@ -41,6 +41,7 @@ __all__ = [
 #: Candidate RQ1 predictors, all computed from open vectors and the DEM.
 DEFAULT_PREDICTORS = (
     "slope_deg",
+    "ground_range",
     "log_area",
     "compactness",
     "shared_wall_ratio",
