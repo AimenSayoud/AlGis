@@ -7,15 +7,15 @@
       36.7832
     ],
     "zoom": 15.5,
-    "bearing": 0,
-    "pitch": 0
+    "bearing": -25.0,
+    "pitch": 50.0
   },
   "basemapStyleUrl": "https://tiles.openfreemap.org/styles/dark",
   "basemapVisible": true,
   "basemapOpacity": 1,
   "layers": [
     {
-      "id": "6e528d45-d49a-4291-bc53-db68e434da4d",
+      "id": "781180d4-f683-41e5-8e88-06739325e1a6",
       "name": "AOI Boundary",
       "type": "geojson",
       "visible": true,
@@ -23,10 +23,10 @@
       "style": {
         "minZoom": 0,
         "maxZoom": 24,
-        "fillColor": "#3b82f6",
-        "strokeColor": "#1e40af",
+        "fillColor": "#38bdf8",
+        "strokeColor": "#38bdf8",
         "strokeWidth": 2,
-        "fillOpacity": 0.6,
+        "fillOpacity": 0.0,
         "circleRadius": 6,
         "textColor": "#111827",
         "textHaloColor": "#ffffff",
@@ -69,10 +69,7 @@
         "rasterSaturation": 0,
         "rasterContrast": 0,
         "rasterHueRotate": 0,
-        "blendMode": "normal",
-        "line_color": "#38bdf8",
-        "line_width": 2,
-        "fill_opacity": 0.0
+        "blendMode": "normal"
       },
       "metadata": {},
       "source": {
@@ -181,7 +178,7 @@
       }
     },
     {
-      "id": "720536a3-03ae-4e5f-8e0e-5b5858c0c6b0",
+      "id": "ca24605e-0da2-4e2e-8fe0-c202d0c14d81",
       "name": "Districts",
       "type": "geojson",
       "visible": true,
@@ -189,10 +186,10 @@
       "style": {
         "minZoom": 0,
         "maxZoom": 24,
-        "fillColor": "#3b82f6",
-        "strokeColor": "#1e40af",
-        "strokeWidth": 2,
-        "fillOpacity": 0.6,
+        "fillColor": "#94a3b8",
+        "strokeColor": "#94a3b8",
+        "strokeWidth": 1.5,
+        "fillOpacity": 0.08,
         "circleRadius": 6,
         "textColor": "#111827",
         "textHaloColor": "#ffffff",
@@ -235,10 +232,7 @@
         "rasterSaturation": 0,
         "rasterContrast": 0,
         "rasterHueRotate": 0,
-        "blendMode": "normal",
-        "line_color": "#94a3b8",
-        "line_width": 1.5,
-        "fill_opacity": 0.08
+        "blendMode": "normal"
       },
       "metadata": {},
       "source": {
@@ -421,7 +415,7 @@
       }
     },
     {
-      "id": "ca38ceea-6b16-4fa9-9419-462fa99003ba",
+      "id": "ba5cd7ff-29c2-4e3d-828a-f5527d190c96",
       "name": "OSM Roads & Medina Steps",
       "type": "geojson",
       "visible": true,
@@ -429,10 +423,10 @@
       "style": {
         "minZoom": 0,
         "maxZoom": 24,
-        "fillColor": "#3b82f6",
-        "strokeColor": "#1e40af",
-        "strokeWidth": 2,
-        "fillOpacity": 0.6,
+        "fillColor": "#f59e0b",
+        "strokeColor": "#f59e0b",
+        "strokeWidth": 1.8,
+        "fillOpacity": 1.0,
         "circleRadius": 6,
         "textColor": "#111827",
         "textHaloColor": "#ffffff",
@@ -475,9 +469,7 @@
         "rasterSaturation": 0,
         "rasterContrast": 0,
         "rasterHueRotate": 0,
-        "blendMode": "normal",
-        "line_color": "#f59e0b",
-        "line_width": 1.8
+        "blendMode": "normal"
       },
       "metadata": {},
       "source": {
@@ -118680,7 +118672,7 @@
       }
     },
     {
-      "id": "528b4eb7-8e66-4349-9870-83054a4c793b",
+      "id": "efdffbab-d09c-4d71-b0f1-1e0b8551c20f",
       "name": "ALGER-3D Buildings",
       "type": "geojson",
       "visible": true,
@@ -118688,10 +118680,10 @@
       "style": {
         "minZoom": 0,
         "maxZoom": 24,
-        "fillColor": "#3b82f6",
-        "strokeColor": "#1e40af",
-        "strokeWidth": 2,
-        "fillOpacity": 0.6,
+        "fillColor": "#c4b5a0",
+        "strokeColor": "#78716c",
+        "strokeWidth": 1,
+        "fillOpacity": 0.95,
         "circleRadius": 6,
         "textColor": "#111827",
         "textHaloColor": "#ffffff",
@@ -118734,10 +118726,7 @@
         "rasterSaturation": 0,
         "rasterContrast": 0,
         "rasterHueRotate": 0,
-        "blendMode": "normal",
-        "fill_color": "#c4b5a0",
-        "line_color": "#78716c",
-        "fill_opacity": 0.9
+        "blendMode": "normal"
       },
       "metadata": {},
       "source": {
