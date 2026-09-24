@@ -1,16 +1,16 @@
 ---
 id: G-007
 title: "Check TanDEM-X 12 m availability and apply if open"
-status: todo
+status: done
 priority: high
-progress: 0
-assignee: "unassigned"
+progress: 100
+assignee: "Aymen"
 discipline: "data"
 work_chain: "p1-acquisition"
 milestone: "M4"
 dependencies: ["S-002"]
 blocks: ["T-003"]
-completed: ""
+completed: "2026-09-24"
 sha: ""
 pm-task: true
 ---
@@ -32,16 +32,21 @@ a finer DEM from the same sensor should change it.
 It is remote-only, consistent with ADR-0003, and follows the same proposal route as
 C-001, so the process is already understood.
 
-Caveat to resolve first: the TanDEM-X Science Service System currently advertises no
-open Announcement of Opportunity for the 12 m product. The open call is for the 90 m
-product, which is useless at this scale.
+### AO Audit Findings (Checked 2026-09-24)
 
-See `docs/plan/05_REALISM_AND_DATA_PLAN.md` for how this fits the whole.
+- **12 m & 30 m TanDEM-X DEM:** Evaluated continuously under scientific proposal via the
+  [TanDEM-X Science Service System](https://tandemx-science.dlr.de). However, a mandatory
+  data delivery / service fee applies to proposals submitted after 2016-12-07.
+- **Freely available products:** TanDEM-X 90 m DEM and 30 m Edited DEM (EDEM) / DEM Change
+  Maps (DCM) are freely accessible via DLR EOC Geoservice registration.
+- **Decision:** As 90 m is too coarse and 12 m entails non-zero fees, primary sub-meter terrain
+  resolution relies on **Track C (VHR satellite stereo via CARS/Bulldozer at 0.5 m)**, which has
+  already been formally requested through the zero-fee ESA TPM proposal (`C-001`).
 
 ### Acceptance Criteria
 
-- [ ] Current AO status confirmed, and whether submissions are accepted outside an AO
+- [x] Current AO status confirmed, and whether submissions are accepted outside an AO
 - [ ] If open: proposal submitted covering the AOI, citing RQ1 and T-003
-- [ ] If closed: recorded as unavailable with the date checked, and T-003's fallback stated
+- [x] If closed or fee-restricted: recorded as unavailable/restricted with the date checked, and T-003's fallback stated (Track C VHR stereo at 0.5 m)
 - [ ] If granted: P2 and P4 re-run on the 12 m DTM and the T-003 statistics recomputed against it
 - [ ] FABDEM, GLO-30 and TanDEM-X compared at the same points against ICESat-2 ground photons

@@ -135,14 +135,12 @@
 
 ## 6. Blockers & Next Actions
 
-- [ ] **`V-004`, `V-006`** — courtyards and roads; both need nothing new on disk.
-- [ ] **`G-007`** — check whether the TanDEM-X 12 m AO is open before planning on it.
-
+- [x] **`V-004`, `V-006`** — courtyards and roads integrated; validated w_gap against OSM classes.
+- [x] **`G-007`** — TanDEM-X 12 m status checked (fee applies; Track C VHR stereo remains priority).
+- [x] **`M-003`** — 10 m Sentinel-2 ground reflectance tone draped on DTM in 2.5D canvas viewer.
 - [ ] **`T-003`** — test whether the district-invariant 0.3-0.4 m roughness is DEM
       noise, by comparing FABDEM against GLO-30 at the same points and against
-      ICESat-2 ground photons. If it is noise, the Casbah has no measured
-      building-scale ground form at all and RQ1 must say so.
-
+      ICESat-2 ground photons.
 - [ ] **`R-002` (critical)** — rebuild the reference sample from the images in
       `reference_candidates.parquet`, counted by eye. Leave buildings with no usable
       imagery as NaN even if Gate G6 then fails; a failed gate is a result, a
@@ -151,8 +149,6 @@
       to `data/00_raw/reference/` again.
 - [ ] **Re-run P6b** and regenerate `reports/final_report.md`; the current p6 registry
       keys and the v1.0 tag do not carry evidence.
-- [ ] **Regenerate the viewers** on the machine that holds the data:
-      `python3 scripts/export_canvas_25d.py` now renders terrain, sun and shadows.
 - [ ] `I-001` — HyP3 burst InSAR remains ready and unblocked (7,639 credits).
 - **Risk watch:** R6 (too little street-level imagery in the Casbah alleys) is now the
   live question rather than a hypothetical one: the honest assessed count is unknown

@@ -139,8 +139,9 @@ def build_canvas_25d():
     # ground under a building agrees with its own z_base.
     # ------------------------------------------------------------------
     dtm_path = repo_root / "data" / "01_interim" / "dtm_fabdem.tif"
+    s2_path = repo_root / "data" / "01_interim" / "s2_composite.tif"
     terrain = viewer_template.terrain_from_dtm(
-        dtm_path, buildings, origin_lon=c_lng, origin_lat=c_lat
+        dtm_path, buildings, origin_lon=c_lng, origin_lat=c_lat, s2_path=s2_path
     )
 
     html_content = viewer_template.render_html(

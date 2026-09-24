@@ -137,7 +137,14 @@ def build_terrain(buildings, cell_m=18.0, pad_m=90.0, mask_m=150.0):
 
 
 def terrain_from_dtm(
-    dtm_path, buildings, cell_m=18.0, pad_m=90.0, mask_m=150.0, origin_lon=None, origin_lat=None
+    dtm_path,
+    buildings,
+    cell_m=18.0,
+    pad_m=90.0,
+    mask_m=150.0,
+    origin_lon=None,
+    origin_lat=None,
+    s2_path=None,
 ):
     """Sample a real DTM onto the viewer's local metric grid.
 
@@ -146,6 +153,7 @@ def terrain_from_dtm(
     from, so the ground under a building matches its own ``z_base``.
 
     Falls back to :func:`build_terrain` when the raster is unavailable, and says so.
+    Optionally samples ``s2_path`` to tint open ground cells with their real tone.
     """
     try:
         import rioxarray  # noqa: F401
@@ -199,6 +207,33 @@ def terrain_from_dtm(
         f"   terrain sampled from {path.name}: "
         f"{int(np.isfinite(sampled).sum())}/{sampled.size} cells from raster"
     )
+
+    if s2_path is not None and Path(s2_path).exists():
+        try:
+            da_s2 = xr.open_dataarray(s2_path, engine="rasterio", mask_and_scale=True)
+            to_s2 = Transformer.from_crs("EPSG:4326", da_s2.rio.crs, always_xy=True)
+            s2_x, s2_y = to_s2.transform(lon, lat)
+            sampled_s2 = da_s2.interp(
+                x=xr.DataArray(s2_x, dims="p"),
+                y=xr.DataArray(s2_y, dims="p"),
+                method="linear",
+                kwargs={"fill_value": np.nan},
+            ).values
+            p98 = np.nanpercentile(da_s2.values, 98) if np.isfinite(da_s2.values).any() else 3400.0
+            scaled_s2 = np.clip(sampled_s2 / p98 * 255.0, 0, 255)
+            rgb = []
+            for i in range(scaled_s2.shape[1]):
+                r, g, b = scaled_s2[0, i], scaled_s2[1, i], scaled_s2[2, i]
+                if np.isfinite(r) and np.isfinite(g) and np.isfinite(b):
+                    rgb.append([round(r), round(g), round(b)])
+                else:
+                    rgb.append([132, 122, 101])
+            grid["rgb"] = rgb
+            grid["source"] += f" + 10 m Sentinel-2 tone ({Path(s2_path).name})"
+            print(f"   terrain tone sampled from {Path(s2_path).name} (10 m Sentinel-2 composite)")
+        except Exception as e:
+            print(f"   ! failed to sample s2 composite: {e}")
+
     return grid
 
 
@@ -448,10 +483,16 @@ function drawTerrain() {
     ];
     const n = terrainNormal(ix, iz);
     const ndotl = n.e * L.e + n.u * L.u + n.n * L.n;
-    const fade = TERRAIN.fade[iz * TERRAIN.nx + ix];
+    const cellIdx = iz * TERRAIN.nx + ix;
+    const fade = TERRAIN.fade[cellIdx];
+    const baseColor = (TERRAIN.rgb && TERRAIN.rgb[cellIdx]) ? {
+      r: TERRAIN.rgb[cellIdx][0],
+      g: TERRAIN.rgb[cellIdx][1],
+      b: TERRAIN.rgb[cellIdx][2],
+    } : GROUND;
     // Lower sky ambient on the ground than on roofs: it lets N.L carry the relief,
     // which is the only cue for a 150 m hillside at overview zoom.
-    ctx.fillStyle = mixToBackground(light(GROUND, ndotl, 0.62, 1, atmosOf(d)), 1 - fade);
+    ctx.fillStyle = mixToBackground(light(baseColor, ndotl, 0.62, 1, atmosOf(d)), 1 - fade);
     ctx.beginPath();
     ctx.moveTo(p[0][0], p[0][1]);
     for (let i = 1; i < 4; i++) ctx.lineTo(p[i][0], p[i][1]);
