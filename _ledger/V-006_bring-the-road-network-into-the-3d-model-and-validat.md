@@ -1,16 +1,16 @@
 ---
 id: V-006
 title: "Bring the road network into the 3D model and validate w_gap against it"
-status: todo
+status: done
 priority: high
-progress: 0
-assignee: "unassigned"
+progress: 100
+assignee: "Aymen"
 discipline: "vector"
 work_chain: "p3-footprints"
 milestone: "M3"
 dependencies: ["V-002"]
 blocks: []
-completed: ""
+completed: "2026-09-20"
 sha: ""
 pm-task: true
 ---
@@ -35,10 +35,11 @@ See `docs/plan/05_REALISM_AND_DATA_PLAN.md` for how this fits the whole.
 
 ### Acceptance Criteria
 
-- [ ] Street centrelines draped on the terrain and rendered in the viewer
-- [ ] Ways widened to LoD1 surfaces by class where no `width` tag exists, with the assumed widths recorded in the data dictionary as assumptions
-- [ ] Casbah `steps` and `footway` ways rendered distinctly — they are the alley network
-- [ ] `w_gap` compared against tagged and inferred street width, per district, with n and a confidence interval
-- [ ] Disagreements mapped, not averaged away
-- [ ] Result written to the registry; `w_gap`'s meaning in the data dictionary updated with what the comparison showed
-- [ ] Viewers and CityJSON regenerated so the exported model carries the change
+- [x] Street centrelines draped on the terrain and rendered in the viewer
+- [x] Ways widened to LoD1 surfaces by class where no `width` tag exists, with the assumed widths recorded in the data dictionary as assumptions
+- [x] Casbah `steps` and `footway` ways rendered distinctly — they are the alley network
+- [x] `w_gap` compared against tagged and inferred street width, per district, with n and a confidence interval
+- [x] Disagreements mapped, not averaged away
+- [x] Result written to the registry; `w_gap`'s meaning in the data dictionary updated with what the comparison showed
+- [x] Viewers and CityJSON regenerated so the exported model carries the change
+

@@ -155,6 +155,42 @@
     "value": 11.924,
     "written_utc": "2026-09-19T21:43:16+00:00"
   },
+  "p3.bab_el_oued.w_gap_vs_street_width.ci_hi": {
+    "note": "",
+    "phase": "p3",
+    "value": 7.42,
+    "written_utc": "2026-09-20T11:05:49+00:00"
+  },
+  "p3.bab_el_oued.w_gap_vs_street_width.ci_lo": {
+    "note": "",
+    "phase": "p3",
+    "value": 5.07,
+    "written_utc": "2026-09-20T11:05:49+00:00"
+  },
+  "p3.bab_el_oued.w_gap_vs_street_width.median_diff": {
+    "note": "",
+    "phase": "p3",
+    "value": 6.21,
+    "written_utc": "2026-09-20T11:05:49+00:00"
+  },
+  "p3.bab_el_oued.w_gap_vs_street_width.median_mae": {
+    "note": "",
+    "phase": "p3",
+    "value": 6.27,
+    "written_utc": "2026-09-20T11:05:49+00:00"
+  },
+  "p3.bab_el_oued.w_gap_vs_street_width.n_matched": {
+    "note": "",
+    "phase": "p3",
+    "value": 286,
+    "written_utc": "2026-09-20T11:05:49+00:00"
+  },
+  "p3.bab_el_oued.w_gap_vs_street_width.street_width_median": {
+    "note": "",
+    "phase": "p3",
+    "value": 6.0,
+    "written_utc": "2026-09-20T11:05:49+00:00"
+  },
   "p3.casbah.area_median": {
     "note": "",
     "phase": "p3",
@@ -208,6 +244,42 @@
     "phase": "p3",
     "value": 4.071,
     "written_utc": "2026-09-19T21:43:16+00:00"
+  },
+  "p3.casbah.w_gap_vs_street_width.ci_hi": {
+    "note": "",
+    "phase": "p3",
+    "value": 1.15,
+    "written_utc": "2026-09-20T11:05:49+00:00"
+  },
+  "p3.casbah.w_gap_vs_street_width.ci_lo": {
+    "note": "",
+    "phase": "p3",
+    "value": 0.53,
+    "written_utc": "2026-09-20T11:05:49+00:00"
+  },
+  "p3.casbah.w_gap_vs_street_width.median_diff": {
+    "note": "",
+    "phase": "p3",
+    "value": 0.79,
+    "written_utc": "2026-09-20T11:05:49+00:00"
+  },
+  "p3.casbah.w_gap_vs_street_width.median_mae": {
+    "note": "",
+    "phase": "p3",
+    "value": 2.5,
+    "written_utc": "2026-09-20T11:05:49+00:00"
+  },
+  "p3.casbah.w_gap_vs_street_width.n_matched": {
+    "note": "",
+    "phase": "p3",
+    "value": 1491,
+    "written_utc": "2026-09-20T11:05:49+00:00"
+  },
+  "p3.casbah.w_gap_vs_street_width.street_width_median": {
+    "note": "",
+    "phase": "p3",
+    "value": 3.0,
+    "written_utc": "2026-09-20T11:05:49+00:00"
   },
   "p3.footprints.n_interior_rings_total": {
     "note": "",
@@ -287,6 +359,42 @@
     "value": 0,
     "written_utc": "2026-09-20T10:51:43+00:00"
   },
+  "p3.roads.n_footway": {
+    "note": "",
+    "phase": "p3",
+    "value": 886,
+    "written_utc": "2026-09-20T11:05:48+00:00"
+  },
+  "p3.roads.n_pedestrian": {
+    "note": "",
+    "phase": "p3",
+    "value": 202,
+    "written_utc": "2026-09-20T11:05:48+00:00"
+  },
+  "p3.roads.n_residential": {
+    "note": "",
+    "phase": "p3",
+    "value": 447,
+    "written_utc": "2026-09-20T11:05:48+00:00"
+  },
+  "p3.roads.n_service": {
+    "note": "",
+    "phase": "p3",
+    "value": 302,
+    "written_utc": "2026-09-20T11:05:48+00:00"
+  },
+  "p3.roads.n_steps": {
+    "note": "",
+    "phase": "p3",
+    "value": 362,
+    "written_utc": "2026-09-20T11:05:48+00:00"
+  },
+  "p3.roads.n_total_segments": {
+    "note": "",
+    "phase": "p3",
+    "value": 2502,
+    "written_utc": "2026-09-20T11:05:48+00:00"
+  },
   "p3.telemly.area_median": {
     "note": "",
     "phase": "p3",
@@ -340,6 +448,42 @@
     "phase": "p3",
     "value": 9.656,
     "written_utc": "2026-09-19T21:43:16+00:00"
+  },
+  "p3.telemly.w_gap_vs_street_width.ci_hi": {
+    "note": "",
+    "phase": "p3",
+    "value": 6.0,
+    "written_utc": "2026-09-20T11:05:49+00:00"
+  },
+  "p3.telemly.w_gap_vs_street_width.ci_lo": {
+    "note": "",
+    "phase": "p3",
+    "value": 4.78,
+    "written_utc": "2026-09-20T11:05:49+00:00"
+  },
+  "p3.telemly.w_gap_vs_street_width.median_diff": {
+    "note": "",
+    "phase": "p3",
+    "value": 5.25,
+    "written_utc": "2026-09-20T11:05:49+00:00"
+  },
+  "p3.telemly.w_gap_vs_street_width.median_mae": {
+    "note": "",
+    "phase": "p3",
+    "value": 5.34,
+    "written_utc": "2026-09-20T11:05:49+00:00"
+  },
+  "p3.telemly.w_gap_vs_street_width.n_matched": {
+    "note": "",
+    "phase": "p3",
+    "value": 798,
+    "written_utc": "2026-09-20T11:05:49+00:00"
+  },
+  "p3.telemly.w_gap_vs_street_width.street_width_median": {
+    "note": "",
+    "phase": "p3",
+    "value": 4.0,
+    "written_utc": "2026-09-20T11:05:49+00:00"
   },
   "p4.all.buildings_per_dtm_pixel": {
     "note": "terrain resolution audit against a 30 m DTM",

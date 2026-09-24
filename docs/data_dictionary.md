@@ -30,9 +30,24 @@ Working CRS: `EPSG:32631` (UTM 31N). Storage: `EPSG:4326`. Tiles: `EPSG:3857`.
 | `perimeter_m` | m | 32631 | Footprint perimeter. |
 | `compactness` | — | — | Iso-perimetric quotient `4πA/P²`. 1.0 = circle, 0.785 = square, low = ragged. |
 | `shared_wall_ratio` | — | — | Share of the boundary within 0.5 m of another building. Near 1 in a medina terrace, 0 for a detached block. |
-| `w_gap` | m | 32631 | Street-canyon width: median distance, cast along the **outward façade normal**, to the first building met, capped at 40 m. A façade meeting open ground gets the cap; a fully enclosed footprint gets 0. **Not** a legal street width, and **not** a nearest-neighbour distance — measuring the nearest building in any direction reports the terraced neighbour, not the street. |
+| `w_gap` | m | 32631 | Street-canyon width: median distance, cast along the **outward façade normal**, to the first building met, capped at 40 m. A façade meeting open ground gets the cap; a fully enclosed footprint gets 0. **Not** a legal street width, and **not** a nearest-neighbour distance — measuring the nearest building in any direction reports the terraced neighbour, not the street. Cross-validated against OSM street network (V-006): in the Casbah medina, `w_gap` tracks tagged/inferred alley width closely with a median difference of 0.79 m [95% CI: 0.53, 1.15] (reflecting small façade entry setbacks). In modern/colonial districts (Bab El Oued, Telemly), median difference is 5.25–6.21 m due to sidewalks, front courtyards, and parking setbacks. |
 | `hw_ratio` | — | — | Urban-canyon ratio, height over `w_gap` (gap floored at 1 m). For diagnostics it is computed from the **reference** height, never a modelled one, to avoid circularity. |
 | `flag_merged_block` | bool | — | Large Casbah polygon, probably several houses digitised as one. Analysed at block level; never silently split. |
+
+### Transportation & Street Widths (Assumptions for LoD1 Ribbon Surfaces, V-006)
+
+| Highway Class | Assumed Width | Notes |
+|---|---|---|
+| `motorway` / `trunk` | 12.0–14.0 m | Divided multilane expressways. |
+| `primary` | 12.0 m | Major urban arterials. |
+| `secondary` | 9.0 m | Secondary connectors. |
+| `tertiary` | 7.5 m | District collector streets. |
+| `residential` | 6.0 m | Standard two-lane urban streets. |
+| `service` | 4.0 m | Alleys, rear access lanes. |
+| `pedestrian` | 3.0 m | Commercial pedestrian streets. |
+| `footway` / `path` | 2.0–2.5 m | Medina pedestrian alleys. |
+| `steps` | 1.8 m | Stepped stairways traversing the Casbah hillside. |
+
 
 ### Terrain
 

@@ -58,6 +58,14 @@ def build_interactive_3d():
 
     geojson_str = json.dumps(data, separators=(",", ":"))
 
+    roads_path = repo_root / "data" / "03_outputs" / "web" / "roads.geojson"
+    if roads_path.exists():
+        roads_data = json.loads(roads_path.read_text(encoding="utf-8"))
+        roads_data.pop("crs", None)
+    else:
+        roads_data = {"type": "FeatureCollection", "features": []}
+    roads_str = json.dumps(roads_data, separators=(",", ":"))
+
     # 3. Build standalone HTML with embedded styles, local fallback, error banner, and debug tools
     html_content = f"""<!DOCTYPE html>
 <html lang="en">
@@ -196,8 +204,8 @@ def build_interactive_3d():
     <p>Interactive 3D building models, terrain-anchored extrusions, and urban morphology in dense Algiers (Casbah, Bab El Oued & Telemly).</p>
     <div class="kpi-row">
       <div class="kpi-pill">Buildings: <b>2,544</b></div>
-      <div class="kpi-pill">Median Height: <b>13.8 m</b></div>
-      <div class="kpi-pill">Max Height: <b>41.2 m</b></div>
+      <div class="kpi-pill">Courtyards: <b>475</b></div>
+      <div class="kpi-pill">Roads & Steps: <b>2,502</b></div>
       <div class="kpi-pill">Datum: <b>EGM2008</b></div>
     </div>
   </div>
@@ -296,6 +304,7 @@ def build_interactive_3d():
 
     // Embedded authoritative dataset (2,544 enriched buildings in central Algiers)
     const BUILDINGS_GEOJSON = {geojson_str};
+    const ROADS_GEOJSON = {roads_str};
 
     if (typeof maplibregl === 'undefined') {{
       showError('MapLibre GL library failed to load. If running locally, check that gis/maplibre-gl.js exists.');
@@ -328,6 +337,10 @@ def build_interactive_3d():
           ],
           tileSize: 256,
           attribution: '&copy; OpenStreetMap'
+        }},
+        'osm_roads': {{
+          type: 'geojson',
+          data: ROADS_GEOJSON
         }},
         'alger3d_buildings': {{
           type: 'geojson',
@@ -362,6 +375,46 @@ def build_interactive_3d():
           minzoom: 0,
           maxzoom: 20,
           layout: {{ visibility: 'none' }}
+        }},
+        {{
+          id: 'roads-line',
+          type: 'line',
+          source: 'osm_roads',
+          layout: {{
+            'line-join': 'round',
+            'line-cap': 'round'
+          }},
+          paint: {{
+            'line-color': [
+              'match', ['get', 'highway'],
+              'steps', '#e07a5f',
+              'footway', '#f4a261',
+              'pedestrian', '#2a9d8f',
+              'service', '#475569',
+              'residential', '#64748b',
+              '#94a3b8'
+            ],
+            'line-width': [
+              'interpolate', ['linear'], ['zoom'],
+              13, [
+                'match', ['get', 'highway'],
+                'steps', 1.0,
+                'footway', 1.2,
+                'pedestrian', 1.5,
+                2.0
+              ],
+              16, [
+                'match', ['get', 'highway'],
+                'steps', 2.0,
+                'footway', 2.5,
+                'pedestrian', 3.0,
+                'service', 3.5,
+                'residential', 5.0,
+                6.5
+              ]
+            ],
+            'line-opacity': 0.85
+          }}
         }},
         {{
           id: 'buildings-extruded',

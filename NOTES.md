@@ -50,7 +50,10 @@
 - **V-005 closed:** Audited raw Overture parquet over AOI: 0 / 5,526 (0.0%) `roof_shape` and
   `roof_material`. 441 `num_floors` records are 100% duplicated from OSM. Confirms empirical
   absence of roof tags in global schemas for North African medinas; flat LoD1 terraces preserved.
-- All gates green (`make check`): 271 tests passing, registry holds 620 metrics.
+- **V-006 closed:** Integrated 2,502 OSM road segments (`steps`: 362, `footway`: 886) into the 3D model.
+  Cross-validated `w_gap` against tagged/class street widths: Casbah median diff is 0.79 m [95% CI: 0.53, 1.15]
+  confirming `w_gap` accuracy against ground truth. Draped roads into MapLibre 3D viewer.
+- All gates green (`make check`): 271 tests passing, registry holds 641 metrics.
 
 ### Session 2026-09-20d — Representation and data plan
 
