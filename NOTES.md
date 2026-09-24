@@ -143,7 +143,7 @@
       `reference_candidates.parquet`, counted by eye. Leave buildings with no usable
       imagery as NaN even if Gate G6 then fails; a failed gate is a result, a
       manufactured one is not.
-- [ ] **Delete or quarantine `scripts/build_reference_sample.py`** so it cannot write
+- [x] **Delete or quarantine `scripts/build_reference_sample.py`** so it cannot write
       to `data/00_raw/reference/` again.
 - [ ] **Re-run P6b** and regenerate `reports/final_report.md`; the current p6 registry
       keys and the v1.0 tag do not carry evidence.
