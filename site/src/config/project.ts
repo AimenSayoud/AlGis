@@ -17,6 +17,12 @@ export const PROJECT: ProjectConfig = {
   ciRunUrl: 'https://github.com/AimenSayoud/AlGis/actions',
   licenseLabel: 'MIT License',
   hasCitation: true,
+  heroMedia: {
+    src: '/screenshots/alger3d-urban-form.svg',
+    alt: 'AlGis 3D urban morphology analysis and interactive Leaflet/Mapbox web GIS',
+    caption: '3D urban form analysis and spatial GIS explorer for Algiers',
+    meta: 'Web GIS · 3D Morphology',
+  },
   theme: {
     accentLight: '#1d4ed8',
     accentDark: '#60a5fa',
