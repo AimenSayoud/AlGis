@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software or benchmark, please cite it as below."
+type: software
+title: "ALGER-3D: Remote-only 2.5D/3D urban reconstruction and diagnostic benchmark of central Algiers"
+authors:
+  - family-names: Sayoud
+    given-names: Aimen
+repository-code: "https://github.com/AimenSayoud/AlGis"
+license: MIT
+keywords:
+  - earth-observation
+  - remote-sensing
+  - 3d-buildings
+  - insar
+  - icesat-2
+  - geospatial
+  - python

@@ -57,7 +57,7 @@ def load(cfg: Config) -> dict[str, Any]:
 
 def _coerce(value: Any) -> Any:
     """Convert numpy scalars and non-finite floats into JSON-safe values."""
-    if hasattr(value, "item") and not isinstance(value, (str, bytes)):
+    if hasattr(value, "item") and not isinstance(value, str | bytes):
         with contextlib.suppress(AttributeError, ValueError):
             value = value.item()
     if isinstance(value, float):
@@ -67,9 +67,9 @@ def _coerce(value: Any) -> Any:
             raise RegistryError("refusing to store an infinite value in the registry")
     if isinstance(value, dict):
         return {str(k): _coerce(v) for k, v in value.items()}
-    if isinstance(value, (list, tuple)):
+    if isinstance(value, list | tuple):
         return [_coerce(v) for v in value]
-    if isinstance(value, (str, int, bool)) or value is None:
+    if isinstance(value, str | int | bool) or value is None:
         return value
     if isinstance(value, float):
         return value

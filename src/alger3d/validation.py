@@ -223,7 +223,7 @@ def split_reference(
     groups = (
         [(None, out.index)]
         if stratify_by is None
-        else [(g, idx) for g, idx in out.groupby(stratify_by, dropna=False).groups.items()]
+        else list(out.groupby(stratify_by, dropna=False).groups.items())
     )
 
     for i, (_, index) in enumerate(sorted(groups, key=lambda kv: str(kv[0]))):

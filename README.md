@@ -1,5 +1,8 @@
 # ALGER-3D
 
+[![CI](https://github.com/AimenSayoud/AlGis/actions/workflows/ci.yml/badge.svg)](https://github.com/AimenSayoud/AlGis/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 **Remote-only 2.5D/3D reconstruction and diagnostic benchmark of a steep, dense sector of
 Algiers** — Bab El Oued → Casbah → Telemly.
 
@@ -20,7 +23,7 @@ openly licensed street-level imagery. No fieldwork, no drones, no own photograph
 ## Quick start
 
 ```bash
-git clone <repo> && cd AlGis
+git clone https://github.com/AimenSayoud/AlGis.git && cd AlGis
 make env                      # conda env create -f environment.yml
 conda activate alger3d
 pre-commit install

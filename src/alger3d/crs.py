@@ -75,7 +75,7 @@ def assert_crs(obj: Any, expected: str, what: str = "data") -> None:
     if crs is None and hasattr(obj, "rio"):
         crs = obj.rio.crs
     if crs is None:
-        crs = obj if isinstance(obj, (str, int, CRS)) else None
+        crs = obj if isinstance(obj, str | int | CRS) else None
     if crs is None:
         raise CRSError(f"{what} declares no CRS; expected {expected}")
     if not CRS.from_user_input(crs).equals(CRS.from_user_input(expected)):
