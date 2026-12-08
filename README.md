@@ -2,6 +2,11 @@
 
 [![CI](https://github.com/AimenSayoud/AlGis/actions/workflows/ci.yml/badge.svg)](https://github.com/AimenSayoud/AlGis/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Interactive Showcase](https://img.shields.io/badge/Live-Interactive%20Showcase-1d4ed8.svg)](https://aimensayoud.github.io/AlGis/)
+
+> **Interactive 3D Transect Showcase:** [aimensayoud.github.io/AlGis](https://aimensayoud.github.io/AlGis/) — explore the 1.893 km² Bab El Oued → Casbah → Telemly morphology metrics and phased pipeline.
+
+![ALGER-3D Urban Form Summary](docs/assets/alger3d-urban-form.svg)
 
 **Remote-only 2.5D/3D reconstruction and diagnostic benchmark of a steep, dense sector of
 Algiers** — Bab El Oued → Casbah → Telemly.

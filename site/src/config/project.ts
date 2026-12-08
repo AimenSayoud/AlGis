@@ -77,7 +77,13 @@ export const PROJECT: ProjectConfig = {
     'make test    # hermetic synthetic suites, no credentials needed',
     'make check   # tests + ledger DAG + registry sync',
   ],
-  screenshots: [],
+  screenshots: [
+    {
+      src: '/screenshots/alger3d-urban-form.svg',
+      title: 'Verified Urban Form Metrics Across Algiers (reports/final_report.md)',
+      caption: 'Measured footprint counts, median street-canyon gaps (4.07 m in Casbah vs 11.92 m in Bab El Oued), shared-wall ratios, and terrain drops across the 1.893 km² transect.',
+    },
+  ],
   labTitle: 'Algiers 1.893 km² Transect & Morphology Explorer',
   labSubtitle: 'Inspect how urban density, slope, and satellite height-model failure modes shift from sea level to hillside.',
 };

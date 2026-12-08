@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 410" style="background:#0f172a;font-family:system-ui,-apple-system,sans-serif">
+  <rect width="920" height="410" fill="#0f172a" rx="12"/>
+  <text x="32" y="38" fill="#f1f5f9" font-size="18" font-weight="700">ALGER-3D — Verified Urban Form Across 1.893 km² Algiers Transect</text>
+  <text x="32" y="58" fill="#94a3b8" font-size="12">Source: reports/final_report.md · 2,645 buildings across Bab El Oued (0.592 km²), Casbah (0.451 km²), Telemly (0.851 km²)</text>
+
+  <!-- Panel 1: Building count -->
+  <rect x="32" y="78" width="272" height="296" fill="#1e293b" stroke="#334155" rx="8"/>
+  <text x="48" y="102" fill="#60a5fa" font-size="11" font-weight="700">BUILDING FOOTPRINTS</text>
+  <rect x="66" y="294" width="48" height="36" rx="4" fill="#475569"/>
+  <text x="90" y="286" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="700">287</text>
+  <text x="90" y="352" text-anchor="middle" fill="#94a3b8" font-size="11">Bab El Oued</text>
+
+  <rect x="144" y="138" width="48" height="192" rx="4" fill="#3b82f6"/>
+  <text x="168" y="130" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">1,531</text>
+  <text x="168" y="352" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="700">Casbah</text>
+
+  <rect x="222" y="226" width="48" height="104" rx="4" fill="#60a5fa"/>
+  <text x="246" y="218" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="700">827</text>
+  <text x="246" y="352" text-anchor="middle" fill="#94a3b8" font-size="11">Telemly</text>
+
+  <!-- Panel 2: Median Street-Canyon Gap (m) -->
+  <rect x="324" y="78" width="272" height="296" fill="#1e293b" stroke="#334155" rx="8"/>
+  <text x="340" y="102" fill="#fb923c" font-size="11" font-weight="700">MEDIAN STREET-CANYON GAP (m)</text>
+  <rect x="358" y="146" width="48" height="184" rx="4" fill="#60a5fa"/>
+  <text x="382" y="138" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="700">11.92 m</text>
+  <text x="382" y="352" text-anchor="middle" fill="#94a3b8" font-size="11">Bab El Oued</text>
+
+  <rect x="436" y="267" width="48" height="63" rx="4" fill="#ea580c"/>
+  <text x="460" y="259" text-anchor="middle" fill="#fdba74" font-size="12" font-weight="700">4.07 m</text>
+  <text x="460" y="352" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="700">Casbah</text>
+
+  <rect x="514" y="181" width="48" height="149" rx="4" fill="#475569"/>
+  <text x="538" y="173" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="700">9.66 m</text>
+  <text x="538" y="352" text-anchor="middle" fill="#94a3b8" font-size="11">Telemly</text>
+
+  <!-- Panel 3: Shared-Wall Ratio & Footprint Terrain Drop -->
+  <rect x="616" y="78" width="272" height="296" fill="#1e293b" stroke="#334155" rx="8"/>
+  <text x="632" y="102" fill="#34d399" font-size="11" font-weight="700">SHARED-WALL &amp; TERRAIN DROP</text>
+
+  <text x="632" y="142" fill="#e2e8f0" font-size="12" font-weight="700">Casbah (Dense Medina)</text>
+  <text x="632" y="162" fill="#94a3b8" font-size="11">Shared-wall ratio: 0.543 (packed blocks)</text>
+  <text x="632" y="180" fill="#94a3b8" font-size="11">Median terrain drop: 2.213 m / building</text>
+
+  <line x1="632" y1="202" x2="870" y2="202" stroke="#334155"/>
+
+  <text x="632" y="228" fill="#e2e8f0" font-size="12" font-weight="700">Bab El Oued (Coastal)</text>
+  <text x="632" y="248" fill="#94a3b8" font-size="11">Shared-wall ratio: 0.000 (detached grid)</text>
+  <text x="632" y="266" fill="#94a3b8" font-size="11">Median terrain drop: 3.523 m / building</text>
+
+  <line x1="632" y1="288" x2="870" y2="288" stroke="#334155"/>
+
+  <text x="632" y="314" fill="#e2e8f0" font-size="12" font-weight="700">Telemly (Hillside)</text>
+  <text x="632" y="334" fill="#94a3b8" font-size="11">Shared-wall ratio: 0.000</text>
+  <text x="632" y="352" fill="#94a3b8" font-size="11">Median terrain drop: 2.702 m / building</text>
+</svg>
